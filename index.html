@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>暗記帳</title>
+<title>英語 暗記帳</title>
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
@@ -68,9 +68,14 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- top bar ---------- */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding-block: 18px 12px; }
-.brand { position: relative; isolation: isolate; display: inline-flex; align-items: baseline; gap: .45em; padding: .3em .7em .3em 0; font-size: var(--fs-l); line-height: 1.2; font-weight: 900; letter-spacing: .02em; white-space: nowrap; }
-.brand b { font: 800 1.3em/1 var(--font-en); margin-left: .12em; letter-spacing: 0; }
-.brand::after { content: ""; position: absolute; top: -2px; bottom: -2px; right: 0; width: 4.05em; background: var(--sheet); mix-blend-mode: var(--sheet-blend); transform: rotate(-2.2deg); border-radius: 2px; pointer-events: none; }
+.brand { position: relative; isolation: isolate; display: inline-flex; align-items: baseline; gap: .35em; min-width: 0; padding: .3em .25em .3em 0; font-size: var(--fs-l); line-height: 1.2; font-weight: 900; letter-spacing: .02em; white-space: nowrap; }
+.brand b { font: 800 1.3em/1 var(--font-en); letter-spacing: 0; }
+.mark { position: relative; padding: 0 .2em; }
+.mark::after { content: ""; position: absolute; top: -.3em; bottom: -.3em; left: -.05em; right: -.05em; background: var(--sheet); mix-blend-mode: var(--sheet-blend); transform: rotate(-2.2deg); border-radius: 2px; pointer-events: none; }
+@media (max-width: 400px) { .brand { font-size: 1.1rem; } }
+.top-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; display: inline-flex; align-items: center; padding: 6px 12px 6px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); font-size: var(--fs-s); font-weight: 700; line-height: 1.4; }
+.back:hover { color: var(--ink); border-color: var(--ink); }
 .tabs { display: flex; gap: 2px; padding: 2px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); }
 .tab { border: 0; background: transparent; padding: 6px 18px; border-radius: 999px; font-weight: 700; font-size: var(--fs-s); color: var(--ink-2); }
 .tab[aria-current="page"] { background: var(--ink); color: var(--paper); }
@@ -172,6 +177,30 @@ h1, h2, h3, p { margin: 0; }
 .gate { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; }
 .gate-card { width: 100%; max-width: 400px; display: grid; gap: 16px; padding: 24px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
 .gate-card .brand { justify-self: start; }
+/* deck list */
+.decks { display: grid; gap: 14px; padding-bottom: 44px; }
+.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-2); }
+.deck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.deck { position: relative; display: grid; gap: 12px; height: 100%; padding: 18px 18px 16px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); color: var(--ink); text-decoration: none; }
+.deck:hover { border-color: var(--ink); }
+.deck:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.deck-title { font-size: 1.2rem; font-weight: 900; line-height: 1.3; text-wrap: balance; }
+.deck-title b { font: 800 1.3em/1 var(--font-en); }
+.deck.last .deck-title { padding-right: 3.6em; }
+.deck-sub { font-size: var(--fs-s); color: var(--ink-2); }
+.deck-sub b { color: var(--ink); font-family: var(--font-en); font-variant-numeric: tabular-nums; }
+.deck-num { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-2); }
+.deck-num b { font: 800 2.25rem/1 var(--font-en); color: var(--ink); font-variant-numeric: tabular-nums; }
+.deck-strip { display: flex; gap: 2px; height: 30px; }
+.deck-strip .blk { flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; background: var(--line); border-radius: 2px; overflow: hidden; }
+.deck-strip .o { flex: none; background: var(--ok); }
+.deck-strip .h { flex: none; background: var(--hold); }
+.deck-go { justify-self: end; font-size: var(--fs-s); font-weight: 700; }
+.chip { position: absolute; top: 16px; right: 16px; padding: 1px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: var(--fs-xs); font-weight: 700; line-height: 1.7; }
+.deck-add { display: grid; justify-items: start; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.deck-add .btn { min-height: 44px; font-size: var(--fs-s); }
+.vh:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.empty-decks { padding: 18px; background: var(--paper); border: 1.5px dashed var(--line); border-radius: var(--r); color: var(--ink-2); }
 .gate-lead { color: var(--ink-2); font-size: var(--fs-s); line-height: 1.7; }
 .gate-lead strong { color: var(--ink); }
 .gate-card > .link { justify-self: start; }
@@ -309,7 +338,7 @@ window.FIREBASE_CONFIG = {
 /*LOGIC-START*/
 const ST_NEW = 0, ST_HOLD = 1, ST_OK = 2;
 const BLOCK = 100;
-const OPEN = '(（〔', CLOSE = ')）〕';
+const OPEN = '(（〔［【', CLOSE = ')）〕］】';
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -342,17 +371,18 @@ function isNote(s) { // the whole string is one bracketed note
   return false;
 }
 
-/* The list separates the senses of one entry with spaces. */
-function splitSenses(m) {
+/* Phrase lists separate the senses of one entry with spaces, word lists with "；". */
+function splitSenses(m, type) {
   const out = [];
+  const isSep = type === 'word' ? (ch) => ch === '；' : (ch) => ch === ' ' || ch === '　';
   let cur = '', depth = 0;
   for (const ch of m) {
     if (OPEN.includes(ch)) depth++;
     else if (CLOSE.includes(ch) && depth > 0) depth--;
-    if ((ch === ' ' || ch === '　') && depth === 0) { if (cur) out.push(cur); cur = ''; }
+    if (isSep(ch) && depth === 0) { if (cur.trim()) out.push(cur.trim()); cur = ''; }
     else cur += ch;
   }
-  if (cur) out.push(cur);
+  if (cur.trim()) out.push(cur.trim());
   if (out.length > 1 && isNote(out[0])) out.splice(0, 2, out[0] + out[1]); // a leading note belongs to what follows
   return out.length ? out : [m];
 }
@@ -366,11 +396,59 @@ function signature(p, m) {
   return 'x';
 }
 
-function prepare(raw) {
-  let j = 0, k = 0;
+/* A sense without its notes, cross references and examples: what a learner would call "the meaning". */
+function stripNotes(s) {
+  let out = '', depth = 0;
+  for (const ch of s) {
+    if (OPEN.includes(ch)) { depth++; continue; }
+    if (CLOSE.includes(ch) && depth > 0) { depth--; continue; }
+    if (depth === 0) out += ch;
+  }
+  return out.replace(/[⇒⇔≒].*$/, '').trim();
+}
+
+/* The single meanings inside the senses ("を提供する，申し出る" holds two). Entries that share one are never offered together. */
+function senseAtoms(senses) {
+  const atoms = new Set();
+  for (const sense of senses) {
+    for (const a of stripNotes(sense).split(/[，、,]/)) {
+      const t = a.replace(/\s+/g, '').trim();
+      if (t) atoms.add(t);
+    }
+  }
+  return atoms;
+}
+
+/* Rough part of speech of a word, read off its first meaning, so quiz choices look alike. */
+function wordShape(senses, word) {
+  const s = stripNotes(senses[0] || '').split(/[，、]/)[0].trim();
+  if (/(こと|もの|ところ)$/.test(s)) return 'n';
+  if (/ly$/i.test(word || '') && /[くにとてず]$/.test(s) && !/^[をにと]/.test(s)) return 'd';
+  if (/^[をにと]/.test(s) && /(する|[うくぐすつぬぶむる])$/.test(s)) return 'vt';
+  if (/(する|[うくぐすつぬぶむる])$/.test(s)) return 'v';
+  if (/(な|い|の|的)$/.test(s)) return 'a';
+  if (/(に|と)$/.test(s)) return 'd';
+  return 'n';
+}
+
+/* In a question about a word, its own spelling inside a note ("〔deal withで〕") would give the answer away. */
+function maskWord(text, word) {
+  if (!word || !/^[A-Za-z][A-Za-z'-]*$/.test(word)) return text;
+  const w = word.toLowerCase(), stems = [w];
+  if (w.length > 3 && w.endsWith('e')) stems.push(w.slice(0, -1));
+  if (w.length > 3 && /[^aeiou]y$/.test(w)) stems.push(w.slice(0, -1) + 'i');
+  const re = new RegExp('(^|[^A-Za-z])(?:' + stems.join('|') + ')[A-Za-z]*', 'gi');
+  return text.replace(re, (all, pre) => pre + '＿＿');
+}
+
+function prepare(raw, deck) {
+  const type = deck && deck.type === 'word' ? 'word' : 'phrase';
+  const counts = [];
   return raw.map((r, i) => {
-    const kind = r[0] === 1 ? 'k' : 'j';
-    return { i, no: i + 1, kind, kn: kind === 'k' ? ++k : ++j, p: r[1], m: r[2], senses: splitSenses(r[2]), sig: signature(r[1], r[2]) };
+    const kind = r[0] | 0;
+    counts[kind] = (counts[kind] || 0) + 1;
+    const senses = splitSenses(r[2], type);
+    return { i, no: i + 1, kind, kn: counts[kind], p: r[1], m: r[2], senses, atoms: senseAtoms(senses), sig: type === 'word' ? wordShape(senses, r[1]) : signature(r[1], r[2]) };
   });
 }
 
@@ -382,11 +460,11 @@ function shuffle(a, rand) {
   return a;
 }
 
-/* Three wrong choices: never an entry that shares a sense with the answer, never two with the same meaning. */
+/* Three wrong choices: never an entry that shares a meaning with the answer, never two with the same meaning. */
 function pickDistractors(items, i, rand, n = 3) {
   const it = items[i];
-  const mine = new Set(it.senses);
-  const usable = (o) => o.i !== i && o.p !== it.p && o.m !== it.m && !o.senses.some((s) => mine.has(s));
+  const mine = it.atoms;
+  const usable = (o) => o.i !== i && o.p !== it.p && o.m !== it.m && ![...o.atoms].some((a) => mine.has(a));
   const tiers = [(o) => o.kind === it.kind && o.sig === it.sig, (o) => o.kind === it.kind, () => true];
   const chosen = [], used = new Set([it.m]);
   for (const tier of tiers) {
@@ -406,7 +484,7 @@ function buildPool(items, st, o) {
   const out = [];
   for (const it of items) {
     if (!blocks.has(Math.floor(it.i / BLOCK))) continue;
-    if (o.kind !== 'all' && it.kind !== o.kind) continue;
+    if (o.kind !== 'all' && String(it.kind) !== String(o.kind)) continue;
     if (o.target === 'todo' && st[it.i] === ST_OK) continue;
     if (o.target === 'hold' && st[it.i] !== ST_HOLD) continue;
     out.push(it.i);
@@ -486,10 +564,29 @@ const authMsg = (code) => AUTH_MSG[code] || 'ログインできませんでし�
 const fsCode = (e) => String((e && e.code) || '').replace(/^firestore\//, '');
 const gateRoot = document.getElementById('app');
 
+const DECK_ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
+const fmtN = (n) => n.toLocaleString('ja-JP');
+let beforeLeave = null; // set while a deck is open: sends unsent answers before the page changes
+const storeKey = (id) => (id === 'jukugo' ? 'jukugo1084' : 'deck-' + id);
+function lsRead(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function progressRef(fs, uid, id) {
+  const u = fs.collection('users').doc(uid);
+  return id === 'jukugo' ? u : u.collection('decks').doc(id);
+}
+function deckFromHash() {
+  const m = /^#deck-([a-z0-9][a-z0-9-]{0,39})$/.exec(location.hash);
+  return m && m[1] !== 'index' ? m[1] : null;
+}
+function titleHTML(t, marked) {
+  const m = /^(.*?)(\d+)$/.exec(t);
+  if (!m || !m[1]) return esc(t);
+  return marked ? `${esc(m[1])}<span class="mark"><b>${m[2]}</b></span>` : `${esc(m[1])}<b>${m[2]}</b>`;
+}
+
 function gateShow(inner) {
   document.documentElement.classList.remove('fit');
   gateRoot.innerHTML = `<main class="gate"><div class="gate-card">
-    <h1 class="brand"><span>英熟語・構文<b>1084</b></span><span>暗記帳</span></h1>${inner}</div></main>`;
+    <h1 class="brand">英語<span class="mark">暗記帳</span></h1>${inner}</div></main>`;
 }
 const gateNote = (t) => gateShow(`<p class="gate-lead" role="status">${esc(t)}</p>`);
 
@@ -539,67 +636,201 @@ function gateFail(t, auth) {
   document.getElementById('gate-retry').addEventListener('click', () => location.reload());
   if (auth) gateSignOutButton(auth);
 }
-function validRows(rows) {
-  return Array.isArray(rows) && rows.length > 0 && rows.length <= 5000 &&
-    rows.every((r) => Array.isArray(r) && r.length === 3 && (r[0] === 0 || r[0] === 1) && typeof r[1] === 'string' && r[1] && typeof r[2] === 'string' && r[2]);
+function validRows(rows, nKinds) {
+  return Array.isArray(rows) && rows.length > 0 && rows.length <= 10000 &&
+    rows.every((r) => Array.isArray(r) && r.length === 3 && Number.isInteger(r[0]) && r[0] >= 0 && r[0] < nKinds &&
+      typeof r[1] === 'string' && r[1] && r[1].length <= 200 && typeof r[2] === 'string' && r[2] && r[2].length <= 400);
 }
-function gateImport(auth, ref) {
-  gateShow(`<p class="gate-lead">単語データがまだ登録されていません。データファイル（.json）を選ぶと、このアカウントに登録します。</p>
-    <label class="btn" for="import-file">データファイルを選ぶ</label>
-    <input type="file" id="import-file" accept=".json,application/json" class="vh">
-    <p class="login-msg" id="import-msg" role="status"></p>
-    <button type="button" class="link" id="gate-out">ログアウト</button>`);
+/* What a deck document says about itself; older documents carry only the rows. */
+function normDeck(id, d, rows) {
+  if (!Array.isArray(rows) || !rows.length) return null;
+  const maxKind = rows.reduce((mx, r) => (Array.isArray(r) && Number.isInteger(r[0]) ? Math.max(mx, r[0]) : mx), 0);
+  let kinds = Array.isArray(d.kinds) && d.kinds.length > maxKind && d.kinds.every((k) => typeof k === 'string' && k) ? d.kinds.slice(0, 8) : null;
+  if (!kinds) kinds = Array.from({ length: maxKind + 1 }, (_, i) => 'グループ' + (i + 1));
+  if (!validRows(rows, kinds.length)) return null;
+  return { id, title: typeof d.title === 'string' && d.title ? d.title.slice(0, 60) : id, type: d.type === 'word' ? 'word' : 'phrase', kinds, kindNumbers: !!d.kindNumbers };
+}
+function validIndex(ix) {
+  if (!ix || !Array.isArray(ix.decks)) return [];
+  return ix.decks.filter((d) => d && typeof d.id === 'string' && DECK_ID.test(d.id) && d.id !== 'index' && typeof d.title === 'string' && Number.isInteger(d.n) && d.n > 0 && d.n <= 10000);
+}
+/* An imported file: {decks: [...]} or one deck. Each deck: id, title, type ("word" | "phrase"), kinds, kindNumbers, rows. */
+function parseDeckFile(data) {
+  const list = data && Array.isArray(data.decks) ? data.decks : data && Array.isArray(data.rows) ? [data] : null;
+  if (!list || !list.length || list.length > 20) return null;
+  const out = [];
+  for (const d of list) {
+    if (!d || typeof d.id !== 'string' || !DECK_ID.test(d.id) || d.id === 'index') return null;
+    if (typeof d.title !== 'string' || !d.title || d.title.length > 60) return null;
+    const kinds = Array.isArray(d.kinds) && d.kinds.length && d.kinds.length <= 8 && d.kinds.every((k) => typeof k === 'string' && k && k.length <= 12) ? d.kinds : null;
+    if (!kinds || !validRows(d.rows, kinds.length)) return null;
+    if (JSON.stringify(d.rows).length > 900000) return null;
+    out.push({ id: d.id, title: d.title, type: d.type === 'word' ? 'word' : 'phrase', kinds, kindNumbers: !!d.kindNumbers, rows: d.rows });
+  }
+  return out;
+}
+
+function gateSignOutButton(auth) {
+  const b = document.getElementById('gate-out');
+  if (b) b.addEventListener('click', async () => { try { await auth.signOut(); } catch (e) { /* ignore */ } location.reload(); });
+}
+function gateDenied(auth, u) {
+  gateShow(`<p class="gate-lead"><strong>${esc(u.email || 'このアカウント')}</strong> には、この暗記帳を開く権限がありません。</p>
+    <p class="note">アカウントID：<code class="uid" id="gate-uid">${esc(u.uid)}</code></p>
+    <button type="button" class="btn" id="gate-out">ログアウト</button>`);
   gateSignOutButton(auth);
-  const msg = document.getElementById('import-msg');
-  document.getElementById('import-file').addEventListener('change', async (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    let rows;
-    try { rows = JSON.parse(await f.text()); } catch (err) { msg.textContent = 'ファイルを読めませんでした。JSON形式のデータファイルを選んでください。'; return; }
-    if (!validRows(rows)) { msg.textContent = 'データの形が正しくありません。'; return; }
-    msg.textContent = `${rows.length}件を登録しています…`;
+}
+function gateFail(t, auth) {
+  gateShow(`<p class="gate-lead">${esc(t)}</p><button type="button" class="btn primary" id="gate-retry">もう一度読み込む</button>${auth ? '<button type="button" class="link" id="gate-out">ログアウト</button>' : ''}`);
+  document.getElementById('gate-retry').addEventListener('click', () => location.reload());
+  if (auth) gateSignOutButton(auth);
+}
+
+async function gateDecks(auth, fs, u) {
+  gateNote('教材を読み込んでいます…');
+  let index = null;
+  try {
+    const snap = await fs.collection('content').doc('index').get();
+    index = snap.exists ? snap.data() : null;
+  } catch (e) {
+    if (fsCode(e) === 'permission-denied') gateDenied(auth, u);
+    else gateFail('教材を読み込めませんでした（' + (fsCode(e) || '不明') + '）。ネット接続を確認して、もう一度読み込んでください。', auth);
+    return;
+  }
+  const decks = validIndex(index);
+  // each deck's progress: the account's copy, plus answers this browser has not sent yet
+  const stats = await Promise.all(decks.map(async (d) => {
+    let s = null;
     try {
-      await ref.set({ v: 1, n: rows.length, rows: JSON.stringify(rows), t: Date.now() });
+      const p = await progressRef(fs, u.uid, d.id).get();
+      const pd = p.exists ? p.data() : null;
+      s = pd && typeof pd.s === 'string' ? pd.s : '';
+    } catch (e) { s = null; }
+    const local = lsRead(storeKey(d.id) + '.progress.v1');
+    if (s === null) s = local && typeof local.s === 'string' ? local.s : '';
+    const journal = new Map();
+    if (local && Array.isArray(local.j)) for (const e of local.j) if (Array.isArray(e) && Number.isInteger(e[0]) && [0, 1, 2].includes(e[1])) journal.set(e[0], { st: e[1] });
+    return rebase(s, journal, d.n);
+  }));
+  renderDecks(auth, fs, u, decks, stats);
+}
+function renderDecks(auth, fs, u, decks, stats) {
+  document.documentElement.classList.remove('fit');
+  const last = lsRead('decks.last');
+  const cards = decks.map((d, k) => {
+    const st = stats[k], c = countStatus(st, 0, d.n);
+    let strip = '';
+    for (let b = 0; b < Math.ceil(d.n / BLOCK); b++) {
+      const [f, t] = blockRange(b, d.n), bc = countStatus(st, f, t), w = t - f;
+      strip += `<i class="blk"><i class="o" data-h="${(bc[ST_OK] / w * 100).toFixed(1)}"></i><i class="h" data-h="${(bc[ST_HOLD] / w * 100).toFixed(1)}"></i></i>`;
+    }
+    const multi = Array.isArray(d.kinds) && d.kinds.length > 1 && Array.isArray(d.kindCounts);
+    const sub = multi ? d.kinds.map((x, i) => `${esc(x)} <b>${fmtN(d.kindCounts[i] || 0)}</b>`).join('・') : `${esc((Array.isArray(d.kinds) && d.kinds[0]) || '項目')} <b>${fmtN(d.n)}</b>`;
+    const isLast = last === d.id;
+    return `<li><a class="deck${isLast ? ' last' : ''}" href="#deck-${d.id}" id="deck-link-${d.id}">
+      ${isLast ? '<span class="chip">前回</span>' : ''}
+      <span class="deck-title">${titleHTML(d.title, false)}</span>
+      <span class="deck-sub">${sub}</span>
+      <span class="deck-num"><span><b>${fmtN(c[ST_OK])}</b> / ${fmtN(d.n)} を覚えた</span><span class="vh">、</span><span>まだ ${fmtN(c[ST_HOLD])}</span></span>
+      <span class="deck-strip" aria-hidden="true">${strip}</span>
+      <span class="deck-go">学習する →</span>
+    </a></li>`;
+  }).join('');
+  gateRoot.innerHTML = `<div class="wrap">
+    <header class="top"><h1 class="brand">英語<span class="mark">暗記帳</span></h1>
+      <div class="who"><span>${esc(u.email || '')} でログイン中</span><button type="button" class="link" id="gate-out">ログアウト</button></div></header>
+    <main class="decks">
+      <h2 class="label">教材を選ぶ</h2>
+      ${decks.length ? `<ul class="deck-list">${cards}</ul>` : '<p class="empty-decks" id="no-decks">教材がまだ登録されていません。下の「教材ファイルを追加・更新」から登録してください。</p>'}
+      <div class="deck-add">
+        <input type="file" id="import-file" accept=".json,application/json" class="vh">
+        <label class="btn" for="import-file">教材ファイルを追加・更新</label>
+        <p class="note">同じ教材のファイルをもう一度選ぶと、その教材の中身が置き換わります。</p>
+        <p class="login-msg" id="import-msg" role="status"></p>
+      </div>
+    </main></div>`;
+  gateRoot.querySelectorAll('[data-h]').forEach((el) => { el.style.height = el.dataset.h + '%'; });
+  gateSignOutButton(auth);
+  bindImport(fs);
+}
+function bindImport(fs) {
+  const input = document.getElementById('import-file'), msg = document.getElementById('import-msg');
+  input.addEventListener('change', async () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    let data = null;
+    try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
+    const decks = data ? parseDeckFile(data) : null;
+    input.value = '';
+    if (!decks) { msg.textContent = 'このファイルは教材ファイルとして読めませんでした。'; return; }
+    msg.textContent = `${decks.length}つの教材を登録しています…`;
+    try {
+      const now = Date.now();
+      for (const d of decks) {
+        await fs.collection('content').doc(d.id).set({ v: 2, title: d.title, type: d.type, kinds: d.kinds, kindNumbers: d.kindNumbers, n: d.rows.length, rows: JSON.stringify(d.rows), t: now });
+      }
+      const ix = fs.collection('content').doc('index');
+      const cur = await ix.get();
+      const list = validIndex(cur.exists ? cur.data() : null);
+      for (const d of decks) {
+        const entry = { id: d.id, title: d.title, type: d.type, kinds: d.kinds, kindCounts: d.kinds.map((_, k) => d.rows.filter((r) => r[0] === k).length), n: d.rows.length, t: now };
+        const at = list.findIndex((x) => x.id === d.id);
+        if (at >= 0) list[at] = entry; else list.push(entry);
+      }
+      await ix.set({ v: 1, decks: list });
       location.reload();
-    } catch (err) {
-      msg.textContent = fsCode(err) === 'permission-denied' ? 'このアカウントには登録する権限がありません。' : '登録できませんでした（' + (fsCode(err) || '不明') + '）。';
+    } catch (e) {
+      msg.textContent = fsCode(e) === 'permission-denied' ? 'このアカウントには登録する権限がありません。' : '登録できませんでした（' + (fsCode(e) || '不明') + '）。';
     }
   });
 }
+
 function gateStart() {
   const cfg = window.FIREBASE_CONFIG;
   if (!window.firebase || typeof window.firebase.initializeApp !== 'function') { gateFail('ログイン機能を読み込めませんでした。ネット接続を確認して、もう一度読み込んでください。'); return; }
   let fbApp;
   try { fbApp = window.firebase.initializeApp(cfg); } catch (e) { gateFail('ログイン機能の設定を読み込めませんでした。'); return; }
-  const auth = fbApp.auth(), ref = fbApp.firestore().collection('content').doc('jukugo');
+  const auth = fbApp.auth(), fs = fbApp.firestore();
+  // the deck list and each deck have their own address (#deck-…); moving between them reloads the page
+  window.addEventListener('hashchange', async () => {
+    if (beforeLeave) { try { await beforeLeave(); } catch (e) { /* unsent answers stay in this browser and go up next time */ } }
+    location.reload();
+  });
   gateNote('ログイン状態を確認しています…');
   let started = false;
   auth.onAuthStateChanged(async (u) => {
     if (started) return; // from here on the app itself follows the login
     if (!u) { gateLogin(auth); return; }
-    gateNote('単語データを読み込んでいます…');
+    const id = deckFromHash();
+    if (!id) { gateDecks(auth, fs, u); return; }
+    gateNote('教材を読み込んでいます…');
     try {
-      const snap = await ref.get();
-      if (!snap.exists) { gateImport(auth, ref); return; }
-      const d = snap.data();
-      const rows = d && typeof d.rows === 'string' ? JSON.parse(d.rows) : null;
-      if (!validRows(rows)) { gateFail('単語データが壊れているようです。', auth); return; }
+      const snap = await fs.collection('content').doc(id).get();
+      if (!snap.exists) { location.hash = ''; return; }
+      const d = snap.data() || {};
+      const rows = typeof d.rows === 'string' ? JSON.parse(d.rows) : null;
+      const deck = normDeck(id, d, rows);
+      if (!deck) { gateFail('教材のデータが壊れているようです。教材ファイルを登録し直してください。', auth); return; }
       started = true;
-      startApp(rows);
+      try { localStorage.setItem('decks.last', JSON.stringify(id)); } catch (e) { /* only a convenience */ }
+      startApp(rows, deck);
     } catch (e) {
       if (fsCode(e) === 'permission-denied') gateDenied(auth, u);
-      else gateFail('単語データを読み込めませんでした（' + (fsCode(e) || '不明') + '）。ネット接続を確認して、もう一度読み込んでください。', auth);
+      else gateFail('教材を読み込めませんでした（' + (fsCode(e) || '不明') + '）。ネット接続を確認して、もう一度読み込んでください。', auth);
     }
   });
 }
 
-function startApp(raw) {
+function startApp(raw, deck) {
 
 // ---------------------------------------------------------------- data
-const items = prepare(raw);
+const DECK = deck;
+const KINDS = DECK.kinds;
+const items = prepare(raw, DECK);
 const N = items.length;
 const NB = Math.ceil(N / BLOCK);
-const N_J = items.filter((it) => it.kind === 'j').length;
+const KIND_COUNTS = KINDS.map((_, k) => items.filter((it) => it.kind === k).length);
+document.title = DECK.title + '｜英語 暗記帳';
 for (const it of items) it.search = (it.p + '\n' + it.m).toLowerCase();
 
 const app = document.getElementById('app');
@@ -608,7 +839,7 @@ const fmt = (n) => n.toLocaleString('ja-JP');
 const ST_LABEL = ['未学習', 'まだ', '覚えた'];
 
 // ---------------------------------------------------------------- progress (always in this browser, and in the account while logged in)
-const LS_PROG = 'jukugo1084.progress.v1', LS_PREFS = 'jukugo1084.prefs.v1';
+const LS_PROG = storeKey(DECK.id) + '.progress.v1', LS_PREFS = storeKey(DECK.id) + '.prefs.v1';
 let localOK = true;
 function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -702,7 +933,7 @@ function stopSync() {
 function startSync(u) {
   stopSync();
   sync.user = u;
-  sync.ref = sync.fb.fs.collection('users').doc(u.uid);
+  sync.ref = progressRef(sync.fb.fs, u.uid, DECK.id);
   const ref = sync.ref;
   sync.slowTimer = setTimeout(() => { sync.slow = true; renderSync(); }, 10000);
   sync.unsub = ref.onSnapshot((snap) => {
@@ -738,7 +969,7 @@ function initSync() {
   sync.fb.auth.onAuthStateChanged((u) => {
     sync.authKnown = true;
     if (u) { if (!sync.user || sync.user.uid !== u.uid) startSync(u); }
-    else { stopSync(); location.reload(); return; }
+    else { stopSync(); history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
     renderSync();
   });
 }
@@ -805,10 +1036,23 @@ async function doAuth(kind) {
   }
   if (form.isConnected) btns.forEach((b) => { b.disabled = false; });
 }
+/* Send what has not been sent yet (up to 3 seconds) before the page goes away. */
+async function flush() {
+  if (sync.timer) { clearTimeout(sync.timer); sync.timer = 0; }
+  const until = Date.now() + 3000;
+  while (sync.inflight && Date.now() < until) await new Promise((r) => setTimeout(r, 100));
+  await Promise.race([push(), new Promise((r) => setTimeout(r, Math.max(0, until - Date.now())))]);
+}
+beforeLeave = flush;
+function goDecks() {
+  if (location.hash) location.hash = ''; // the hashchange handler sends unsent answers, then reloads
+  else flush().then(() => location.reload());
+}
 async function logout() {
   if (!sync.fb) return;
-  if (sync.timer) { clearTimeout(sync.timer); sync.timer = 0; await Promise.race([push(), new Promise((r) => setTimeout(r, 3000))]); }
+  await flush();
   try { await sync.fb.auth.signOut(); } catch (e) { /* stays signed in; the note still says so */ }
+  history.replaceState(null, '', location.pathname + location.search);
   location.reload();
 }
 document.addEventListener('visibilitychange', () => {
@@ -817,8 +1061,10 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------------------------------------------------------------- settings (this browser only)
 const prefs = { blocks: [0], kind: 'all', target: 'todo', dir: 'ej', order: 'seq', size: 20, lst: 'all', lkind: 'all', lsheet: false };
-const HOME_OPTS = { kind: ['all', 'j', 'k'], target: ['todo', 'hold', 'all'], dir: ['ej', 'je'], order: ['seq', 'shuffle'], size: [20, 50, 'all'] };
-const LIST_OPTS = { lst: ['all', '0', '1', '2'], lkind: ['all', 'j', 'k'] };
+const KIND_VALUES = ['all'].concat(KINDS.map((_, i) => String(i)));
+const HOME_OPTS = { kind: KIND_VALUES, target: ['todo', 'hold', 'all'], dir: ['ej', 'je'], order: ['seq', 'shuffle'], size: [20, 50, 'all'] };
+const LIST_OPTS = { lst: ['all', '0', '1', '2'], lkind: KIND_VALUES };
+const KIND_OPTS = [['all', 'すべて']].concat(KINDS.map((k, i) => [String(i), esc(k)]));
 
 function firstOpenBlock() {
   for (let b = 0; b < NB; b++) {
@@ -860,7 +1106,7 @@ function barHTML(c, cls) {
 }
 function topHTML(cur) {
   return `<header class="top">
-    <h1 class="brand"><span>英熟語・構文<b>${N}</b></span><span>暗記帳</span></h1>
+    <div class="top-l"><button type="button" class="back" data-act="decks" aria-label="教材を選ぶ画面に戻る">‹ 教材</button><h1 class="brand">${titleHTML(DECK.title, true)}</h1></div>
     <nav class="tabs" aria-label="画面の切り替え">
       <button type="button" class="tab" data-act="go-home"${cur === 'home' ? ' aria-current="page"' : ''}>学習</button>
       <button type="button" class="tab" data-act="go-list"${cur === 'list' ? ' aria-current="page"' : ''}>一覧</button>
@@ -875,7 +1121,7 @@ function optHTML(name, label, opts) {
 }
 
 // ---- home
-const KIND_T = { all: '熟語＋構文', j: '熟語', k: '構文' };
+const KIND_T = Object.assign({ all: KINDS.join('＋') }, Object.fromEntries(KINDS.map((k, i) => [String(i), k])));
 const TARGET_T = { todo: '未学習＋まだ', hold: 'まだ だけ', all: 'すべて' };
 const DIR_T = { ej: '英語 → 日本語', je: '日本語 → 英語' };
 const ORDER_T = { seq: '番号順', shuffle: 'シャッフル' };
@@ -900,7 +1146,7 @@ function renderHome() {
       <div class="tiles">${tiles}</div>
     </section>
     <section class="setup" aria-label="出題の設定">
-      ${optHTML('kind', '種類', [['all', 'すべて'], ['j', '熟語'], ['k', '構文']])}
+      ${KINDS.length > 1 ? optHTML('kind', '種類', KIND_OPTS) : ''}
       ${optHTML('target', '対象', [['todo', TARGET_T.todo], ['hold', TARGET_T.hold], ['all', TARGET_T.all]])}
       ${optHTML('dir', '出題', [['ej', DIR_T.ej], ['je', DIR_T.je]])}
       ${optHTML('order', '順番', [['seq', ORDER_T.seq], ['shuffle', ORDER_T.shuffle]])}
@@ -913,7 +1159,7 @@ function renderHome() {
 function refreshHome() {
   if (V.view !== 'home' || !$('sum')) return;
   const c = countStatus(P.st, 0, N);
-  $('sum').innerHTML = `<p class="sum-head"><span class="sum-n">${fmt(c[ST_OK])}</span><span class="sum-of">/ ${fmt(N)} を覚えた<span class="vh">。</span>　熟語 <b>${N_J}</b>・構文 <b>${N - N_J}</b></span></p>
+  $('sum').innerHTML = `<p class="sum-head"><span class="sum-n">${fmt(c[ST_OK])}</span><span class="sum-of">/ ${fmt(N)} を覚えた<span class="vh">。</span>${KINDS.length > 1 ? '　' + KINDS.map((k, i) => `${esc(k)} <b>${fmt(KIND_COUNTS[i])}</b>`).join('・') : ''}</span></p>
     ${barHTML(c)}
     <ul class="legend"><li><i class="dot ok"></i>覚えた<b>${fmt(c[ST_OK])}</b></li><li><i class="dot hold"></i>まだ<b>${fmt(c[ST_HOLD])}</b></li><li><i class="dot new"></i>未学習<b>${fmt(c[ST_NEW])}</b></li></ul>`;
   for (let b = 0; b < NB; b++) {
@@ -936,7 +1182,7 @@ function refreshStart() {
   if (!prefs.blocks.length) el.innerHTML = '<strong>出題範囲を1つ以上選んでください。</strong>';
   else if (!n) el.innerHTML = `<strong>この条件に合うカードはありません。</strong>${prefs.target === 'all' ? '' : '対象を「すべて」にすると復習できます。'}`;
   else el.innerHTML = `<span class="nw"><b>${fmt(n)}</b>枚 出題します</span>${pool.length > n ? `<span class="nw">（条件に合う ${fmt(pool.length)}枚のうち）</span>` : ''}`;
-  $('recap').innerHTML = prefs.blocks.length ? [`No. ${rangeLabel(prefs.blocks, N)}`, KIND_T[prefs.kind], TARGET_T[prefs.target], DIR_T[prefs.dir], ORDER_T[prefs.order]].map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ') : '';
+  $('recap').innerHTML = prefs.blocks.length ? [`No. ${rangeLabel(prefs.blocks, N)}`, KINDS.length > 1 ? KIND_T[prefs.kind] : '', TARGET_T[prefs.target], DIR_T[prefs.dir], ORDER_T[prefs.order]].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ') : '';
   $('start-card').disabled = $('start-quiz').disabled = !n;
   $('blocks-all').textContent = prefs.blocks.length === NB ? 'すべて外す' : 'すべて選ぶ';
 }
@@ -962,18 +1208,21 @@ function startSession(mode, ids, dir) {
 }
 function metaHTML(it) {
   const st = P.st[it.i];
-  return `<div class="meta"><span class="no">No. ${it.no}</span><span>${it.kind === 'j' ? '熟語' : '構文'} ${it.kn}</span><span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
+  const kind = KINDS.length > 1 ? `<span>${esc(KINDS[it.kind] || '')}${DECK.kindNumbers ? ' ' + it.kn : ''}</span>` : '';
+  return `<div class="meta"><span class="no">No. ${it.no}</span>${kind}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
 }
+const MASK = DECK.type === 'word';
+const senseText = (it, x, mask) => markup(mask && MASK ? maskWord(x, it.p) : x);
 const phraseHTML = (it) => `<p class="phrase">${markup(it.p)}</p>`;
-const sensesHTML = (it) => `<div class="senses">${it.senses.map((x) => `<p>${markup(x)}</p>`).join('')}</div>`;
-const sensesInline = (it) => it.senses.map(markup).join('<i class="sep">／</i>');
+const sensesHTML = (it, mask) => `<div class="senses">${it.senses.map((x) => `<p>${senseText(it, x, mask)}</p>`).join('')}</div>`;
+const sensesInline = (it, mask) => it.senses.map((x) => senseText(it, x, mask)).join('<i class="sep">／</i>');
 
 function cardHTML(it, s) {
   const ej = s.dir === 'ej';
   return `<article class="card">
-    <div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) : sensesHTML(it)}</div></div>
+    <div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) : sensesHTML(it, true)}</div></div>
     <div class="a-zone${s.revealed ? ' open' : ''}">
-      <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${ej ? sensesHTML(it) : phraseHTML(it)}</div>
+      <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${ej ? sensesHTML(it, false) : phraseHTML(it)}</div>
       <button type="button" class="sheet" aria-label="答えを見る"${s.revealed ? ' tabindex="-1" aria-hidden="true"' : ''}>
         <span class="sheet-grip" aria-hidden="true"></span>
         <span class="sheet-hint">ここを押して答えを見る<small>下へずらすと少しずつ見えます</small></span>
@@ -995,12 +1244,12 @@ function quizHTML(it, s) {
       else if (n === picked) { cls = ' is-wrong'; key = '✕'; }
       else cls = ' is-dim';
     }
-    return `<li><button type="button" class="choice${cls}" data-act="pick" data-n="${n}" data-lang="${ej ? 'ja' : 'en'}"${picked != null ? ' disabled' : ''}><span class="c-key">${key}</span><span class="c-text">${ej ? sensesInline(items[id]) : markup(items[id].p)}</span></button></li>`;
+    return `<li><button type="button" class="choice${cls}" data-act="pick" data-n="${n}" data-lang="${ej ? 'ja' : 'en'}"${picked != null ? ' disabled' : ''}><span class="c-key">${key}</span><span class="c-text">${ej ? sensesInline(items[id], true) : markup(items[id].p)}</span></button></li>`;
   }).join('');
   const verdict = picked == null ? '' : picked === rightN
     ? '<p class="verdict ok" role="status">○ 正解</p>'
     : '<p class="verdict hold" role="status">✕ 不正解です。正しい答えは ○ の選択肢です。</p>';
-  return `<article class="card"><div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) : sensesHTML(it)}</div></div></article>
+  return `<article class="card"><div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) : sensesHTML(it, true)}</div></div></article>
     <ol class="choices">${opts}</ol>${verdict}`;
 }
 function actionsHTML(s) {
@@ -1160,7 +1409,7 @@ function renderList() {
       <input class="search" type="search" id="q" placeholder="英語・日本語で検索" autocomplete="off" spellcheck="false">
       <div class="tools-row">
         <div class="seg sm" role="radiogroup" aria-label="状態で絞り込む">${radiosHTML('lst', [['all', 'すべて'], ['0', '未学習'], ['1', 'まだ'], ['2', '覚えた']], prefs.lst)}</div>
-        <div class="seg sm" role="radiogroup" aria-label="種類で絞り込む">${radiosHTML('lkind', [['all', 'すべて'], ['j', '熟語'], ['k', '構文']], prefs.lkind)}</div>
+        ${KINDS.length > 1 ? `<div class="seg sm" role="radiogroup" aria-label="種類で絞り込む">${radiosHTML('lkind', KIND_OPTS, prefs.lkind)}</div>` : ''}
       </div>
     </div>
     <div class="sticky">
@@ -1179,7 +1428,7 @@ function applyListFilter() {
   const q = V.q.trim().toLowerCase(), kids = rows.children;
   let shown = 0;
   for (let i = 0; i < N; i++) {
-    const ok = (prefs.lst === 'all' || P.st[i] === +prefs.lst) && (prefs.lkind === 'all' || items[i].kind === prefs.lkind) && (!q || items[i].search.includes(q));
+    const ok = (prefs.lst === 'all' || P.st[i] === +prefs.lst) && (prefs.lkind === 'all' || String(items[i].kind) === prefs.lkind) && (!q || items[i].search.includes(q));
     kids[i].hidden = !ok;
     if (ok) shown++;
   }
@@ -1210,6 +1459,7 @@ app.addEventListener('click', (e) => {
   switch (el.dataset.act) {
     case 'go-home': go('home'); break;
     case 'go-list': go('list'); break;
+    case 'decks': goDecks(); break;
     case 'blocks-all':
       prefs.blocks = prefs.blocks.length === NB ? [] : Array.from({ length: NB }, (_, i) => i);
       for (let b = 0; b < NB; b++) $('blk-' + b).checked = prefs.blocks.includes(b);
@@ -1335,7 +1585,7 @@ function restore(d) {
   return false;
 }
 function boot(data) {
-  localOK = lsSet('jukugo1084.probe', 1);
+  localOK = lsSet('decks.probe', 1);
   loadLocal();
   loadPrefs();
   if (!restore(data)) show('home');
