@@ -2,317 +2,355 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1114" media="(prefers-color-scheme: dark)">
 <title>英語 暗記帳</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout idea: a quiet desk with one paper card on it. The only loud thing is the
-     red sheet (赤シート) lying over the answers; everything else is ink on paper. */
-  --desk: #ECEEF1;
-  --paper: #FFFFFF;
-  --ink: #161A22;
-  --ink-2: #596070;
-  --line: #D0D5DD;
-  --rule: #E1E5EC;
-  --sheet: #E5202B;
-  --answer: #C4121F;
-  --ok: #14703F;   --ok-soft: #DDF1E6;   --on-ok: #FFFFFF;
-  --hold: #9A4F00; --hold-soft: #FAEBD7;
-  --sheet-blend: multiply;
-  --ja-stack: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
-  --font-ja: var(--ja-stack);
-  --font-en: "Besley", Georgia, "Times New Roman", var(--ja-stack);
-  --fs-xs: .75rem; --fs-s: .875rem; --fs-m: 1rem; --fs-l: 1.25rem; --fs-xl: 1.75rem;
-  --fs-phrase: clamp(1.7rem, 1.1rem + 3.2vw, 2.75rem);
-  --r: 6px;
-  --lh: 2.5rem; /* one notebook line */
+  /* One accent: the red of a red sheet (赤シート). Green means 覚えた and amber means まだ, on every screen. */
+  --bg: #F4F5F7; --card: #FFFFFF; --tile: #F4F5F7;
+  --ink: #1F2328; --ink-2: #5F6672; --ink-3: #4A505C;
+  --line: #E6E8EC; --line-2: #D5D9E0; --track: #E3E6EB; --chip: #EEF0F3; --dash: #9BA2AD;
+  --accent: #D92D33; --accent-ink: #B4232A; --accent-soft: #FDECEC; --accent-line: #F4B4B6; --on-accent: #FFFFFF;
+  --ok: #1E9E63; --ok-ink: #0E7A47; --ok-soft: #E3F6EC; --ok-btn: #14804F; --on-ok: #FFFFFF;
+  --hold: #F2A20C; --hold-ink: #965A00; --hold-soft: #FFF3DA;
+  --answer: #B4232A; --sheet: #D92D33; --sheet-blend: multiply; --bar-past: #F4B4B6;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06); --shadow-2: 0 2px 10px rgba(16, 24, 40, .08);
+  --font: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  --font-num: "Nunito", var(--font);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --desk: #0F1114; --paper: #1A1D23; --ink: #ECEEF2; --ink-2: #9BA4B3; --line: #323843; --rule: #2A2F38;
-    --sheet: #C8182A; --answer: #FF8E88;
-    --ok: #56C990; --ok-soft: #173326; --on-ok: #0B1F15;
-    --hold: #F0A640; --hold-soft: #3A2A12;
-    --sheet-blend: screen;
+  :root {
+    --bg: #0F1114; --card: #1A1D23; --tile: #23272E;
+    --ink: #ECEEF2; --ink-2: #A3ACBA; --ink-3: #C3C9D3;
+    --line: #2A2F38; --line-2: #3A404B; --track: #2E333C; --chip: #262A31; --dash: #5A6270;
+    --accent: #D92D33; --accent-ink: #FF8E88; --accent-soft: #3A1A1C; --accent-line: #6B2A2E; --on-accent: #FFFFFF;
+    --ok: #3FBF83; --ok-ink: #56C990; --ok-soft: #173326; --ok-btn: #56C990; --on-ok: #0B1F15;
+    --hold: #F0A640; --hold-ink: #F0A640; --hold-soft: #3A2A12;
+    --answer: #FF8E88; --sheet: #C8182A; --sheet-blend: screen; --bar-past: #6B2A2E;
+    --shadow: none; --shadow-2: none;
     color-scheme: dark;
   }
-}
-:root[data-theme="dark"] {
-  --desk: #0F1114; --paper: #1A1D23; --ink: #ECEEF2; --ink-2: #9BA4B3; --line: #323843; --rule: #2A2F38;
-  --sheet: #C8182A; --answer: #FF8E88;
-  --ok: #56C990; --ok-soft: #173326; --on-ok: #0B1F15;
-  --hold: #F0A640; --hold-soft: #3A2A12;
-  --sheet-blend: screen;
-  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 html, body { margin: 0; }
 html.fit, html.fit body, html.fit #app { height: 100%; }
-body { background: var(--desk); color: var(--ink); font: 400 var(--fs-m)/1.6 var(--font-ja); }
-button, input { font: inherit; color: inherit; }
+body { background: var(--bg); color: var(--ink); font: 500 1rem/1.6 var(--font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 [hidden] { display: none !important; }
 h1, h2, h3, p { margin: 0; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.dim { font-weight: 500; opacity: .72; }
-.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 16px; }
-.boot { padding: 40px 16px; color: var(--ink-2); }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.dim { font-weight: 500; opacity: .75; }
+.boot { padding: 40px 20px; color: var(--ink-2); }
+.sub { font-size: .8125rem; color: var(--ink-2); }
+.note { font-size: .8125rem; line-height: 1.7; color: var(--ink-2); }
+.msg { min-height: 1.4em; font-size: .875rem; font-weight: 700; color: var(--hold-ink); }
+.msg:empty { min-height: 0; }
+.h1 { font-size: 1.625rem; font-weight: 800; letter-spacing: .02em; line-height: 1.3; }
+.h1:focus { outline: none; }
+.h2 { font-size: 1rem; font-weight: 800; line-height: 1.5; }
+.card { padding: 16px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.sec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.stack { display: grid; gap: 2px; }
+.nw { white-space: nowrap; }
+.link { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: .8125rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--ink); }
 
-/* ---------- top bar ---------- */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding-block: 18px 12px; }
-.brand { position: relative; isolation: isolate; display: inline-flex; align-items: baseline; gap: .35em; min-width: 0; padding: .3em .25em .3em 0; font-size: var(--fs-l); line-height: 1.2; font-weight: 900; letter-spacing: .02em; white-space: nowrap; }
-.brand b { font: 800 1.3em/1 var(--font-en); letter-spacing: 0; }
-.mark { position: relative; padding: 0 .2em; }
-.mark::after { content: ""; position: absolute; top: -.3em; bottom: -.3em; left: -.05em; right: -.05em; background: var(--sheet); mix-blend-mode: var(--sheet-blend); transform: rotate(-2.2deg); border-radius: 2px; pointer-events: none; }
-@media (max-width: 400px) { .brand { font-size: 1.1rem; } }
-.top-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.back { flex: none; display: inline-flex; align-items: center; padding: 6px 12px 6px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); font-size: var(--fs-s); font-weight: 700; line-height: 1.4; }
-.back:hover { color: var(--ink); border-color: var(--ink); }
-.tabs { display: flex; gap: 2px; padding: 2px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); }
-.tab { border: 0; background: transparent; padding: 6px 18px; border-radius: 999px; font-weight: 700; font-size: var(--fs-s); color: var(--ink-2); }
-.tab[aria-current="page"] { background: var(--ink); color: var(--paper); }
-@media (max-width: 479px) { .tabs { width: 100%; } .tab { flex: 1; padding-block: 8px; } }
+/* ---------- buttons ---------- */
+.btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 52px; padding: 10px 16px; border: 2px solid transparent; border-radius: 14px; background: var(--chip); color: var(--ink-3); font-size: 1rem; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.line { border-color: var(--accent); background: var(--card); color: var(--accent-ink); }
+.btn.ok { background: var(--ok-btn); color: var(--on-ok); }
+.btn.hold { border-color: var(--hold); background: var(--hold-soft); color: var(--hold-ink); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn .btn-n { font-weight: 500; }
+.btn kbd { margin-left: 4px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; font: 700 .6875rem/1.2 var(--font-num); opacity: .65; }
+@media (hover: none), (pointer: coarse) { .btn kbd { display: none; } }
+.icon-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+.speak { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--line-2); border-radius: 50%; background: var(--card); color: var(--ink); }
 
-/* ---------- shared pieces ---------- */
-.label { font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); letter-spacing: .04em; }
-.label small { font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0; margin-left: .9em; }
-.bar { display: flex; height: 10px; border-radius: 2px; overflow: hidden; background: var(--line); }
-.bar i { display: block; height: 100%; min-width: 0; }
+/* ---------- progress pieces ---------- */
+.bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--track); }
+.bar.lg { height: 12px; }
+.bar.xs { height: 6px; }
+.bar i { display: block; min-width: 0; height: 100%; }
 .bar .ok { background: var(--ok); }
 .bar .hold { background: var(--hold); }
-.bar.mini { height: 5px; }
-.bar.thin { width: 100%; height: 4px; }
-.bar.thin i { background: var(--ink); transition: width .25s ease; }
-.pill { display: inline-flex; align-items: center; gap: .35em; padding: 2px 9px; border-radius: 999px; border: 1.5px solid transparent; background: transparent; font-size: var(--fs-xs); font-weight: 700; line-height: 1.6; white-space: nowrap; }
-.pill.st-0 { color: var(--ink-2); border-color: var(--line); }
-.pill.st-1 { color: var(--hold); background: var(--hold-soft); }
-.pill.st-2 { color: var(--ok); background: var(--ok-soft); }
-.pill.st-1::before { content: "△"; }
-.pill.st-2::before { content: "○"; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 18px; border-radius: 8px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 700; font-size: var(--fs-m); line-height: 1.3; text-align: center; }
-.btn.primary { background: var(--ink); color: var(--paper); }
-.btn.ok { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
-.btn.hold { background: var(--hold-soft); border-color: var(--hold); color: var(--hold); }
-.btn:disabled { opacity: .4; cursor: not-allowed; }
-.btn kbd { font: 500 var(--fs-xs)/1 var(--font-ja); padding: 3px 6px; border-radius: 4px; border: 1px solid currentColor; opacity: .6; }
-@media (hover: none), (pointer: coarse) { .btn kbd { display: none; } }
-.link { border: 0; background: none; padding: 4px 0; color: var(--ink-2); font-size: var(--fs-s); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.ghost { border: 0; background: transparent; padding: 8px 6px; border-radius: 6px; font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
-.ghost:disabled { opacity: .35; cursor: default; }
-.note { font-size: var(--fs-s); color: var(--ink-2); }
-.seg { position: relative; display: flex; gap: 2px; padding: 2px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); }
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg label { flex: 1; padding: 8px 6px; border-radius: 4px; text-align: center; font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); white-space: nowrap; cursor: pointer; }
-.seg input:checked + label { background: var(--ink); color: var(--paper); }
-.seg input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
-.seg.sm label { padding: 6px 10px; font-size: var(--fs-xs); }
-
-/* ---------- home ---------- */
-.home { display: grid; gap: 26px; padding-bottom: 44px; grid-template-areas: "sum" "start" "range" "setup" "foot"; }
-.sum { grid-area: sum; display: grid; gap: 10px; padding-top: 10px; }
-.sum-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.sum-n { font: 800 clamp(2.75rem, 2rem + 4vw, 4rem)/1 var(--font-en); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.sum-of { color: var(--ink-2); font-weight: 500; }
-.sum-of b { color: var(--ink); font-weight: 700; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-s); color: var(--ink-2); }
-.legend b { margin-left: .35em; color: var(--ink); font-family: var(--font-en); font-variant-numeric: tabular-nums; }
-.dot { display: inline-block; width: .65em; height: .65em; margin-right: .4em; border-radius: 50%; }
+.meter { display: block; height: 10px; border-radius: 999px; overflow: hidden; background: var(--track); }
+.meter i { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--accent); transition: width .25s ease; }
+.pill { display: inline-flex; align-items: center; justify-content: center; padding: 2px 10px; border: 0; border-radius: 999px; font-size: .75rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.st-0 { background: var(--chip); color: var(--ink-3); }
+.st-1 { background: var(--hold-soft); color: var(--hold-ink); }
+.st-2 { background: var(--ok-soft); color: var(--ok-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: .8125rem; color: var(--ink-2); }
+.legend b { color: var(--ink); font-family: var(--font-num); }
+.dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
 .dot.ok { background: var(--ok); }
 .dot.hold { background: var(--hold); }
-.dot.new { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.dot.new { background: var(--track); box-shadow: inset 0 0 0 1.5px var(--dash); }
 
-.start { grid-area: start; display: grid; gap: 12px; padding: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
-.start-count { font-size: var(--fs-s); color: var(--ink-2); min-height: 2.6rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .3em; }
-.start-count b { font: 800 2.25rem/1 var(--font-en); color: var(--ink); font-variant-numeric: tabular-nums; }
-.start-count strong { color: var(--ink); font-weight: 700; }
-.recap { font-size: var(--fs-s); color: var(--ink-2); line-height: 1.7; }
+/* ---------- book covers: a colour and one big character, nothing else ---------- */
+.cover { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 12px 12px 12px 18px; border-radius: 6px 9px 9px 6px; background: #33363D; color: #FFFFFF; }
+.cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7px; background: rgba(0, 0, 0, .18); }
+.cover-ch { font-size: 4rem; font-weight: 800; line-height: 1; }
+.cover-n { font-size: .8125rem; font-weight: 700; }
+.cover.mini { flex: none; justify-content: center; align-items: center; width: 56px; height: 74px; padding: 0 0 0 5px; }
+.cover.mini::before { width: 5px; }
+.cover.mini .cover-ch { font-size: 1.875rem; }
+.cover.tiny { flex: none; justify-content: center; align-items: center; width: 34px; height: 44px; padding: 0 0 0 3px; border-radius: 4px 6px 6px 4px; font-size: 1.125rem; font-weight: 800; }
+.cover.tiny::before { width: 4px; }
 
-.range { grid-area: range; min-width: 0; }
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.sec-head .link { flex: none; white-space: nowrap; }
-.nw { white-space: nowrap; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 12px; }
-.cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
-.cells i { aspect-ratio: 1; border-radius: 1.5px; background: var(--line); }
-.cells i.s1 { background: var(--hold); }
-.cells i.s2 { background: var(--ok); }
-@media (min-width: 900px) { .tiles { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); } }
-.tile { position: relative; display: block; }
-.tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.tile-body { position: relative; display: grid; gap: 7px; padding: 10px 10px 9px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); }
-.tile-body::after { content: "✓"; position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 900 .75rem/1 var(--font-ja); visibility: hidden; }
-.tile-range { font: 700 .9375rem/1.2 var(--font-en); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tile-stat { display: grid; gap: 5px; }
-.tile-count { display: flex; align-items: center; font-size: var(--fs-xs); line-height: 1.3; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tile input:checked + .tile-body { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.tile input:checked + .tile-body::after { visibility: visible; }
-.tile input:focus-visible + .tile-body { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-.setup { grid-area: setup; display: grid; gap: 10px; min-width: 0; }
-.opt { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: center; gap: 10px; }
-
-.foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-2); }
-.acct { flex: 1 1 320px; display: grid; justify-items: start; gap: 8px; max-width: 520px; }
-.acct > .note { max-width: 62ch; }
-.foot > .link { font-size: var(--fs-xs); }
-.login-box { width: 100%; padding: 12px 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); }
-.login-box summary { cursor: pointer; font-weight: 700; color: var(--ink); }
-.login-box[open] summary { margin-bottom: 10px; }
-.login-box > .note { margin-top: 10px; font-size: var(--fs-xs); }
-.login { display: grid; gap: 6px; }
-.login label { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2); }
-.login input { width: 100%; margin-bottom: 4px; padding: 10px 12px; background: var(--desk); border: 1.5px solid var(--line); border-radius: var(--r); font-size: 1rem; }
-.login-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-.login-btns .btn { min-height: 46px; }
-.login .link { justify-self: start; font-size: var(--fs-xs); }
-.login-msg { min-height: 1.4em; font-size: var(--fs-s); font-weight: 700; color: var(--hold); }
-.gate { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; }
-.gate-card { width: 100%; max-width: 400px; display: grid; gap: 16px; padding: 24px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
-.gate-card .brand { justify-self: start; }
-/* deck list */
-.decks { display: grid; gap: 14px; padding-bottom: 44px; }
-.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-2); }
-.deck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.deck { position: relative; display: grid; gap: 12px; height: 100%; padding: 18px 18px 16px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); color: var(--ink); text-decoration: none; }
-.deck:hover { border-color: var(--ink); }
-.deck:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.deck-title { font-size: 1.2rem; font-weight: 900; line-height: 1.3; text-wrap: balance; }
-.deck-title b { font: 800 1.3em/1 var(--font-en); }
-.deck.last .deck-title { padding-right: 3.6em; }
-.deck-sub { font-size: var(--fs-s); color: var(--ink-2); }
-.deck-sub b { color: var(--ink); font-family: var(--font-en); font-variant-numeric: tabular-nums; }
-.deck-num { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-2); }
-.deck-num b { font: 800 2.25rem/1 var(--font-en); color: var(--ink); font-variant-numeric: tabular-nums; }
-.deck-strip { display: flex; gap: 2px; height: 30px; }
-.deck-strip .blk { flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; background: var(--line); border-radius: 2px; overflow: hidden; }
-.deck-strip .o { flex: none; background: var(--ok); }
-.deck-strip .h { flex: none; background: var(--hold); }
-.deck-go { justify-self: end; font-size: var(--fs-s); font-weight: 700; }
-.chip { position: absolute; top: 16px; right: 16px; padding: 1px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: var(--fs-xs); font-weight: 700; line-height: 1.7; }
-.deck-add { display: grid; justify-items: start; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-.deck-add .btn { min-height: 44px; font-size: var(--fs-s); }
-.vh:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
-.empty-decks { padding: 18px; background: var(--paper); border: 1.5px dashed var(--line); border-radius: var(--r); color: var(--ink-2); }
-.gate-lead { color: var(--ink-2); font-size: var(--fs-s); line-height: 1.7; }
+/* ---------- login ---------- */
+.gate { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; }
+.gate-card { width: 100%; max-width: 400px; display: grid; gap: 16px; padding: 28px 22px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow-2); }
+.brand { position: relative; isolation: isolate; justify-self: start; display: inline-flex; align-items: baseline; gap: .25em; padding: .25em 0; font-size: 1.375rem; font-weight: 800; letter-spacing: .02em; line-height: 1.2; white-space: nowrap; }
+.mark { position: relative; padding: 0 .2em; }
+.mark::after { content: ""; position: absolute; top: -.28em; bottom: -.28em; left: -.05em; right: -.05em; border-radius: 3px; background: var(--sheet); mix-blend-mode: var(--sheet-blend); transform: rotate(-2.2deg); pointer-events: none; }
+.gate-lead { font-size: .875rem; line-height: 1.7; color: var(--ink-2); }
 .gate-lead strong { color: var(--ink); }
-.gate-card > .link { justify-self: start; }
-.uid { font-size: var(--fs-xs); overflow-wrap: anywhere; }
-@media (min-width: 900px) {
-  .home { grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); grid-template-areas: "sum start" "range start" "setup start" "foot foot"; column-gap: 44px; }
-  .start { position: sticky; top: 16px; align-self: start; margin-top: 10px; }
-}
+.login { display: grid; gap: 6px; }
+.login label { font-size: .75rem; font-weight: 700; color: var(--ink-2); }
+.login input { width: 100%; min-height: 48px; margin-bottom: 6px; padding: 10px 14px; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--bg); font-size: 1rem; }
+.login .btn { margin-top: 6px; }
+.uid { font-size: .75rem; overflow-wrap: anywhere; }
 
-/* ---------- study ---------- */
-.study { height: 100%; display: flex; flex-direction: column; }
-.s-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; max-width: 792px; margin-inline: auto; padding: 10px 16px 8px; }
-.s-prog { display: grid; gap: 5px; justify-items: center; }
-.s-count { font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.s-count b { font-family: var(--font-en); font-size: 1.05rem; color: var(--ink); }
-.s-main { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-rows: minmax(min-content, 1fr); justify-items: center; align-items: center; padding: 4px 16px 10px; }
-.card { width: 100%; max-width: 760px; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--paper); border-radius: var(--r); box-shadow: 0 0 0 1px var(--line), 0 18px 34px -24px rgb(0 0 0 / .45); overflow: hidden; }
-.s-main > .card { height: 100%; min-height: 330px; max-height: 600px; }
-.q { display: flex; flex-direction: column; min-height: 0; padding: 16px 20px 20px; }
-.meta { display: flex; align-items: center; gap: 10px; font-size: var(--fs-xs); color: var(--ink-2); }
-.meta .no { font: 700 var(--fs-s)/1 var(--font-en); font-variant-numeric: tabular-nums; color: var(--ink); }
+/* ---------- shelf, record, settings (the three tabs) ---------- */
+.page { display: flex; flex-direction: column; gap: 16px; max-width: 560px; margin-inline: auto; padding: 20px 20px calc(96px + env(safe-area-inset-bottom)); }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.streak-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: .875rem; font-weight: 800; }
+.goal { display: grid; gap: 8px; padding: 12px 16px; }
+.goal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.goal-t { font-size: .875rem; font-weight: 800; }
+.goal-n { font-size: .8125rem; color: var(--ink-2); }
+.goal-n b { font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.goal.done .meter i { background: var(--ok); }
+.goal.done .goal-n { color: var(--ok-ink); font-weight: 800; }
+.resume { display: grid; gap: 14px; }
+.resume-row { display: flex; align-items: center; gap: 14px; }
+.resume-txt { display: grid; gap: 2px; min-width: 0; }
+.resume-k { font-size: .75rem; font-weight: 800; color: var(--accent-ink); }
+.resume-title { font-size: 1.0625rem; font-weight: 800; line-height: 1.4; }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.book { display: flex; flex-direction: column; gap: 9px; height: 100%; padding: 12px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.book:hover .cover { filter: brightness(1.06); }
+.book .cover { aspect-ratio: 3 / 4; max-height: 220px; }
+.book-title { font-size: .9375rem; font-weight: 800; line-height: 1.4; }
+.book-num { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; font-size: .75rem; color: var(--ink-2); }
+.book-num b { color: var(--ink); }
+.pct { font-weight: 800; color: var(--ok-ink); }
+.empty-box { padding: 18px; border: 2px dashed var(--dash); border-radius: 16px; color: var(--ink-2); }
+.add { display: grid; gap: 8px; }
+.btn-dashed { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 2px dashed var(--dash); border-radius: 14px; color: var(--ink-3); font-size: .9375rem; font-weight: 800; cursor: pointer; }
+.vh:focus-visible + label { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--card); }
+.tabbar-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; margin-inline: auto; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; padding: 6px 0; border: 0; background: none; color: var(--ink-2); font-size: .6875rem; font-weight: 700; }
+.tab[aria-current="page"] { color: var(--accent-ink); font-weight: 800; }
+.streak-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.streak-n { color: var(--accent-ink); font-size: 1.125rem; font-weight: 800; }
+.streak-n b { font-size: 2.75rem; line-height: 1; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.day-t { font-size: .6875rem; line-height: 1.3; text-align: center; color: var(--ink-2); }
+.day.today .day-t { color: var(--accent-ink); font-weight: 800; }
+.dd { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 2px solid var(--dash); border-radius: 50%; }
+.dd.on { border: 0; background: var(--accent); color: #FFFFFF; }
+.day.today .dd { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent-line); }
+.big { font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.chart { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 10px; height: 130px; margin-top: 30px; border-bottom: 1px solid var(--track); }
+.col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.col-n { font-size: .6875rem; font-weight: 800; color: var(--ink-2); }
+.col-bar { width: 100%; max-width: 26px; min-height: 2px; border-radius: 6px 6px 2px 2px; background: var(--bar-past); }
+.col.today .col-n { color: var(--accent-ink); }
+.col.today .col-bar { background: var(--accent); }
+.goal-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--hold); pointer-events: none; }
+.goal-tag { position: absolute; left: 0; margin-bottom: 2px; padding-right: 4px; background: var(--card); color: var(--hold-ink); font-size: .6875rem; font-weight: 800; line-height: 1.4; }
+.chart-x { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 6px; text-align: center; font-size: .6875rem; color: var(--ink-2); }
+.chart-x .today { color: var(--accent-ink); font-weight: 800; }
+.dk { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.dk-mid { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.dk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dk-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 800; }
+.dk-n { flex: none; font-size: .75rem; color: var(--ink-2); }
+.dk-pct { flex: none; width: 44px; text-align: right; font-size: .875rem; font-weight: 800; color: var(--ok-ink); }
+.set { display: grid; gap: 10px; }
+.set-row { display: flex; align-items: center; gap: 12px; }
+.select, .pill-sel { position: relative; flex: none; display: inline-flex; align-items: center; }
+.select select, .pill-sel select { -webkit-appearance: none; appearance: none; min-height: 44px; padding: 0 36px 0 14px; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 1rem; font-weight: 700; cursor: pointer; }
+.pill-sel select { border-radius: 999px; font-size: .875rem; }
+.select svg, .pill-sel svg { position: absolute; right: 12px; color: var(--ink-2); pointer-events: none; }
+.saved { font-size: .8125rem; font-weight: 700; color: var(--ok-ink); }
+.acct-mail { font-weight: 700; overflow-wrap: anywhere; }
+.set .btn { justify-self: start; width: auto; min-width: 160px; }
+
+/* ---------- inside a deck ---------- */
+.deck-page, .list-page, .res-page { max-width: 560px; margin-inline: auto; }
+.deck-page { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+.bar-head { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(80px, 1fr) minmax(0, 2.4fr) minmax(80px, 1fr); align-items: center; min-height: 56px; padding: 0 8px; background: var(--bg); }
+.head-back { justify-self: start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 8px 0 2px; border: 0; background: none; color: var(--ink); font-size: .875rem; font-weight: 700; }
+.head-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+.bar-head .icon-btn { justify-self: end; }
+.bar-head.solo { display: flex; }
+.deck-main { display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 0; }
+.prog { display: grid; gap: 12px; }
+.sum-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.sum-n { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.sum-of { font-size: .875rem; color: var(--ink-2); }
+.pct-pill { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok-ink); font-size: .8125rem; font-weight: 800; }
+.blocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.blk { position: relative; display: block; }
+.blk input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.blk-body { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-height: 44px; padding: 5px 8px; border: 2px solid var(--tile); border-radius: 10px; background: var(--tile); }
+.blk-t { display: flex; align-items: center; justify-content: space-between; gap: 2px; font-family: var(--font-num); font-size: .8125rem; font-weight: 800; line-height: 1.2; }
+.blk-t svg { width: 14px; height: 14px; color: var(--accent-ink); visibility: hidden; }
+.blk input:checked + .blk-body { border-color: var(--accent); background: var(--accent-soft); }
+.blk input:checked + .blk-body .blk-t svg { visibility: visible; }
+.blk input:focus-visible + .blk-body { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.range-sum { margin-top: 12px; font-size: .8125rem; line-height: 1.6; color: var(--ink-2); }
+.range-sum b { color: var(--ink); }
+.warn { color: var(--accent-ink); font-weight: 800; }
+.setup { display: grid; gap: 10px; }
+.pills { display: flex; gap: 8px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.sync-note { font-size: .8125rem; font-weight: 700; color: var(--hold-ink); }
+.sync-note:empty { display: none; }
+.cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); }
+.cta-in { display: grid; gap: 10px; max-width: 520px; margin-inline: auto; }
+.cta-in .btn.line { min-height: 48px; }
+
+/* ---------- studying ---------- */
+.study { display: flex; flex-direction: column; height: 100%; max-width: 560px; margin-inline: auto; }
+.s-top { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 8px 6px 6px; }
+.s-meter { flex: 1; }
+.s-count { flex: none; min-width: 3.5em; text-align: right; font-size: .875rem; font-weight: 800; color: var(--ink-2); }
+.s-main { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 20px 6px; }
+.s-actions { display: grid; gap: 8px; padding: 8px 20px calc(16px + env(safe-area-inset-bottom)); }
+.acts-hint { text-align: center; font-size: .75rem; color: var(--ink-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.two .btn { min-height: 56px; font-size: 1.0625rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .75rem; color: var(--ink-2); }
+.meta .no { font-size: .875rem; font-weight: 800; }
 .meta .pill { margin-left: auto; }
-.q-body { margin-block: auto; padding-block: 16px; }
-.phrase { font: 700 var(--fs-phrase)/1.25 var(--font-en); text-wrap: balance; overflow-wrap: anywhere; }
-.q .senses p { font-size: clamp(1.25rem, 1rem + 1.6vw, 1.75rem); font-weight: 700; line-height: 1.5; text-wrap: balance; }
-.q .senses p + p { margin-top: .35em; }
-
-/* the answer lies on ruled paper under the red sheet; both move with the same timing */
-.a-zone { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: calc(var(--lh) * 4); border-top: 1px solid var(--line);
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px), var(--rule) var(--lh)) var(--paper); }
-.answer { grid-area: 1 / 1; min-width: 0; padding: 0 20px; color: var(--answer); clip-path: inset(0 0 100% 0); transition: clip-path .34s cubic-bezier(.2, .8, .2, 1); }
-.answer .senses p { font-size: clamp(1.15rem, 1rem + .9vw, 1.4rem); font-weight: 700; line-height: var(--lh); }
-.answer .phrase { font-size: clamp(1.3rem, 1.05rem + 1.4vw, 1.75rem); line-height: var(--lh); text-wrap: wrap; }
-.sheet { grid-area: 1 / 1; position: relative; z-index: 1; display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%; margin: 0; padding: 14px 16px; border: 0; border-radius: 0;
-  background: var(--sheet) linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .13) 50%, transparent 62%); mix-blend-mode: var(--sheet-blend); color: #fff;
-  cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
-.sheet:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-.sheet-grip { width: 44px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .75); }
-.sheet-hint { font-size: var(--fs-s); font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
-.sheet-hint small { display: block; font-size: var(--fs-xs); font-weight: 500; letter-spacing: .02em; opacity: .9; }
+.meta.center { justify-content: center; }
+.meta.center .pill { margin-left: 0; }
+.q-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.phrase { font-family: var(--font-num); font-size: clamp(1.75rem, 1.2rem + 3vw, 2.6rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; text-wrap: balance; }
+.q-body .senses p { font-size: clamp(1.15rem, 1rem + 1.2vw, 1.5rem); font-weight: 800; line-height: 1.5; text-wrap: balance; }
+.q-body .senses p + p { margin-top: .3em; }
+.s-card { flex: 1; display: flex; flex-direction: column; min-height: 340px; max-height: 660px; padding: 0; overflow: hidden; border-radius: 20px; box-shadow: var(--shadow-2); }
+.s-card .q { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 16px 18px; }
+.s-card .q-body { flex: 1; padding: 12px 0; }
+/* the answer lies under the red sheet; tap it, or slide it down to uncover the answer bit by bit */
+.a-zone { position: relative; isolation: isolate; display: grid; min-height: 190px; overflow: hidden; border-top: 1.5px dashed var(--line-2); }
+.answer { grid-area: 1 / 1; min-width: 0; padding: 20px 24px; color: var(--answer); clip-path: inset(0 0 100% 0); transition: clip-path .34s cubic-bezier(.2, .8, .2, 1); }
+.answer .senses p { font-size: clamp(1.1rem, 1rem + .8vw, 1.35rem); font-weight: 800; line-height: 1.6; }
+.answer .phrase { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 1.9rem); }
+.sheet { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 0; padding: 14px 16px; border: 0; border-radius: 0; background: var(--sheet); color: #FFFFFF; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
+.sheet:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; }
+.sheet-grip { width: 44px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, .8); }
+.sheet-hint { font-size: 1.0625rem; font-weight: 800; line-height: 1.5; text-align: center; }
+.sheet-hint small { display: block; font-size: .75rem; font-weight: 500; }
 .a-zone.dragging .sheet, .a-zone.dragging .answer { transition: none; }
 .a-zone.dragging .sheet { cursor: grabbing; }
 .a-zone.open .sheet { transform: translateY(102%); pointer-events: none; }
 .a-zone.open .answer { clip-path: inset(0 0 0% 0); }
-@media (prefers-reduced-motion: reduce) { .sheet, .answer, .bar.thin i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .answer, .meter i { transition: none; } }
 @media (forced-colors: active) { .sheet { border: 2px solid ButtonText; } }
-
-.s-actions { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; width: 100%; max-width: 792px; min-height: 80px; margin-inline: auto; padding: 8px 16px 18px; }
-.s-actions .wide, .acts-hint { grid-column: 1 / -1; }
-.acts-hint { text-align: center; font-size: var(--fs-s); color: var(--ink-2); }
-
-/* quiz */
-.s-main.quiz { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; }
-.s-main.quiz > .card { flex: 0 0 auto; height: auto; min-height: 0; max-height: none; grid-template-rows: auto; }
-.s-main.quiz .q { min-height: 150px; }
-.choices { list-style: none; width: 100%; max-width: 760px; margin: 0; padding: 0; display: grid; gap: 8px; }
-@media (min-width: 700px) { .choices { grid-template-columns: 1fr 1fr; } }
-.choice { width: 100%; height: 100%; min-height: 58px; display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-items: center; gap: 10px; padding: 11px 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); color: var(--ink); font-weight: 500; line-height: 1.45; text-align: left; }
-.choice:disabled { cursor: default; color: var(--ink); }
-.choice[data-lang="en"] .c-text { font-family: var(--font-en); font-weight: 700; font-size: 1.05rem; }
-.c-key { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1.5px solid var(--line); border-radius: 50%; font: 700 var(--fs-s)/1 var(--font-en); color: var(--ink-2); }
-.choice.is-right { border-color: var(--ok); background: var(--ok-soft); }
-.choice.is-right .c-key { border-color: var(--ok); background: var(--ok); color: var(--on-ok); }
-.choice.is-wrong { border-color: var(--hold); background: var(--hold-soft); }
-.choice.is-wrong .c-key { border-color: var(--hold); color: var(--hold); }
-.choice.is-dim { opacity: .5; }
-.sep { margin: 0 .4em; font-style: normal; opacity: .45; }
-.verdict { width: 100%; max-width: 760px; min-height: 1.6em; font-weight: 700; }
-.verdict.ok { color: var(--ok); }
-.verdict.hold { color: var(--hold); }
+.q-area { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 170px; padding: 8px 0; text-align: center; }
+.combo { padding: 3px 12px; border: 1.5px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: .8125rem; font-weight: 800; }
+.combo.off { visibility: hidden; }
+.verdict { min-height: 1.5em; font-size: 1.5rem; font-weight: 800; line-height: 1.4; }
+.verdict.ok { color: var(--ok-ink); }
+.verdict.ng { color: var(--accent-ink); }
+.choices { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 16px; border: 2px solid var(--line-2); border-radius: 14px; background: var(--card); color: var(--ink); font-size: .9375rem; font-weight: 700; line-height: 1.45; text-align: left; }
+.choice:disabled { cursor: default; }
+.choice[data-lang="en"] .c-text { font-family: var(--font-num); font-size: 1.0625rem; font-weight: 800; }
+.c-key { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1.5px solid var(--line-2); border-radius: 50%; font-size: .8125rem; font-weight: 800; color: var(--ink-2); }
+.c-key.ok { border: 0; background: var(--ok); color: var(--on-ok); }
+.c-key.ng { border: 0; background: var(--accent); color: #FFFFFF; }
+.choice.is-right { border-color: var(--ok); background: var(--ok-soft); font-weight: 800; }
+.choice.is-wrong { border-color: var(--accent); background: var(--accent-soft); font-weight: 800; }
+.choice.is-dim { border-color: var(--line); color: var(--ink-2); }
+.sep { margin: 0 .35em; font-style: normal; opacity: .5; }
+@media (max-height: 720px) {
+  .s-top { min-height: 48px; padding-block: 2px; }
+  .q-area { min-height: 0; gap: 6px; padding: 2px 0; }
+  .q-area .phrase { font-size: clamp(1.5rem, 1.1rem + 2.4vw, 2.1rem); }
+  .q-area .speak { width: 40px; height: 40px; }
+  .verdict { min-height: 1.4em; font-size: 1.25rem; }
+  .choices { gap: 8px; }
+  .choice { min-height: 52px; padding-block: 8px; }
+  .s-main { gap: 6px; }
+  .s-actions .btn { min-height: 48px; }
+  .s-card { min-height: 300px; }
+  .a-zone { min-height: 160px; }
+}
 
 /* ---------- result ---------- */
-.result { max-width: 760px; display: grid; gap: 18px; padding-block: 12px 44px; }
-.eyebrow { font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); letter-spacing: .06em; }
-.result h2 { font-size: var(--fs-xl); font-weight: 900; line-height: 1.3; text-wrap: balance; }
-.res-nums { display: flex; gap: 32px; }
-.res b { display: block; font: 800 3.25rem/1.1 var(--font-en); font-variant-numeric: tabular-nums; }
-.res span { font-size: var(--fs-s); font-weight: 700; }
-.res.ok { color: var(--ok); }
-.res.hold { color: var(--hold); }
-.btn-col { display: grid; gap: 10px; max-width: 420px; }
-.result h3 { margin-top: 6px; font-size: var(--fs-m); }
-.mini { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.mini li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.mini .no { grid-row: span 2; color: var(--ink-2); font: 700 var(--fs-s)/1.9 var(--font-en); font-variant-numeric: tabular-nums; }
-.mini .p { font: 700 1.05rem/1.4 var(--font-en); overflow-wrap: anywhere; }
-.mini .m { color: var(--answer); font-size: var(--fs-s); font-weight: 500; }
+.res-page { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+.res-main { display: flex; flex-direction: column; gap: 12px; padding: 0 20px; }
+.res-h { text-align: center; font-size: 1.5rem; font-weight: 800; }
+.res-main > .sub { text-align: center; }
+.res-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 20px 16px; border-radius: 20px; }
+.tag { padding: 3px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: .8125rem; font-weight: 800; }
+.res-n { font-size: 3.75rem; font-weight: 800; line-height: 1; }
+.res-n small { font-size: 1.75rem; color: var(--ink-2); }
+.res-stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding-top: 12px; border-top: 1px solid var(--line); }
+.res-stats > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.res-stats > div + div { border-left: 1px solid var(--line); }
+.res-stats .k { font-size: .75rem; color: var(--ink-2); }
+.res-stats b { font-size: .875rem; }
+.res-stats b .num { font-size: 1.375rem; }
+.res-btns { display: grid; gap: 10px; }
+.res-list { margin-top: 6px; padding: 16px 16px 6px; }
+.cnt { margin-left: 4px; }
+.cnt.ok { color: var(--ok-ink); }
+.cnt.ng { color: var(--accent-ink); }
+.r-rows { margin: 4px 0 0; padding: 0; list-style: none; }
+.r-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.r-row:last-child { border-bottom: 0; }
+.r-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.r-p { font-family: var(--font-num); font-size: 1.0625rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.r-m { font-size: .8125rem; color: var(--ink-2); }
+.st-btn { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 12px; border: 0; border-radius: 12px; font-size: .8125rem; font-weight: 800; }
 
 /* ---------- list ---------- */
-.list { padding-bottom: 60px; }
-.tools { display: grid; gap: 10px; padding: 6px 0 10px; }
-.tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.search { width: 100%; padding: 11px 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r); font-size: var(--fs-m); }
-.sticky { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 8px 0; background: var(--desk); border-bottom: 1px solid var(--line); }
-.switch { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
-.switch input { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 40px; height: 24px; margin: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: background .15s; }
-.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); transition: transform .15s; }
-.switch input:checked { background: var(--sheet); }
+.list-page { padding-bottom: 60px; }
+.tools { display: grid; gap: 10px; padding: 4px 20px 10px; }
+.search { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--card); font-size: 1rem; }
+.tools-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sticky { position: sticky; top: 56px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 4px 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 700; cursor: pointer; }
+.switch input { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 40px; height: 24px; margin: 0; border-radius: 999px; background: var(--line-2); cursor: pointer; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: transform .15s; }
+.switch input:checked { background: var(--accent); }
 .switch input:checked::after { transform: translateX(16px); }
-.list-count { font-size: var(--fs-s); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.list-count b { color: var(--ink); font-family: var(--font-en); }
-.rows { list-style: none; margin: 0; padding: 0; }
-.row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; grid-template-areas: "no p st" ". m m"; align-items: baseline; gap: 2px 10px; padding: 11px 0; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 64px; }
-.row .no { grid-area: no; color: var(--ink-2); font: 700 var(--fs-s)/1.6 var(--font-en); font-variant-numeric: tabular-nums; }
-.row .p { grid-area: p; font: 700 1.05rem/1.45 var(--font-en); overflow-wrap: anywhere; }
-.row .m { grid-area: m; justify-self: start; color: var(--answer); font-size: .95rem; font-weight: 500; border-radius: 2px; }
-.row .pill { grid-area: st; cursor: pointer; }
-@media (min-width: 760px) { .row { grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 1.25fr) auto; grid-template-areas: "no p m st"; gap: 0 18px; } }
+.list-count { font-size: .8125rem; color: var(--ink-2); }
+.list-count b { color: var(--ink); font-family: var(--font-num); }
+.rows { margin: 0; padding: 0 20px; list-style: none; }
+.row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; grid-template-areas: "no p st" ". m st"; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 72px; }
+.row .no { grid-area: no; align-self: start; padding-top: 3px; font-family: var(--font-num); font-size: .8125rem; font-weight: 800; color: var(--ink-2); }
+.row .p { grid-area: p; font-family: var(--font-num); font-size: 1.0625rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.row .m { grid-area: m; justify-self: start; border-radius: 3px; color: var(--answer); font-size: .875rem; font-weight: 700; }
+.row .pill { grid-area: st; min-height: 40px; padding: 0 12px; cursor: pointer; }
 .rows.sheet-on .row { cursor: pointer; }
 .rows.sheet-on .row:not(.peek) .m { background: var(--sheet); }
 .rows.sheet-on .row:not(.peek) .m-in { visibility: hidden; }
-.empty { padding: 28px 0; color: var(--ink-2); }
+.empty { padding: 28px 20px; color: var(--ink-2); }
 </style>
 </head>
 <body>
@@ -542,14 +580,201 @@ function rangeLabel(blocks, n) {
   }
   return parts.join('、');
 }
+
+/* Study days are the learner's own calendar days, written YYYYMMDD. */
+const GOALS = [10, 20, 30, 50, 100];
+function dayKey(d) { return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); }
+function addDays(key, n) { return dayKey(new Date(+key.slice(0, 4), +key.slice(4, 6) - 1, +key.slice(6, 8) + n, 12)); }
+
+/* A run of study days that reaches yesterday is still alive today. */
+function streakOf(days, today) {
+  let k = days[today] > 0 ? today : addDays(today, -1), n = 0;
+  while (days[k] > 0) { n++; k = addDays(k, -1); }
+  return n;
+}
+function bestStreak(days) {
+  let best = 0, run = 0, prev = '';
+  for (const k of Object.keys(days).filter((x) => days[x] > 0).sort()) {
+    run = prev && addDays(prev, 1) === k ? run + 1 : 1;
+    if (run > best) best = run;
+    prev = k;
+  }
+  return best;
+}
+function lastDays(days, today, n) { // oldest first: [[key, count], ...]
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) { const k = addDays(today, -i); out.push([k, days[k] > 0 ? days[k] : 0]); }
+  return out;
+}
+/* Counts per day as stored: whole numbers, positive (or, for counts not sent yet, any but zero). */
+function normDays(x, signed) {
+  const out = {};
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return out;
+  for (const k of Object.keys(x)) {
+    const v = x[k];
+    if (!/^\d{8}$/.test(k) || typeof v !== 'number' || !isFinite(v)) continue;
+    const r = Math.max(-100000, Math.min(100000, Math.round(v)));
+    if (r > 0 || (signed && r !== 0)) out[k] = r;
+  }
+  return out;
+}
 /*LOGIC-END*/
 
-// ---------------------------------------------------------------- login gate: nothing of the word list is in this file; it is read from the account after login
+// ---------------------------------------------------------------- shared pieces
+const root = document.getElementById('app');
+const $ = (id) => document.getElementById(id);
+const fmtN = (n) => n.toLocaleString('ja-JP');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const DECK_ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
+let beforeLeave = null; // sends what has not been sent yet before the page changes
+function lsRead(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsWrite(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+const svg = (d, w, sw) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const IC = {
+  back: svg('<path d="M15 5l-7 7 7 7"/>', 22, 2.4),
+  close: svg('<path d="M6 6l12 12M18 6L6 18"/>', 22, 2.4),
+  list: svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>', 22, 2.2),
+  speaker: svg('<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/>', 20, 2.2),
+  check: svg('<path d="M5 12l5 5 9-10"/>', 16, 3.2),
+  x: svg('<path d="M6 6l12 12M18 6L6 18"/>', 14, 3.2),
+  chev: svg('<path d="M6 9l6 6 6-6"/>', 14, 2.6),
+  swap: svg('<path d="M7 8h11l-3-3"/><path d="M17 16H6l3 3"/>', 14, 2.4),
+  cal: svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/>', 18, 2.2),
+  shelf: svg('<rect x="3.5" y="4" width="4.5" height="16" rx="1"/><rect x="9.75" y="7" width="4.5" height="13" rx="1"/><rect x="16" y="5" width="4.5" height="15" rx="1"/>', 24, 2),
+  chart: svg('<path d="M5 20v-6M11 20V9M17 20V4M3 20h18"/>', 24, 2),
+  gear: svg('<path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>', 24, 2),
+  plus: svg('<path d="M12 5v14M5 12h14"/>', 18, 2.4),
+  arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 18, 2.4),
+  undo: svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', 22, 2.2),
+};
+
+/* sizes and colours go in through the CSSOM, not style attributes */
+function paint(el) {
+  el.querySelectorAll('[data-flex]').forEach((x) => { x.style.flex = x.dataset.flex; });
+  el.querySelectorAll('[data-w]').forEach((x) => { x.style.width = x.dataset.w + '%'; });
+  el.querySelectorAll('[data-h]').forEach((x) => { x.style.height = x.dataset.h + '%'; });
+  el.querySelectorAll('[data-bottom]').forEach((x) => { x.style.bottom = x.dataset.bottom + '%'; });
+  el.querySelectorAll('[data-bg]').forEach((x) => { x.style.background = x.dataset.bg; });
+}
+function barHTML(c, cls) {
+  return `<span class="bar${cls ? ' ' + cls : ''}" aria-hidden="true"><i class="ok" data-flex="${c[ST_OK]}"></i><i class="hold" data-flex="${c[ST_HOLD]}"></i><i data-flex="${c[ST_NEW]}"></i></span>`;
+}
+
+/* Reading aloud uses the voice the device already has. */
+const canSpeak = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function';
+function speak(text) {
+  if (!canSpeak) return;
+  const t = stripNotes(text).replace(/[～~]/g, ' ').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US'; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* no voice on this device */ }
+}
+
+// ---------------------------------------------------------------- study days, daily goal, last session
+// kept in users/{uid}/decks/_stats; like every progress document it carries s as a string, so the rules accept it
+const LS_STATS = 'stats.v2';
+const S = { fs: null, uid: null, days: {}, goal: 30, last: null, pend: {}, meta: 0, metaSent: 0, timer: 0, inflight: false };
+const statsRef = () => S.fs.collection('users').doc(S.uid).collection('decks').doc('_stats');
+function normLast(x) {
+  if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !DECK_ID.test(x.id) || (x.mode !== 'card' && x.mode !== 'quiz')) return null;
+  const p = x.p && typeof x.p === 'object' ? x.p : {};
+  return {
+    id: x.id, mode: x.mode,
+    p: {
+      blocks: Array.isArray(p.blocks) ? [...new Set(p.blocks.filter((b) => Number.isInteger(b) && b >= 0 && b < 100))].sort((a, b) => a - b) : [],
+      kind: typeof p.kind === 'string' && /^(all|[0-7])$/.test(p.kind) ? p.kind : 'all',
+      target: ['todo', 'hold', 'all'].includes(p.target) ? p.target : 'todo',
+      dir: p.dir === 'je' ? 'je' : 'ej',
+      order: p.order === 'shuffle' ? 'shuffle' : 'seq',
+      size: p.size === 50 || p.size === 'all' ? p.size : 20,
+    },
+    t: typeof x.t === 'number' && isFinite(x.t) ? x.t : 0,
+  };
+}
+function statsSaveLocal() {
+  const oldest = addDays(dayKey(new Date()), -400), days = {};
+  for (const k of Object.keys(S.days)) if (k >= oldest) days[k] = S.days[k];
+  lsWrite(LS_STATS, { uid: S.uid, days, goal: S.goal, last: S.last, pend: S.pend, meta: S.meta > S.metaSent });
+}
+/* The account's copy, plus what this browser has counted but not sent yet. Never throws. */
+async function statsLoad(fs, uid) {
+  S.fs = fs; S.uid = uid;
+  const loc = lsRead(LS_STATS);
+  if (loc && loc.uid === uid) {
+    S.days = normDays(loc.days); S.pend = normDays(loc.pend, true);
+    if (GOALS.includes(loc.goal)) S.goal = loc.goal;
+    S.last = normLast(loc.last);
+    if (loc.meta) S.meta = 1;
+  }
+  try {
+    const snap = await statsRef().get();
+    const d = snap.exists ? snap.data() : null;
+    const days = normDays(d && d.days);
+    for (const k of Object.keys(S.pend)) days[k] = Math.max(0, (days[k] || 0) + S.pend[k]);
+    S.days = days;
+    const rl = normLast(d && d.last);
+    if (rl && (!S.last || rl.t >= S.last.t)) S.last = rl;
+    if (S.meta <= S.metaSent && d && GOALS.includes(d.goal)) S.goal = d.goal;
+  } catch (e) { /* offline, or not allowed: what this browser remembers */ }
+  statsSaveLocal();
+  if (Object.keys(S.pend).length || S.meta > S.metaSent) statsSchedule(400);
+}
+function statsAdd(n) {
+  if (!S.uid) return;
+  const k = dayKey(new Date());
+  S.days[k] = Math.max(0, (S.days[k] || 0) + n);
+  S.pend[k] = (S.pend[k] || 0) + n;
+  if (!S.pend[k]) delete S.pend[k];
+  statsSaveLocal();
+  statsSchedule(1500);
+}
+function statsSetMeta(patch) {
+  Object.assign(S, patch);
+  S.meta++;
+  statsSaveLocal();
+  statsSchedule(300);
+}
+function statsSchedule(delay) {
+  if (!S.fs) return;
+  clearTimeout(S.timer);
+  S.timer = setTimeout(() => { S.timer = 0; statsPush(); }, delay);
+}
+async function statsPush() {
+  if (!S.fs || S.inflight) return;
+  const keys = Object.keys(S.pend), meta = S.meta;
+  if (!keys.length && meta <= S.metaSent) return;
+  S.inflight = true;
+  const sent = {}, data = { s: '' };
+  if (keys.length) {
+    data.days = {};
+    for (const k of keys) { sent[k] = S.pend[k]; data.days[k] = window.firebase.firestore.FieldValue.increment(sent[k]); }
+  }
+  if (meta > S.metaSent) { data.goal = S.goal; if (S.last) data.last = S.last; }
+  let ok = false;
+  try { await statsRef().set(data, { merge: true }); ok = true; } catch (e) { /* stays counted here; sent with the next answer */ }
+  S.inflight = false;
+  if (!ok) return;
+  for (const k of keys) { S.pend[k] -= sent[k]; if (!S.pend[k]) delete S.pend[k]; }
+  if (meta > S.metaSent) S.metaSent = meta;
+  statsSaveLocal();
+  if (Object.keys(S.pend).length || S.meta > S.metaSent) statsSchedule(1500);
+}
+async function statsFlush() {
+  clearTimeout(S.timer); S.timer = 0;
+  const until = Date.now() + 3000;
+  while (S.inflight && Date.now() < until) await sleep(100);
+  await Promise.race([statsPush(), sleep(Math.max(0, until - Date.now()))]);
+}
+
+// ---------------------------------------------------------------- login gate: nothing of the word lists is in this file; it is read from the account after login
 const AUTH_MSG = {
   'auth/invalid-email': 'メールアドレスの形が正しくありません。',
   'auth/missing-password': 'パスワードを入力してください。',
-  'auth/weak-password': 'パスワードは6文字以上にしてください。',
-  'auth/email-already-in-use': 'このメールアドレスは登録済みです。「ログイン」を押してください。',
   'auth/invalid-credential': 'メールアドレスかパスワードが違います。',
   'auth/invalid-login-credentials': 'メールアドレスかパスワードが違います。',
   'auth/user-not-found': 'このメールアドレスは登録されていません。',
@@ -557,18 +782,11 @@ const AUTH_MSG = {
   'auth/too-many-requests': '試行回数が多すぎます。少し時間をおいてからもう一度試してください。',
   'auth/network-request-failed': 'ネットにつながっていないようです。接続を確認してください。',
   'auth/operation-not-allowed': 'このログイン方法は有効になっていません。',
-  'auth/admin-restricted-operation': '新規登録は受け付けていません。登録済みのメールアドレスでログインしてください。',
   'auth/user-disabled': 'このアカウントは無効になっています。',
 };
 const authMsg = (code) => AUTH_MSG[code] || 'ログインできませんでした（' + (code || '不明なエラー') + '）。';
 const fsCode = (e) => String((e && e.code) || '').replace(/^firestore\//, '');
-const gateRoot = document.getElementById('app');
-
-const DECK_ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
-const fmtN = (n) => n.toLocaleString('ja-JP');
-let beforeLeave = null; // set while a deck is open: sends unsent answers before the page changes
 const storeKey = (id) => (id === 'jukugo' ? 'jukugo1084' : 'deck-' + id);
-function lsRead(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
 function progressRef(fs, uid, id) {
   const u = fs.collection('users').doc(uid);
   return id === 'jukugo' ? u : u.collection('decks').doc(id);
@@ -577,52 +795,44 @@ function deckFromHash() {
   const m = /^#deck-([a-z0-9][a-z0-9-]{0,39})$/.exec(location.hash);
   return m && m[1] !== 'index' ? m[1] : null;
 }
-function titleHTML(t, marked) {
-  const m = /^(.*?)(\d+)$/.exec(t);
-  if (!m || !m[1]) return esc(t);
-  return marked ? `${esc(m[1])}<span class="mark"><b>${m[2]}</b></span>` : `${esc(m[1])}<b>${m[2]}</b>`;
-}
 
 function gateShow(inner) {
   document.documentElement.classList.remove('fit');
-  gateRoot.innerHTML = `<main class="gate"><div class="gate-card">
+  root.innerHTML = `<main class="gate"><div class="gate-card">
     <h1 class="brand">英語<span class="mark">暗記帳</span></h1>${inner}</div></main>`;
 }
 const gateNote = (t) => gateShow(`<p class="gate-lead" role="status">${esc(t)}</p>`);
 
 function gateLogin(auth) {
-  gateShow(`<p class="gate-lead">この暗記帳は、登録したアカウントでログインしたときだけ開けます。</p>
+  gateShow(`<p class="gate-lead">登録したアカウントでログインすると開きます。</p>
     <form class="login" id="gate-login" novalidate>
       <label for="em">メールアドレス</label>
       <input id="em" type="email" autocomplete="email" inputmode="email" spellcheck="false">
-      <label for="pw">パスワード（6文字以上）</label>
+      <label for="pw">パスワード</label>
       <input id="pw" type="password" autocomplete="current-password">
-      <div class="login-btns"><button type="submit" class="btn primary">ログイン</button><button type="button" class="btn" id="gate-signup">新規登録</button></div>
+      <button type="submit" class="btn primary">ログイン</button>
       <button type="button" class="link" id="gate-forgot">パスワードを忘れた</button>
-      <p class="login-msg" id="login-msg" role="status"></p>
+      <p class="msg" id="login-msg" role="status"></p>
     </form>`);
-  const form = document.getElementById('gate-login'), msg = document.getElementById('login-msg');
+  const form = $('gate-login'), msg = $('login-msg');
   const run = async (kind) => {
-    const em = document.getElementById('em').value.trim(), pw = document.getElementById('pw').value;
+    const em = $('em').value.trim(), pw = $('pw').value;
     if (!em) { msg.textContent = 'メールアドレスを入力してください。'; return; }
-    if (kind !== 'forgot' && pw.length < 6) { msg.textContent = 'パスワードは6文字以上で入力してください。'; return; }
+    if (kind === 'login' && !pw) { msg.textContent = 'パスワードを入力してください。'; return; }
     const btns = form.querySelectorAll('button');
     btns.forEach((b) => { b.disabled = true; });
     msg.textContent = 'お待ちください…';
     try {
       if (kind === 'login') await auth.signInWithEmailAndPassword(em, pw);
-      else if (kind === 'signup') await auth.createUserWithEmailAndPassword(em, pw);
       else { await auth.sendPasswordResetEmail(em); msg.textContent = '登録済みのアドレスなら、パスワード再設定のメールが届きます。'; }
     } catch (e) { if (msg.isConnected) msg.textContent = authMsg(e && e.code); }
     if (form.isConnected) btns.forEach((b) => { b.disabled = false; });
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); run('login'); });
-  document.getElementById('gate-signup').addEventListener('click', () => run('signup'));
-  document.getElementById('gate-forgot').addEventListener('click', () => run('forgot'));
+  $('gate-forgot').addEventListener('click', () => run('forgot'));
 }
-
 function gateSignOutButton(auth) {
-  const b = document.getElementById('gate-out');
+  const b = $('gate-out');
   if (b) b.addEventListener('click', async () => { try { await auth.signOut(); } catch (e) { /* ignore */ } location.reload(); });
 }
 function gateDenied(auth, u) {
@@ -633,7 +843,7 @@ function gateDenied(auth, u) {
 }
 function gateFail(t, auth) {
   gateShow(`<p class="gate-lead">${esc(t)}</p><button type="button" class="btn primary" id="gate-retry">もう一度読み込む</button>${auth ? '<button type="button" class="link" id="gate-out">ログアウト</button>' : ''}`);
-  document.getElementById('gate-retry').addEventListener('click', () => location.reload());
+  $('gate-retry').addEventListener('click', () => location.reload());
   if (auth) gateSignOutButton(auth);
 }
 function validRows(rows, nKinds) {
@@ -669,92 +879,9 @@ function parseDeckFile(data) {
   }
   return out;
 }
-
-function gateSignOutButton(auth) {
-  const b = document.getElementById('gate-out');
-  if (b) b.addEventListener('click', async () => { try { await auth.signOut(); } catch (e) { /* ignore */ } location.reload(); });
-}
-function gateDenied(auth, u) {
-  gateShow(`<p class="gate-lead"><strong>${esc(u.email || 'このアカウント')}</strong> には、この暗記帳を開く権限がありません。</p>
-    <p class="note">アカウントID：<code class="uid" id="gate-uid">${esc(u.uid)}</code></p>
-    <button type="button" class="btn" id="gate-out">ログアウト</button>`);
-  gateSignOutButton(auth);
-}
-function gateFail(t, auth) {
-  gateShow(`<p class="gate-lead">${esc(t)}</p><button type="button" class="btn primary" id="gate-retry">もう一度読み込む</button>${auth ? '<button type="button" class="link" id="gate-out">ログアウト</button>' : ''}`);
-  document.getElementById('gate-retry').addEventListener('click', () => location.reload());
-  if (auth) gateSignOutButton(auth);
-}
-
-async function gateDecks(auth, fs, u) {
-  gateNote('教材を読み込んでいます…');
-  let index = null;
-  try {
-    const snap = await fs.collection('content').doc('index').get();
-    index = snap.exists ? snap.data() : null;
-  } catch (e) {
-    if (fsCode(e) === 'permission-denied') gateDenied(auth, u);
-    else gateFail('教材を読み込めませんでした（' + (fsCode(e) || '不明') + '）。ネット接続を確認して、もう一度読み込んでください。', auth);
-    return;
-  }
-  const decks = validIndex(index);
-  // each deck's progress: the account's copy, plus answers this browser has not sent yet
-  const stats = await Promise.all(decks.map(async (d) => {
-    let s = null;
-    try {
-      const p = await progressRef(fs, u.uid, d.id).get();
-      const pd = p.exists ? p.data() : null;
-      s = pd && typeof pd.s === 'string' ? pd.s : '';
-    } catch (e) { s = null; }
-    const local = lsRead(storeKey(d.id) + '.progress.v1');
-    if (s === null) s = local && typeof local.s === 'string' ? local.s : '';
-    const journal = new Map();
-    if (local && Array.isArray(local.j)) for (const e of local.j) if (Array.isArray(e) && Number.isInteger(e[0]) && [0, 1, 2].includes(e[1])) journal.set(e[0], { st: e[1] });
-    return rebase(s, journal, d.n);
-  }));
-  renderDecks(auth, fs, u, decks, stats);
-}
-function renderDecks(auth, fs, u, decks, stats) {
-  document.documentElement.classList.remove('fit');
-  const last = lsRead('decks.last');
-  const cards = decks.map((d, k) => {
-    const st = stats[k], c = countStatus(st, 0, d.n);
-    let strip = '';
-    for (let b = 0; b < Math.ceil(d.n / BLOCK); b++) {
-      const [f, t] = blockRange(b, d.n), bc = countStatus(st, f, t), w = t - f;
-      strip += `<i class="blk"><i class="o" data-h="${(bc[ST_OK] / w * 100).toFixed(1)}"></i><i class="h" data-h="${(bc[ST_HOLD] / w * 100).toFixed(1)}"></i></i>`;
-    }
-    const multi = Array.isArray(d.kinds) && d.kinds.length > 1 && Array.isArray(d.kindCounts);
-    const sub = multi ? d.kinds.map((x, i) => `${esc(x)} <b>${fmtN(d.kindCounts[i] || 0)}</b>`).join('・') : `${esc((Array.isArray(d.kinds) && d.kinds[0]) || '項目')} <b>${fmtN(d.n)}</b>`;
-    const isLast = last === d.id;
-    return `<li><a class="deck${isLast ? ' last' : ''}" href="#deck-${d.id}" id="deck-link-${d.id}">
-      ${isLast ? '<span class="chip">前回</span>' : ''}
-      <span class="deck-title">${titleHTML(d.title, false)}</span>
-      <span class="deck-sub">${sub}</span>
-      <span class="deck-num"><span><b>${fmtN(c[ST_OK])}</b> / ${fmtN(d.n)} を覚えた</span><span class="vh">、</span><span>まだ ${fmtN(c[ST_HOLD])}</span></span>
-      <span class="deck-strip" aria-hidden="true">${strip}</span>
-      <span class="deck-go">学習する →</span>
-    </a></li>`;
-  }).join('');
-  gateRoot.innerHTML = `<div class="wrap">
-    <header class="top"><h1 class="brand">英語<span class="mark">暗記帳</span></h1>
-      <div class="who"><span>${esc(u.email || '')} でログイン中</span><button type="button" class="link" id="gate-out">ログアウト</button></div></header>
-    <main class="decks">
-      <h2 class="label">教材を選ぶ</h2>
-      ${decks.length ? `<ul class="deck-list">${cards}</ul>` : '<p class="empty-decks" id="no-decks">教材がまだ登録されていません。下の「教材ファイルを追加・更新」から登録してください。</p>'}
-      <div class="deck-add">
-        <input type="file" id="import-file" accept=".json,application/json" class="vh">
-        <label class="btn" for="import-file">教材ファイルを追加・更新</label>
-        <p class="note">同じ教材のファイルをもう一度選ぶと、その教材の中身が置き換わります。</p>
-        <p class="login-msg" id="import-msg" role="status"></p>
-      </div>
-    </main></div>`;
-  gateRoot.querySelectorAll('[data-h]').forEach((el) => { el.style.height = el.dataset.h + '%'; });
-  gateSignOutButton(auth);
-  bindImport(fs);
-}
 function bindImport(fs) {
-  const input = document.getElementById('import-file'), msg = document.getElementById('import-msg');
+  const input = $('import-file'), msg = $('import-msg');
+  if (!input) return;
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
     if (!f) return;
@@ -785,13 +912,189 @@ function bindImport(fs) {
   });
 }
 
+// ---------------------------------------------------------------- the shelf, the record, the settings (three tabs, no reload between them)
+const TOP = { auth: null, fs: null, u: null, decks: [], prog: [], covers: [], tab: 'shelf', bound: false };
+const WD = '日月火水木金土';
+const keyDate = (k) => new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8), 12);
+const COVERS = { word: ['#6D4FD1', '#B23A7E', '#3D7A3A', '#33363D'], phrase: ['#0B7D75', '#8A5A12', '#5B4E9C', '#33363D'] };
+function coversFor(decks) {
+  const seen = { word: 0, phrase: 0 };
+  return decks.map((d) => {
+    const t = d.type === 'word' ? 'word' : 'phrase';
+    return { color: COVERS[t][seen[t]++ % COVERS[t].length], ch: t === 'word' ? '単' : '熟', unit: t === 'word' ? '語' : '件' };
+  });
+}
+const coverHTML = (cv, cls, inner) => `<span class="cover${cls ? ' ' + cls : ''}" data-bg="${cv.color}" aria-hidden="true">${inner}</span>`;
+
+async function gateDecks(auth, fs, u) {
+  gateNote('教材を読み込んでいます…');
+  let index = null;
+  try {
+    const snap = await fs.collection('content').doc('index').get();
+    index = snap.exists ? snap.data() : null;
+  } catch (e) {
+    if (fsCode(e) === 'permission-denied') gateDenied(auth, u);
+    else gateFail('教材を読み込めませんでした（' + (fsCode(e) || '不明') + '）。ネット接続を確認して、もう一度読み込んでください。', auth);
+    return;
+  }
+  const decks = validIndex(index);
+  // each deck's progress: the account's copy, plus answers this browser has not sent yet
+  const [prog] = await Promise.all([Promise.all(decks.map(async (d) => {
+    let s = null;
+    try {
+      const p = await progressRef(fs, u.uid, d.id).get();
+      const pd = p.exists ? p.data() : null;
+      s = pd && typeof pd.s === 'string' ? pd.s : '';
+    } catch (e) { s = null; }
+    const local = lsRead(storeKey(d.id) + '.progress.v1');
+    if (s === null) s = local && typeof local.s === 'string' ? local.s : '';
+    const journal = new Map();
+    if (local && Array.isArray(local.j)) for (const e of local.j) if (Array.isArray(e) && Number.isInteger(e[0]) && [0, 1, 2].includes(e[1])) journal.set(e[0], { st: e[1] });
+    return rebase(s, journal, d.n);
+  })), statsLoad(fs, u.uid)]);
+  Object.assign(TOP, { auth, fs, u, decks, prog, covers: coversFor(decks) });
+  beforeLeave = statsFlush;
+  bindTop();
+  renderTop(false);
+}
+
+function bindTop() {
+  if (TOP.bound) return;
+  TOP.bound = true;
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tab]');
+    if (t) { if (TOP.tab !== t.dataset.tab) { TOP.tab = t.dataset.tab; renderTop(true); } return; }
+    const a = e.target.closest('[data-act]');
+    if (!a || a.disabled) return;
+    if (a.dataset.act === 'resume') resume();
+    else if (a.dataset.act === 'logout') topLogout(a);
+  });
+  root.addEventListener('change', (e) => {
+    if (e.target.id !== 'goal') return;
+    const g = +e.target.value;
+    if (!GOALS.includes(g)) return;
+    statsSetMeta({ goal: g });
+    $('goal-saved').textContent = '保存しました';
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') statsPush(); });
+}
+async function topLogout(btn) {
+  btn.disabled = true;
+  await statsFlush();
+  try { await TOP.auth.signOut(); } catch (e) { /* the reload shows what happened */ }
+  history.replaceState(null, '', location.pathname + location.search);
+  location.reload();
+}
+function resume() {
+  if (!S.last) return;
+  try { sessionStorage.setItem('autostart', JSON.stringify(S.last)); } catch (e) { /* the deck opens without starting */ }
+  location.hash = 'deck-' + S.last.id;
+}
+
+function renderTop(focus) {
+  document.documentElement.classList.remove('fit');
+  const t = TOP.tab;
+  const tab = (id, ic, label) => `<button type="button" class="tab" data-tab="${id}" id="tab-${id}"${t === id ? ' aria-current="page"' : ''}>${ic}<span>${label}</span></button>`;
+  root.innerHTML = `<div class="shell"><main class="page" id="page">${t === 'stats' ? statsHTML() : t === 'settings' ? settingsHTML() : shelfHTML()}</main>
+    <nav class="tabbar" aria-label="メインメニュー"><div class="tabbar-in">${tab('shelf', IC.shelf, '本棚')}${tab('stats', IC.chart, '学習記録')}${tab('settings', IC.gear, '設定')}</div></nav></div>`;
+  paint(root);
+  if (t === 'shelf') bindImport(TOP.fs);
+  window.scrollTo(0, 0);
+  if (focus) { const h = root.querySelector('.h1'); if (h) h.focus({ preventScroll: true }); }
+}
+
+function shelfHTML() {
+  const today = dayKey(new Date()), done = S.days[today] || 0, goal = S.goal;
+  const streak = streakOf(S.days, today), left = Math.max(0, goal - done);
+  const li = S.last ? TOP.decks.findIndex((d) => d.id === S.last.id) : -1;
+  const books = TOP.decks.map((d, k) => {
+    const c = countStatus(TOP.prog[k], 0, d.n), cv = TOP.covers[k];
+    const pct = Math.floor(c[ST_OK] / d.n * 100);
+    return `<li><a class="book" href="#deck-${d.id}" id="deck-link-${d.id}" aria-label="${esc(d.title)}。${fmtN(d.n)}${cv.unit}のうち${fmtN(c[ST_OK])}を覚えた（${pct}%）">
+      ${coverHTML(cv, '', `<span class="cover-ch">${cv.ch}</span><span class="cover-n">${fmtN(d.n)}${cv.unit}</span>`)}
+      <span class="book-title">${esc(d.title)}</span>
+      ${barHTML(c)}
+      <span class="book-num"><span><b class="num">${fmtN(c[ST_OK])}</b> / ${fmtN(d.n)}</span><span class="vh">、</span><span class="pct">${pct}%</span></span>
+    </a></li>`;
+  }).join('');
+  return `<header class="page-head"><h1 class="h1" tabindex="-1">本棚</h1>
+      <button type="button" class="streak-chip" data-tab="stats" id="streak-chip" aria-label="${streak}日連続で学習中。学習記録を見る">${IC.cal}<span><span class="num">${streak}</span>日連続</span></button></header>
+    <section class="card goal${left ? '' : ' done'}" aria-label="今日の目標">
+      <div class="goal-row"><span class="goal-t">今日の目標</span><span class="goal-n" id="goal-n"><b class="num">${done}</b> / ${goal}問　${left ? `あと${left}問` : '達成！'}</span></div>
+      <span class="meter" aria-hidden="true"><i data-w="${Math.min(100, done / goal * 100).toFixed(1)}"></i></span>
+    </section>
+    ${li >= 0 ? resumeHTML(TOP.decks[li], TOP.covers[li], S.last) : ''}
+    <div class="sec-row"><h2 class="h2">わたしの教材</h2><span class="sub">${TOP.decks.length}冊</span></div>
+    ${TOP.decks.length ? `<ul class="books">${books}</ul>` : '<p class="empty-box" id="no-decks">教材がまだ登録されていません。下の「教材を追加・更新」から教材ファイルを選んでください。</p>'}
+    <div class="add">
+      <input type="file" id="import-file" accept=".json,application/json" class="vh">
+      <label class="btn-dashed" for="import-file">${IC.plus}教材を追加・更新</label>
+      <p class="note">教材ファイル（.json）を選びます。同じ教材をもう一度選ぶと、中身が置き換わります。</p>
+      <p class="msg" id="import-msg" role="status"></p>
+    </div>`;
+}
+function resumeHTML(d, cv, L) {
+  const blocks = L.p.blocks.filter((b) => b * BLOCK < d.n);
+  const how = [blocks.length ? 'No.' + rangeLabel(blocks, d.n) : '', L.mode === 'card' ? '赤シート' : '4択クイズ', L.p.dir === 'je' ? '日本語→英語' : '英語→日本語'].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ');
+  return `<section class="card resume" aria-labelledby="resume-h">
+      <div class="resume-row">
+        ${coverHTML(cv, 'mini', `<span class="cover-ch">${cv.ch}</span>`)}
+        <div class="resume-txt"><span class="resume-k" id="resume-h">前回の続き</span><span class="resume-title">${esc(d.title)}</span><span class="sub" id="resume-how">${how}</span></div>
+      </div>
+      <button type="button" class="btn primary" data-act="resume" id="resume">続きから学習${IC.arrow}</button>
+    </section>`;
+}
+function statsHTML() {
+  const today = dayKey(new Date()), streak = streakOf(S.days, today), best = Math.max(bestStreak(S.days), streak);
+  const week = lastDays(S.days, today, 7);
+  const lab = (k) => (k === today ? '今日' : WD[keyDate(k).getDay()]);
+  const dots = week.map(([k, n]) => {
+    const d = keyDate(k), isT = k === today;
+    return `<li class="day${isT ? ' today' : ''}"><span class="day-t">${isT ? '今日' : `${d.getMonth() + 1}/${d.getDate()}`}<br>${WD[d.getDay()]}</span><span class="dd${n ? ' on' : ''}" role="img" aria-label="${n ? '学習した' : '学習なし'}">${n ? IC.check : ''}</span></li>`;
+  }).join('');
+  const max = Math.max(S.goal, ...week.map((w) => w[1]));
+  const bars = week.map(([k, n]) => `<div class="col${k === today ? ' today' : ''}"><span class="col-n num">${n}</span><span class="col-bar" data-h="${(n / max * 100).toFixed(1)}"></span></div>`).join('');
+  const gp = (S.goal / max * 100).toFixed(1);
+  const rows = TOP.decks.map((d, k) => {
+    const c = countStatus(TOP.prog[k], 0, d.n), cv = TOP.covers[k];
+    return `<div class="dk">${coverHTML(cv, 'tiny', cv.ch)}<div class="dk-mid"><span class="dk-top"><span class="dk-t">${esc(d.title)}</span><span class="vh">、</span><span class="dk-n">${fmtN(c[ST_OK])} / ${fmtN(d.n)}</span></span>${barHTML(c)}</div><span class="dk-pct">${Math.floor(c[ST_OK] / d.n * 100)}%</span></div>`;
+  }).join('');
+  return `<header class="page-head"><h1 class="h1" tabindex="-1">学習記録</h1></header>
+    <section class="card" aria-labelledby="st-streak">
+      <div class="streak-row"><div class="stack"><h2 class="h2" id="st-streak">連続学習日数</h2><span class="sub">自己ベスト ${best}日</span></div><p class="streak-n" id="streak-n"><b class="num">${streak}</b>日</p></div>
+      <ol class="week">${dots}</ol>
+    </section>
+    <section class="card" aria-labelledby="st-count">
+      <div class="sec-row"><h2 class="h2" id="st-count">学習した問題数</h2><span class="sub">今日 <b class="num big" id="today-n">${S.days[today] || 0}</b>問</span></div>
+      <div class="chart" role="img" aria-label="直近7日の学習問題数。${week.map(([k, n]) => lab(k) + n).join('、')}。目標は${S.goal}問">
+        <span class="goal-line" data-bottom="${gp}"></span><span class="goal-tag" data-bottom="${gp}">目標 ${S.goal}</span>${bars}
+      </div>
+      <div class="chart-x" aria-hidden="true">${week.map(([k]) => `<span${k === today ? ' class="today"' : ''}>${lab(k)}</span>`).join('')}</div>
+    </section>
+    ${TOP.decks.length ? `<section class="card" aria-labelledby="st-decks"><h2 class="h2" id="st-decks">教材ごとの進み具合</h2>${rows}</section>` : ''}`;
+}
+function settingsHTML() {
+  return `<header class="page-head"><h1 class="h1" tabindex="-1">設定</h1></header>
+    <section class="card set" aria-labelledby="set-goal">
+      <h2 class="h2" id="set-goal">1日の目標</h2>
+      <div class="set-row"><label class="select"><span class="vh">1日に解く問題数</span><select id="goal">${GOALS.map((g) => `<option value="${g}"${g === S.goal ? ' selected' : ''}>${g}問</option>`).join('')}</select>${IC.chev}</label><span class="saved" id="goal-saved" role="status"></span></div>
+      <p class="note">本棚の「今日の目標」と、学習記録のグラフの目標線に使います。</p>
+    </section>
+    <section class="card set" aria-labelledby="set-acct">
+      <h2 class="h2" id="set-acct">アカウント</h2>
+      <p class="acct-mail" id="acct-mail">${esc(TOP.u.email || '')} でログイン中</p>
+      <p class="note">進捗と学習記録はアカウントに保存され、別の端末でも続きから使えます。</p>
+      <button type="button" class="btn line" data-act="logout" id="logout">ログアウト</button>
+    </section>`;
+}
+
 function gateStart() {
   const cfg = window.FIREBASE_CONFIG;
   if (!window.firebase || typeof window.firebase.initializeApp !== 'function') { gateFail('ログイン機能を読み込めませんでした。ネット接続を確認して、もう一度読み込んでください。'); return; }
   let fbApp;
   try { fbApp = window.firebase.initializeApp(cfg); } catch (e) { gateFail('ログイン機能の設定を読み込めませんでした。'); return; }
   const auth = fbApp.auth(), fs = fbApp.firestore();
-  // the deck list and each deck have their own address (#deck-…); moving between them reloads the page
+  // the shelf and each deck have their own address (#deck-…); moving between them reloads the page
   window.addEventListener('hashchange', async () => {
     if (beforeLeave) { try { await beforeLeave(); } catch (e) { /* unsent answers stay in this browser and go up next time */ } }
     location.reload();
@@ -802,17 +1105,16 @@ function gateStart() {
     if (started) return; // from here on the app itself follows the login
     if (!u) { gateLogin(auth); return; }
     const id = deckFromHash();
-    if (!id) { gateDecks(auth, fs, u); return; }
+    if (!id) { started = true; gateDecks(auth, fs, u); return; }
     gateNote('教材を読み込んでいます…');
     try {
-      const snap = await fs.collection('content').doc(id).get();
+      const [snap] = await Promise.all([fs.collection('content').doc(id).get(), statsLoad(fs, u.uid)]);
       if (!snap.exists) { location.hash = ''; return; }
       const d = snap.data() || {};
       const rows = typeof d.rows === 'string' ? JSON.parse(d.rows) : null;
       const deck = normDeck(id, d, rows);
       if (!deck) { gateFail('教材のデータが壊れているようです。教材ファイルを登録し直してください。', auth); return; }
       started = true;
-      try { localStorage.setItem('decks.last', JSON.stringify(id)); } catch (e) { /* only a convenience */ }
       startApp(rows, deck);
     } catch (e) {
       if (fsCode(e) === 'permission-denied') gateDenied(auth, u);
@@ -821,33 +1123,28 @@ function gateStart() {
   });
 }
 
+// ---------------------------------------------------------------- one deck
 function startApp(raw, deck) {
 
-// ---------------------------------------------------------------- data
 const DECK = deck;
 const KINDS = DECK.kinds;
 const items = prepare(raw, DECK);
 const N = items.length;
 const NB = Math.ceil(N / BLOCK);
 const KIND_COUNTS = KINDS.map((_, k) => items.filter((it) => it.kind === k).length);
+const UNIT = DECK.type === 'word' ? '語' : '件';
 document.title = DECK.title + '｜英語 暗記帳';
 for (const it of items) it.search = (it.p + '\n' + it.m).toLowerCase();
-
-const app = document.getElementById('app');
-const $ = (id) => document.getElementById(id);
-const fmt = (n) => n.toLocaleString('ja-JP');
+const app = root;
+const fmt = fmtN;
 const ST_LABEL = ['未学習', 'まだ', '覚えた'];
 
-// ---------------------------------------------------------------- progress (always in this browser, and in the account while logged in)
+// ---- progress: always in this browser, and in the account
 const LS_PROG = storeKey(DECK.id) + '.progress.v1', LS_PREFS = storeKey(DECK.id) + '.prefs.v1';
-let localOK = true;
-function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-
 const P = { st: new Uint8Array(N), journal: new Map(), seq: 0 };
 
 function loadLocal() {
-  const c = lsGet(LS_PROG);
+  const c = lsRead(LS_PROG);
   if (!c || c.v !== 1) return;
   P.st = decodeStatus(c.s, N);
   if (Array.isArray(c.j)) {
@@ -859,7 +1156,7 @@ function loadLocal() {
 function saveLocal() {
   const j = [];
   for (const [id, v] of P.journal) j.push([id, v.st]);
-  localOK = lsSet(LS_PROG, { v: 1, s: encodeStatus(P.st), j });
+  lsWrite(LS_PROG, { v: 1, s: encodeStatus(P.st), j });
 }
 function setStatus(id, v) {
   if (P.st[id] === v) return;
@@ -875,8 +1172,8 @@ function resetAll() {
   schedulePush();
 }
 
-// ---- account sync through Firebase (Authentication + Firestore). Without a login, progress stays in this browser.
-const sync = { mode: 'checking', fb: null, user: null, authKnown: false, ref: null, unsub: null, ready: false, remoteS: null, inflight: false, timer: 0, slowTimer: 0, tries: 0, err: null, dead: false, slow: false };
+// ---- account sync (Firestore). Answers not confirmed by the server stay in the journal.
+const sync = { fb: null, user: null, ref: null, unsub: null, ready: false, remoteS: null, inflight: false, timer: 0, slowTimer: 0, tries: 0, err: null, dead: false, slow: false };
 const TRANSIENT = ['unavailable', 'resource-exhausted', 'deadline-exceeded', 'aborted', 'internal'];
 
 function needsPush() {
@@ -904,7 +1201,7 @@ async function push() {
     }
   } catch (e) {
     if (ref === sync.ref) {
-      const code = String((e && e.code) || 'unavailable').replace(/^firestore\//, '');
+      const code = fsCode(e) || 'unavailable';
       if (TRANSIENT.includes(code) && !sync.tries) { sync.tries = 1; again = 1500 + Math.random() * 2000; }
       else {
         sync.err = code; sync.tries = 0;
@@ -925,13 +1222,7 @@ function adoptRemote(rs) {
   saveLocal();
   if (V.view === 'home') refreshHome(); else if (V.view === 'list') refreshList();
 }
-function stopSync() {
-  if (sync.unsub) { try { sync.unsub(); } catch (e) { /* already closed */ } }
-  clearTimeout(sync.timer); clearTimeout(sync.slowTimer);
-  Object.assign(sync, { user: null, ref: null, unsub: null, ready: false, remoteS: null, timer: 0, slowTimer: 0, tries: 0, err: null, dead: false, slow: false });
-}
 function startSync(u) {
-  stopSync();
   sync.user = u;
   sync.ref = progressRef(sync.fb.fs, u.uid, DECK.id);
   const ref = sync.ref;
@@ -948,123 +1239,64 @@ function startSync(u) {
     sync.ready = true;
     if (first && needsPush()) schedulePush(300);
     renderSync();
+    if (first && V.auto) runAuto();
   }, (e) => {
     if (ref !== sync.ref) return;
     clearTimeout(sync.slowTimer); sync.slow = false;
     sync.dead = true;
-    sync.err = String((e && e.code) || 'unavailable').replace(/^firestore\//, '');
+    sync.err = fsCode(e) || 'unavailable';
     renderSync();
   });
 }
 function initSync() {
-  const cfg = window.FIREBASE_CONFIG;
-  if (!window.firebase || typeof window.firebase.initializeApp !== 'function') { sync.mode = 'nolib'; renderSync(); return; }
-  if (!cfg || !cfg.apiKey || !cfg.projectId) { sync.mode = 'nocfg'; renderSync(); return; }
-  try {
-    const fbApp = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(cfg);
-    sync.fb = { auth: fbApp.auth(), fs: fbApp.firestore() };
-  } catch (e) { sync.mode = 'nolib'; renderSync(); return; }
-  sync.mode = 'fb';
-  renderSync();
+  const fbApp = window.firebase.app();
+  sync.fb = { auth: fbApp.auth(), fs: fbApp.firestore() };
   sync.fb.auth.onAuthStateChanged((u) => {
-    sync.authKnown = true;
-    if (u) { if (!sync.user || sync.user.uid !== u.uid) startSync(u); }
-    else { stopSync(); history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
-    renderSync();
+    if (u) { if (!sync.user || sync.user.uid !== u.uid) startSync(u); return; }
+    if (sync.unsub) { try { sync.unsub(); } catch (e) { /* already closed */ } }
+    history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
   });
 }
-
-
+/* Shown only when something needs attention. */
 function noteText() {
-  if (sync.mode === 'nolib') return 'ログイン機能を読み込めませんでした。ネット接続を確認してください。いまは進捗をこのブラウザに保存しています。';
-  if (sync.mode === 'nocfg') return 'Firebaseの設定が入っていないため、進捗はこのブラウザにだけ保存されます。';
-  if (!sync.authKnown) return 'ログイン状態を確認しています…';
-  if (!sync.user) return localOK ? 'いまは進捗をこのブラウザにだけ保存しています。ログインすると、別の端末でも続きから使えます。' : 'このブラウザでは進捗を保存できません。ログインするとアカウントに保存できます。';
-  const who = sync.user.email || 'アカウント';
-  if (sync.err === 'permission-denied') return who + ' でログイン中。データベースへの保存が拒否されました。Firestoreのルールが正しく公開されているか確認してください。';
-  if (sync.err === 'not-found' || sync.err === 'failed-precondition') return who + ' でログイン中。Firestoreのデータベースが見つかりません。Firebaseで作成されているか確認してください。';
-  if (sync.err && sync.dead) return who + ' でログイン中。アカウントに保存できませんでした（' + sync.err + '）。いまはこのブラウザに保存しています。';
-  if (sync.err) return who + ' でログイン中。アカウントへの保存に失敗しました。次に答えたときにもう一度送ります。';
-  if (!sync.ready) return sync.slow ? who + ' でログイン中。アカウントの進捗をまだ読み込めていません。いまはこのブラウザの記録を表示しています。' : who + ' でログイン中。進捗を読み込んでいます…';
-  return who + ' でログイン中。進捗はアカウントに保存され、別の端末でも続きから使えます。';
-}
-function acctKind() {
-  if (!sync.fb) return 'none';
-  if (!sync.authKnown) return 'wait';
-  return sync.user ? 'in' : 'out';
-}
-function acctHTML(kind) {
-  const note = '<p class="note" id="sync-note"></p>';
-  if (kind === 'in') return note + '<button type="button" class="link" data-act="logout">ログアウト</button>';
-  if (kind !== 'out') return note;
-  return note + `<details class="login-box">
-    <summary>ログインして進捗を同期する</summary>
-    <form class="login" id="login" novalidate>
-      <label for="em">メールアドレス</label>
-      <input id="em" type="email" autocomplete="email" inputmode="email" spellcheck="false">
-      <label for="pw">パスワード（6文字以上）</label>
-      <input id="pw" type="password" autocomplete="current-password">
-      <div class="login-btns"><button type="submit" class="btn primary">ログイン</button><button type="button" class="btn" data-act="signup">新規登録</button></div>
-      <button type="button" class="link" data-act="forgot">パスワードを忘れた</button>
-      <p class="login-msg" id="login-msg" role="status"></p>
-    </form>
-    <p class="note">初めての端末では「新規登録」、2台目からは同じメールアドレスで「ログイン」です。</p>
-  </details>`;
+  if (sync.err === 'permission-denied') return 'アカウントへの保存が拒否されました。進捗はこのブラウザに保存しています。';
+  if (sync.err && sync.dead) return 'アカウントに保存できませんでした（' + sync.err + '）。進捗はこのブラウザに保存しています。';
+  if (sync.err) return 'アカウントへの保存に失敗しました。次に答えたときにもう一度送ります。';
+  if (sync.user && !sync.ready && sync.slow) return 'アカウントの進捗をまだ読み込めていません。いまはこのブラウザの記録を表示しています。';
+  return '';
 }
 function renderSync() {
-  const box = $('acct');
-  if (!box) return;
-  const kind = acctKind();
-  if (box.dataset.kind !== kind) { box.dataset.kind = kind; box.innerHTML = acctHTML(kind); }
-  $('sync-note').textContent = noteText();
-}
-async function doAuth(kind) {
-  const form = $('login'), msg = $('login-msg');
-  if (!form || !sync.fb) return;
-  const em = $('em').value.trim(), pw = $('pw').value;
-  if (!em) { msg.textContent = 'メールアドレスを入力してください。'; return; }
-  if (kind !== 'forgot' && pw.length < 6) { msg.textContent = 'パスワードは6文字以上で入力してください。'; return; }
-  const btns = form.querySelectorAll('button');
-  btns.forEach((b) => { b.disabled = true; });
-  msg.textContent = 'お待ちください…';
-  try {
-    if (kind === 'login') await sync.fb.auth.signInWithEmailAndPassword(em, pw);
-    else if (kind === 'signup') await sync.fb.auth.createUserWithEmailAndPassword(em, pw);
-    else { await sync.fb.auth.sendPasswordResetEmail(em); msg.textContent = '登録済みのアドレスなら、パスワード再設定のメールが届きます。'; }
-  } catch (e) {
-    if (msg.isConnected) msg.textContent = authMsg(e && e.code);
-  }
-  if (form.isConnected) btns.forEach((b) => { b.disabled = false; });
+  const el = $('sync-note');
+  if (el) el.textContent = noteText();
 }
 /* Send what has not been sent yet (up to 3 seconds) before the page goes away. */
 async function flush() {
   if (sync.timer) { clearTimeout(sync.timer); sync.timer = 0; }
   const until = Date.now() + 3000;
-  while (sync.inflight && Date.now() < until) await new Promise((r) => setTimeout(r, 100));
-  await Promise.race([push(), new Promise((r) => setTimeout(r, Math.max(0, until - Date.now())))]);
+  while (sync.inflight && Date.now() < until) await sleep(100);
+  await Promise.all([Promise.race([push(), sleep(Math.max(0, until - Date.now()))]), statsFlush()]);
 }
 beforeLeave = flush;
 function goDecks() {
   if (location.hash) location.hash = ''; // the hashchange handler sends unsent answers, then reloads
   else flush().then(() => location.reload());
 }
-async function logout() {
-  if (!sync.fb) return;
-  await flush();
-  try { await sync.fb.auth.signOut(); } catch (e) { /* stays signed in; the note still says so */ }
-  history.replaceState(null, '', location.pathname + location.search);
-  location.reload();
-}
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden' && sync.timer) { clearTimeout(sync.timer); sync.timer = 0; push(); }
+  if (document.visibilityState !== 'hidden') return;
+  if (sync.timer) { clearTimeout(sync.timer); sync.timer = 0; push(); }
+  statsPush();
 });
 
-// ---------------------------------------------------------------- settings (this browser only)
+// ---- settings for this deck (this browser only)
 const prefs = { blocks: [0], kind: 'all', target: 'todo', dir: 'ej', order: 'seq', size: 20, lst: 'all', lkind: 'all', lsheet: false };
 const KIND_VALUES = ['all'].concat(KINDS.map((_, i) => String(i)));
 const HOME_OPTS = { kind: KIND_VALUES, target: ['todo', 'hold', 'all'], dir: ['ej', 'je'], order: ['seq', 'shuffle'], size: [20, 50, 'all'] };
 const LIST_OPTS = { lst: ['all', '0', '1', '2'], lkind: KIND_VALUES };
-const KIND_OPTS = [['all', 'すべて']].concat(KINDS.map((k, i) => [String(i), esc(k)]));
+const KIND_T = Object.assign({ all: KINDS.join('＋') }, Object.fromEntries(KINDS.map((k, i) => [String(i), k])));
+const TARGET_T = { todo: '未学習＋まだ', hold: 'まだ だけ', all: 'すべて' };
+const DIR_T = { ej: '英語 → 日本語', je: '日本語 → 英語' };
+const ORDER_T = { seq: '番号順', shuffle: 'シャッフル' };
 
 function firstOpenBlock() {
   for (let b = 0; b < NB; b++) {
@@ -1074,7 +1306,7 @@ function firstOpenBlock() {
   return 0;
 }
 function loadPrefs() {
-  const c = lsGet(LS_PREFS) || {};
+  const c = lsRead(LS_PREFS) || {};
   for (const [k, allowed] of Object.entries(Object.assign({}, HOME_OPTS, LIST_OPTS))) if (allowed.includes(c[k])) prefs[k] = c[k];
   if (typeof c.lsheet === 'boolean') prefs.lsheet = c.lsheet;
   const b = Array.isArray(c.blocks) ? [...new Set(c.blocks.filter((x) => Number.isInteger(x) && x >= 0 && x < NB))].sort((x, y) => x - y) : [];
@@ -1082,10 +1314,10 @@ function loadPrefs() {
   // pick up where the last visit stopped: if the saved range is finished, move to the first unfinished one
   if (prefs.target === 'todo' && !buildPool(items, P.st, prefs).length) prefs.blocks = [firstOpenBlock()];
 }
-function savePrefs() { lsSet(LS_PREFS, prefs); }
+function savePrefs() { lsWrite(LS_PREFS, prefs); }
 
-// ---------------------------------------------------------------- views
-const V = { view: 'home', ses: null, done: null, q: '' };
+// ---- views
+const V = { view: 'home', ses: null, done: null, q: '', auto: null, autoTimer: 0 };
 
 function show(view) {
   V.view = view;
@@ -1097,77 +1329,63 @@ function show(view) {
 }
 function go(view) { show(view); if (view !== 'study') window.scrollTo(0, 0); }
 
-function paint(root) { // sizes set through the CSSOM, not style attributes
-  root.querySelectorAll('[data-flex]').forEach((el) => { el.style.flex = el.dataset.flex; });
-  root.querySelectorAll('[data-w]').forEach((el) => { el.style.width = el.dataset.w + '%'; });
-}
-function barHTML(c, cls) {
-  return `<span class="bar${cls ? ' ' + cls : ''}" aria-hidden="true"><i class="ok" data-flex="${c[ST_OK]}"></i><i class="hold" data-flex="${c[ST_HOLD]}"></i><i data-flex="${c[ST_NEW]}"></i></span>`;
-}
-function topHTML(cur) {
-  return `<header class="top">
-    <div class="top-l"><button type="button" class="back" data-act="decks" aria-label="教材を選ぶ画面に戻る">‹ 教材</button><h1 class="brand">${titleHTML(DECK.title, true)}</h1></div>
-    <nav class="tabs" aria-label="画面の切り替え">
-      <button type="button" class="tab" data-act="go-home"${cur === 'home' ? ' aria-current="page"' : ''}>学習</button>
-      <button type="button" class="tab" data-act="go-list"${cur === 'list' ? ' aria-current="page"' : ''}>一覧</button>
-    </nav>
-  </header>`;
-}
-function radiosHTML(name, opts, cur) {
-  return opts.map(([v, t]) => `<input type="radio" name="${name}" id="${name}-${v}" value="${v}"${String(cur) === String(v) ? ' checked' : ''}><label for="${name}-${v}">${t}</label>`).join('');
-}
-function optHTML(name, label, opts) {
-  return `<div class="opt" role="radiogroup" aria-labelledby="lab-${name}"><span class="label" id="lab-${name}">${label}</span><div class="seg">${radiosHTML(name, opts, prefs[name])}</div></div>`;
+function selHTML(name, label, opts) {
+  return `<label class="pill-sel"><span class="vh">${label}</span><select id="sel-${name}" data-pref="${name}">${opts.map(([v, t]) => `<option value="${v}"${String(prefs[name]) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>${IC.chev}</label>`;
 }
 
-// ---- home
-const KIND_T = Object.assign({ all: KINDS.join('＋') }, Object.fromEntries(KINDS.map((k, i) => [String(i), k])));
-const TARGET_T = { todo: '未学習＋まだ', hold: 'まだ だけ', all: 'すべて' };
-const DIR_T = { ej: '英語 → 日本語', je: '日本語 → 英語' };
-const ORDER_T = { seq: '番号順', shuffle: 'シャッフル' };
-
+// ---- deck home
 function renderHome() {
   let tiles = '';
   for (let b = 0; b < NB; b++) {
-    const [f, t] = blockRange(b, N);
-    tiles += `<label class="tile"><input type="checkbox" id="blk-${b}" data-blk="${b}"${prefs.blocks.includes(b) ? ' checked' : ''}><span class="tile-body"><span class="tile-range">${f + 1}–${t}</span><span class="cells" id="cells-${b}" aria-hidden="true">${'<i></i>'.repeat(t - f)}</span><span class="tile-stat" id="blk-stat-${b}"></span></span></label>`;
+    const [f] = blockRange(b, N);
+    tiles += `<label class="blk"><input type="checkbox" id="blk-${b}" data-blk="${b}"${prefs.blocks.includes(b) ? ' checked' : ''}><span class="blk-body"><span class="blk-t">${f + 1}〜${IC.check}</span><span class="bar xs" id="blk-bar-${b}" aria-hidden="true"></span><span class="vh" id="blk-sr-${b}"></span></span></label>`;
   }
-  app.innerHTML = `<div class="wrap">${topHTML('home')}
-  <main class="home">
-    <section class="sum" id="sum" aria-label="進み具合"></section>
-    <section class="start" aria-label="学習を始める">
-      <p class="start-count" id="start-count" aria-live="polite"></p>
-      <p class="recap" id="recap"></p>
-      <button type="button" class="btn primary" data-act="start-card" id="start-card">赤シートのカードで始める</button>
-      <button type="button" class="btn" data-act="start-quiz" id="start-quiz">4択クイズで始める</button>
-    </section>
-    <section class="range" aria-labelledby="lab-range">
-      <div class="sec-head"><h2 class="label" id="lab-range">出題範囲<small>1マス＝1件・100件ずつ選べます</small></h2><button type="button" class="link" data-act="blocks-all" id="blocks-all"></button></div>
-      <div class="tiles">${tiles}</div>
-    </section>
-    <section class="setup" aria-label="出題の設定">
-      ${KINDS.length > 1 ? optHTML('kind', '種類', KIND_OPTS) : ''}
-      ${optHTML('target', '対象', [['todo', TARGET_T.todo], ['hold', TARGET_T.hold], ['all', TARGET_T.all]])}
-      ${optHTML('dir', '出題', [['ej', DIR_T.ej], ['je', DIR_T.je]])}
-      ${optHTML('order', '順番', [['seq', ORDER_T.seq], ['shuffle', ORDER_T.shuffle]])}
-      ${optHTML('size', '枚数', [[20, '20枚'], [50, '50枚'], ['all', '全部']])}
-    </section>
-    <footer class="foot"><div class="acct" id="acct"></div><button type="button" class="link" data-act="reset">進捗をリセット</button></footer>
-  </main></div>`;
+  const setup = [
+    KINDS.length > 1 ? selHTML('kind', '種類', [['all', esc(KIND_T.all)]].concat(KINDS.map((k, i) => [String(i), esc(k) + 'だけ']))) : '',
+    selHTML('target', '対象', [['todo', TARGET_T.todo], ['hold', TARGET_T.hold], ['all', TARGET_T.all]]),
+    selHTML('dir', '出題の向き', [['ej', DIR_T.ej], ['je', DIR_T.je]]),
+    selHTML('order', '順番', [['seq', ORDER_T.seq], ['shuffle', ORDER_T.shuffle]]),
+    selHTML('size', '問題数', [[20, '20問'], [50, '50問'], ['all', '全部']]),
+  ].join('');
+  app.innerHTML = `<div class="deck-page">
+    <header class="bar-head">
+      <button type="button" class="head-back" data-act="decks">${IC.back}本棚</button>
+      <h1 class="head-title">${esc(DECK.title)}</h1>
+      <button type="button" class="icon-btn" data-act="go-list" id="go-list" aria-label="一覧">${IC.list}</button>
+    </header>
+    <main class="deck-main">
+      <section class="card prog" id="sum" aria-label="進み具合"></section>
+      <section class="card" aria-labelledby="lab-range">
+        <div class="sec-row"><h2 class="h2" id="lab-range">出題範囲</h2><button type="button" class="link" data-act="blocks-all" id="blocks-all"></button></div>
+        <p class="sub">${BLOCK}${UNIT}ずつ・タップで選ぶ</p>
+        <div class="blocks">${tiles}</div>
+        <p class="range-sum" id="range-sum" aria-live="polite"></p>
+      </section>
+      <section class="setup" aria-labelledby="lab-setup">
+        <h2 class="h2" id="lab-setup">出題のしかた</h2>
+        <div class="pills">${setup}</div>
+      </section>
+      <p class="sync-note" id="sync-note" role="status"></p>
+      <button type="button" class="link" data-act="reset" id="reset">この教材の進捗をリセット</button>
+    </main>
+    <div class="cta-bar"><div class="cta-in">
+      <button type="button" class="btn primary" data-act="start-quiz" id="start-quiz">4択クイズで学習<span class="btn-n" id="n-quiz"></span></button>
+      <button type="button" class="btn line" data-act="start-card" id="start-card">赤シートで覚える<span class="btn-n" id="n-card"></span></button>
+    </div></div>
+  </div>`;
   refreshHome();
 }
 function refreshHome() {
   if (V.view !== 'home' || !$('sum')) return;
   const c = countStatus(P.st, 0, N);
-  $('sum').innerHTML = `<p class="sum-head"><span class="sum-n">${fmt(c[ST_OK])}</span><span class="sum-of">/ ${fmt(N)} を覚えた<span class="vh">。</span>${KINDS.length > 1 ? '　' + KINDS.map((k, i) => `${esc(k)} <b>${fmt(KIND_COUNTS[i])}</b>`).join('・') : ''}</span></p>
-    ${barHTML(c)}
-    <ul class="legend"><li><i class="dot ok"></i>覚えた<b>${fmt(c[ST_OK])}</b></li><li><i class="dot hold"></i>まだ<b>${fmt(c[ST_HOLD])}</b></li><li><i class="dot new"></i>未学習<b>${fmt(c[ST_NEW])}</b></li></ul>`;
+  $('sum').innerHTML = `<div class="sum-row"><span class="sum-n num">${fmt(c[ST_OK])}</span><span class="sum-of">/ ${fmt(N)}${UNIT} を覚えた</span><span class="pct-pill">${Math.floor(c[ST_OK] / N * 100)}%</span></div>
+    ${barHTML(c, 'lg')}
+    <ul class="legend"><li><i class="dot ok"></i>覚えた <b>${fmt(c[ST_OK])}</b></li><li><i class="dot hold"></i>まだ <b>${fmt(c[ST_HOLD])}</b></li><li><i class="dot new"></i>未学習 <b>${fmt(c[ST_NEW])}</b></li></ul>
+    ${KINDS.length > 1 ? `<p class="sub" id="kinds">${KINDS.map((k, i) => `${esc(k)} ${fmt(KIND_COUNTS[i])}`).join('・')}</p>` : ''}`;
   for (let b = 0; b < NB; b++) {
-    const [f, t] = blockRange(b, N);
-    const bc = countStatus(P.st, f, t);
-    const cells = $('cells-' + b).children;
-    for (let i = f; i < t; i++) cells[i - f].className = 's' + P.st[i];
-    $('blk-stat-' + b).innerHTML = `<span class="tile-count"><i class="dot ok"></i><span class="vh">覚えた </span>${bc[ST_OK]} / ${t - f}</span>`;
+    const [f, t] = blockRange(b, N), bc = countStatus(P.st, f, t);
+    $('blk-bar-' + b).innerHTML = `<i class="ok" data-flex="${bc[ST_OK]}"></i><i class="hold" data-flex="${bc[ST_HOLD]}"></i><i data-flex="${bc[ST_NEW]}"></i>`;
+    $('blk-sr-' + b).textContent = `（No.${f + 1}–${t}、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）`;
   }
   paint(app);
   refreshStart();
@@ -1175,57 +1393,61 @@ function refreshHome() {
 }
 function sessionSize(pool) { return prefs.size === 'all' ? pool.length : Math.min(prefs.size, pool.length); }
 function refreshStart() {
-  const el = $('start-count');
+  const el = $('range-sum');
   if (!el) return;
-  const pool = buildPool(items, P.st, prefs);
-  const n = sessionSize(pool);
-  if (!prefs.blocks.length) el.innerHTML = '<strong>出題範囲を1つ以上選んでください。</strong>';
-  else if (!n) el.innerHTML = `<strong>この条件に合うカードはありません。</strong>${prefs.target === 'all' ? '' : '対象を「すべて」にすると復習できます。'}`;
-  else el.innerHTML = `<span class="nw"><b>${fmt(n)}</b>枚 出題します</span>${pool.length > n ? `<span class="nw">（条件に合う ${fmt(pool.length)}枚のうち）</span>` : ''}`;
-  $('recap').innerHTML = prefs.blocks.length ? [`No. ${rangeLabel(prefs.blocks, N)}`, KINDS.length > 1 ? KIND_T[prefs.kind] : '', TARGET_T[prefs.target], DIR_T[prefs.dir], ORDER_T[prefs.order]].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ') : '';
+  const pool = buildPool(items, P.st, prefs), n = sessionSize(pool);
+  const what = [KINDS.length > 1 && prefs.kind !== 'all' ? KIND_T[prefs.kind] : '', TARGET_T[prefs.target]].filter(Boolean).join('・');
+  if (!prefs.blocks.length) el.innerHTML = '<span class="warn">ブロックをタップして範囲を選んでください</span>';
+  else if (!pool.length) el.innerHTML = `<span class="warn">この条件に合う問題はありません。</span>${prefs.target === 'all' ? '' : '対象を「すべて」にすると復習できます。'}`;
+  else el.innerHTML = `No.${esc(rangeLabel(prefs.blocks, N))} の <b>${esc(what)} ${fmt(pool.length)}${UNIT}</b> から出題`;
+  $('n-quiz').textContent = n ? `（${fmt(n)}問）` : '';
+  $('n-card').textContent = n ? `（${fmt(n)}枚）` : '';
   $('start-card').disabled = $('start-quiz').disabled = !n;
   $('blocks-all').textContent = prefs.blocks.length === NB ? 'すべて外す' : 'すべて選ぶ';
 }
 function armReset(el) {
   if (el.dataset.armed) {
     delete el.dataset.armed;
-    el.textContent = '進捗をリセット';
+    el.textContent = 'この教材の進捗をリセット';
     resetAll();
     refreshHome();
     return;
   }
   el.dataset.armed = '1';
   el.textContent = 'もう一度押すと、すべて未学習に戻ります';
-  setTimeout(() => { if (el.isConnected && el.dataset.armed) { delete el.dataset.armed; el.textContent = '進捗をリセット'; } }, 5000);
+  setTimeout(() => { if (el.isConnected && el.dataset.armed) { delete el.dataset.armed; el.textContent = 'この教材の進捗をリセット'; } }, 5000);
 }
 
-// ---- study
+// ---- studying
+function comboOf(log) { let n = 0; for (let i = log.length - 1; i >= 0 && log[i].now === ST_OK; i--) n++; return n; }
 function startSession(mode, ids, dir) {
   if (!ids.length) return;
-  V.ses = { mode, dir, ids, pos: 0, log: [], revealed: false, qz: null, timer: 0 };
+  V.ses = { mode, dir, ids, pos: 0, log: [], revealed: false, qz: null, timer: 0, t0: Date.now(), combo: 0 };
   V.done = null;
+  statsSetMeta({ last: { id: DECK.id, mode, p: { blocks: prefs.blocks.slice(), kind: prefs.kind, target: prefs.target, dir, order: prefs.order, size: prefs.size }, t: Date.now() } });
   go('study');
 }
-function metaHTML(it) {
+function metaHTML(it, center) {
   const st = P.st[it.i];
   const kind = KINDS.length > 1 ? `<span>${esc(KINDS[it.kind] || '')}${DECK.kindNumbers ? ' ' + it.kn : ''}</span>` : '';
-  return `<div class="meta"><span class="no">No. ${it.no}</span>${kind}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
+  return `<div class="meta${center ? ' center' : ''}"><span class="no num">No. ${it.no}</span>${kind}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
 }
 const MASK = DECK.type === 'word';
 const senseText = (it, x, mask) => markup(mask && MASK ? maskWord(x, it.p) : x);
-const phraseHTML = (it) => `<p class="phrase">${markup(it.p)}</p>`;
+const phraseHTML = (it) => `<p class="phrase" lang="en">${markup(it.p)}</p>`;
 const sensesHTML = (it, mask) => `<div class="senses">${it.senses.map((x) => `<p>${senseText(it, x, mask)}</p>`).join('')}</div>`;
 const sensesInline = (it, mask) => it.senses.map((x) => senseText(it, x, mask)).join('<i class="sep">／</i>');
+const speakHTML = (it, label) => (canSpeak ? `<button type="button" class="speak" data-act="speak" data-i="${it.i}" aria-label="${label ? esc(label) : '発音を聞く'}">${IC.speaker}</button>` : '');
 
 function cardHTML(it, s) {
   const ej = s.dir === 'ej';
-  return `<article class="card">
-    <div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) : sensesHTML(it, true)}</div></div>
+  return `<article class="card s-card">
+    <div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) + speakHTML(it) : sensesHTML(it, true)}</div></div>
     <div class="a-zone${s.revealed ? ' open' : ''}">
       <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${ej ? sensesHTML(it, false) : phraseHTML(it)}</div>
       <button type="button" class="sheet" aria-label="答えを見る"${s.revealed ? ' tabindex="-1" aria-hidden="true"' : ''}>
         <span class="sheet-grip" aria-hidden="true"></span>
-        <span class="sheet-hint">ここを押して答えを見る<small>下へずらすと少しずつ見えます</small></span>
+        <span class="sheet-hint">タップして答えを見る<small>下へずらすと少しずつ見えます</small></span>
       </button>
     </div>
   </article>`;
@@ -1236,31 +1458,36 @@ function ensureQuiz(s) {
   s.qz = { opts: shuffle([id].concat(pickDistractors(items, id, Math.random)), Math.random), picked: null };
 }
 function quizHTML(it, s) {
-  const ej = s.dir === 'ej', qz = s.qz, picked = qz.picked, rightN = qz.opts.indexOf(it.i);
+  const ej = s.dir === 'ej', qz = s.qz, picked = qz.picked, rightN = qz.opts.indexOf(it.i), answered = picked != null;
+  const right = answered && picked === rightN;
   const opts = qz.opts.map((id, n) => {
-    let cls = '', key = String(n + 1);
-    if (picked != null) {
-      if (n === rightN) { cls = ' is-right'; key = '○'; }
-      else if (n === picked) { cls = ' is-wrong'; key = '✕'; }
+    let cls = '', key = `<span class="c-key num">${n + 1}</span>`;
+    if (answered) {
+      if (n === rightN) { cls = ' is-right'; key = `<span class="c-key ok" role="img" aria-label="正解">${IC.check}</span>`; }
+      else if (n === picked) { cls = ' is-wrong'; key = `<span class="c-key ng" role="img" aria-label="不正解">${IC.x}</span>`; }
       else cls = ' is-dim';
     }
-    return `<li><button type="button" class="choice${cls}" data-act="pick" data-n="${n}" data-lang="${ej ? 'ja' : 'en'}"${picked != null ? ' disabled' : ''}><span class="c-key">${key}</span><span class="c-text">${ej ? sensesInline(items[id], true) : markup(items[id].p)}</span></button></li>`;
+    return `<li><button type="button" class="choice${cls}" data-act="pick" data-n="${n}" data-lang="${ej ? 'ja' : 'en'}"${answered ? ' disabled' : ''}>${key}<span class="c-text"${ej ? '' : ' lang="en"'}>${ej ? sensesInline(items[id], true) : markup(items[id].p)}</span></button></li>`;
   }).join('');
-  const verdict = picked == null ? '' : picked === rightN
-    ? '<p class="verdict ok" role="status">○ 正解</p>'
-    : '<p class="verdict hold" role="status">✕ 不正解です。正しい答えは ○ の選択肢です。</p>';
-  return `<article class="card"><div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) : sensesHTML(it, true)}</div></div></article>
-    <ol class="choices">${opts}</ol>${verdict}`;
+  const verdict = !answered ? '' : right ? '正解！' : picked < 0 ? '答えをチェック！' : 'おしい！';
+  const combo = s.combo >= 2 && (!answered || right);
+  return `<div class="q-area">
+      <span class="combo${combo ? '' : ' off'}" id="combo"${combo ? '' : ' aria-hidden="true"'}>${s.combo}問連続正解中！</span>
+      ${metaHTML(it, true)}
+      <div class="q-body">${ej ? phraseHTML(it) + speakHTML(it) : sensesHTML(it, true)}</div>
+    </div>
+    <p class="verdict${answered ? (right ? ' ok' : ' ng') : ''}" id="verdict" role="status">${verdict}</p>
+    <ol class="choices">${opts}</ol>`;
 }
 function actionsHTML(s) {
   if (s.mode === 'card') {
-    return s.revealed
-      ? '<button type="button" class="btn hold" data-act="grade-hold"><span>△ まだ</span><kbd>←</kbd></button><button type="button" class="btn ok" data-act="grade-ok"><span>○ 覚えた</span><kbd>→</kbd></button>'
-      : '<button type="button" class="btn primary wide" data-act="reveal"><span>答えを見る</span><kbd>Space</kbd></button>';
+    const off = s.revealed ? '' : ' disabled';
+    return `<p class="acts-hint">${s.revealed ? '覚えていたら「覚えた」、自信がなければ「まだ」' : '赤シートを押すと答えが見えます'}</p>
+      <div class="two"><button type="button" class="btn hold" data-act="grade-hold" id="grade-hold"${off}>まだ<kbd>←</kbd></button><button type="button" class="btn ok" data-act="grade-ok" id="grade-ok"${off}>覚えた<kbd>→</kbd></button></div>`;
   }
   return s.qz.picked == null
-    ? `<p class="acts-hint">${s.dir === 'ej' ? '意味' : '英語'}を1つ選んでください</p>`
-    : '<button type="button" class="btn primary wide" data-act="next"><span>次へ</span><kbd>Enter</kbd></button>';
+    ? '<button type="button" class="btn" data-act="dunno" id="dunno">わからない</button>'
+    : `<button type="button" class="btn primary" data-act="next" id="next">次へ${IC.arrow}<kbd>Enter</kbd></button>`;
 }
 function renderStudy() {
   const s = V.ses;
@@ -1270,11 +1497,12 @@ function renderStudy() {
   const doneN = s.pos + (s.mode === 'quiz' && s.qz.picked != null ? 1 : 0);
   app.innerHTML = `<div class="study">
     <header class="s-top">
-      <button type="button" class="ghost" data-act="quit">✕ やめる</button>
-      <div class="s-prog"><span class="s-count"><b>${s.pos + 1}</b> / ${n}</span><span class="bar thin" aria-hidden="true"><i data-w="${(doneN / n * 100).toFixed(1)}"></i></span></div>
-      <button type="button" class="ghost" data-act="undo"${s.log.length ? '' : ' disabled'}>↩ 1枚戻る</button>
+      <button type="button" class="icon-btn" data-act="quit" id="quit" aria-label="やめる">${IC.close}</button>
+      <span class="meter s-meter" aria-hidden="true"><i data-w="${(doneN / n * 100).toFixed(1)}"></i></span>
+      <span class="s-count num" id="s-count"><span class="vh">${n}問中 </span>${s.pos + 1}/${n}</span>
+      <button type="button" class="icon-btn" data-act="undo" id="undo" aria-label="1問戻る"${s.log.length ? '' : ' disabled'}>${IC.undo}</button>
     </header>
-    <main class="s-main${s.mode === 'quiz' ? ' quiz' : ''}">${s.mode === 'card' ? cardHTML(it, s) : quizHTML(it, s)}</main>
+    <main class="s-main ${s.mode}">${s.mode === 'card' ? cardHTML(it, s) : quizHTML(it, s)}</main>
     <footer class="s-actions" id="acts">${actionsHTML(s)}</footer>
   </div>`;
   paint(app);
@@ -1332,16 +1560,19 @@ function grade(v) {
   const id = s.ids[s.pos];
   s.log.push({ id, prev: P.st[id], now: v });
   setStatus(id, v);
+  statsAdd(1);
   s.pos++; s.revealed = false;
   if (s.pos >= s.ids.length) finish(); else renderStudy();
 }
-function pick(n) {
+function answer(n) { // n: the choice picked, or -1 for わからない
   const s = V.ses;
-  if (!s || s.mode !== 'quiz' || !s.qz || s.qz.picked != null || !(n >= 0 && n < s.qz.opts.length)) return;
-  const id = s.ids[s.pos], right = s.qz.opts[n] === id;
+  if (!s || s.mode !== 'quiz' || !s.qz || s.qz.picked != null || !(n === -1 || (n >= 0 && n < s.qz.opts.length))) return;
+  const id = s.ids[s.pos], right = n >= 0 && s.qz.opts[n] === id;
   s.qz.picked = n;
   s.log.push({ id, prev: P.st[id], now: right ? ST_OK : ST_HOLD });
+  s.combo = comboOf(s.log);
   setStatus(id, right ? ST_OK : ST_HOLD);
+  statsAdd(1);
   renderStudy();
   if (right) s.timer = setTimeout(next, 800);
 }
@@ -1358,15 +1589,17 @@ function undo() {
   clearTimeout(s.timer);
   const last = s.log.pop();
   setStatus(last.id, last.prev);
+  statsAdd(-1);
   if (!(s.mode === 'quiz' && s.qz && s.qz.picked != null)) s.pos = Math.max(0, s.pos - 1);
   s.revealed = false; s.qz = null;
+  s.combo = comboOf(s.log);
   renderStudy();
 }
 function finish() {
   const s = V.ses;
   if (!s) { go('home'); return; }
   clearTimeout(s.timer);
-  V.done = { mode: s.mode, dir: s.dir, total: s.ids.length, log: s.log.slice() };
+  V.done = { mode: s.mode, dir: s.dir, total: s.ids.length, log: s.log.slice(), ms: Date.now() - s.t0 };
   V.ses = null;
   go(V.done.log.length ? 'result' : 'home');
 }
@@ -1375,41 +1608,68 @@ function finish() {
 function heldIds(d) {
   const last = new Map();
   for (const e of d.log) last.set(e.id, e.now);
-  const hold = [];
-  for (const [id, v] of last) if (v === ST_HOLD) hold.push(id);
-  return { answered: last.size, hold };
+  const hold = [], ok = [];
+  for (const [id, v] of last) (v === ST_HOLD ? hold : ok).push(id);
+  return { answered: last.size, hold, ok };
+}
+function stBtnHTML(id) {
+  const it = items[id], st = P.st[id];
+  return `<button type="button" class="st-btn st-${st}" data-act="toggle" data-i="${id}" aria-label="${esc(it.p)} の状態：${ST_LABEL[st]}（押すと切り替わります）">${ST_LABEL[st]}${IC.swap}</button>`;
+}
+function resRowsHTML(ids) {
+  return ids.map((id) => {
+    const it = items[id];
+    return `<li class="r-row">${speakHTML(it, it.p + ' の発音を聞く')}<div class="r-text"><span class="r-p" lang="en">${markup(it.p)}</span><span class="r-m">${sensesInline(it)}</span></div>${stBtnHTML(id)}</li>`;
+  }).join('');
 }
 function renderResult() {
   const d = V.done;
   if (!d) { go('home'); return; }
-  const { answered, hold } = heldIds(d);
+  const quiz = d.mode === 'quiz';
+  const { answered, hold, ok } = heldIds(d);
   const nextN = sessionSize(buildPool(items, P.st, prefs));
-  app.innerHTML = `<div class="wrap">${topHTML('')}
-  <main class="result">
-    <p class="eyebrow">${d.mode === 'card' ? '赤シートのカード' : '4択クイズ'}・${DIR_T[d.dir]}</p>
-    <h2>${answered < d.total ? `${d.total}枚のうち ${answered}枚で終了しました` : `${d.total}枚 終わりました`}</h2>
-    <div class="res-nums"><p class="res ok"><b>${answered - hold.length}</b><span>○ 覚えた</span></p><p class="res hold"><b>${hold.length}</b><span>△ まだ</span></p></div>
-    <div class="btn-col">
-      ${hold.length ? `<button type="button" class="btn primary" data-act="retry-hold">「まだ」の${hold.length}枚をもう一度</button>` : ''}
-      ${nextN ? `<button type="button" class="btn${hold.length ? '' : ' primary'}" data-act="again">同じ条件で続ける（${nextN}枚）</button>` : '<p class="note">選んだ範囲に、条件に合うカードはもう残っていません。</p>'}
-      <button type="button" class="btn${!hold.length && !nextN ? ' primary' : ''}" data-act="go-home">ホームへ戻る</button>
-    </div>
-    ${hold.length ? `<section><h3>「まだ」のカード</h3><ul class="mini">${hold.map((id) => { const it = items[id]; return `<li><span class="no">${it.no}</span><span class="p">${markup(it.p)}</span><span class="m">${sensesInline(it)}</span></li>`; }).join('')}</ul></section>` : ''}
-  </main></div>`;
+  const head = quiz ? (ok.length === answered ? '全問正解！' : ok.length >= answered * 0.8 ? 'よくできました！' : 'おつかれさま！') : `${answered}枚おわり！`;
+  const sec = Math.round((d.ms || 0) / 1000), mins = Math.floor(sec / 60);
+  const unitQ = quiz ? '問' : '枚';
+  app.innerHTML = `<div class="res-page">
+    <header class="bar-head solo"><button type="button" class="icon-btn" data-act="go-home" aria-label="閉じる">${IC.close}</button></header>
+    <main class="res-main">
+      <h1 class="res-h" id="res-h">${head}</h1>
+      ${answered < d.total ? `<p class="sub">${d.total}${unitQ}のうち ${answered}${unitQ}で終了しました</p>` : ''}
+      <section class="card res-card" aria-label="結果">
+        <span class="tag">${quiz ? '正解数' : '覚えた'}</span>
+        <p class="res-n num" id="res-n">${ok.length}<small>/${answered}</small></p>
+        <div class="res-stats">
+          <div><span class="k">かかった時間</span><b>${mins ? `<span class="num">${mins}</span>分` : ''}<span class="num">${sec % 60}</span>秒</b></div>
+          <div><span class="k">今日の合計</span><b id="res-today"><span class="num">${S.days[dayKey(new Date())] || 0}</span>問</b></div>
+        </div>
+      </section>
+      <div class="res-btns">
+        ${nextN ? `<button type="button" class="btn primary" data-act="again" id="again">次の${fmt(nextN)}${unitQ}へ</button>` : '<p class="note">選んだ範囲に、条件に合う問題はもう残っていません。</p>'}
+        ${hold.length ? `<button type="button" class="btn line" data-act="retry-hold" id="retry-hold">${quiz ? `間違えた${hold.length}問` : `「まだ」の${hold.length}枚`}をもう一度</button>` : ''}
+        <button type="button" class="btn" data-act="go-home" id="res-home">教材のホームへ</button>
+      </div>
+      ${hold.length ? `<section class="card res-list" aria-labelledby="res-hold"><h2 class="h2" id="res-hold">${quiz ? '間違えた問題' : '「まだ」にした'}<span class="cnt ng num">${hold.length}</span></h2><ul class="r-rows">${resRowsHTML(hold)}</ul></section>` : ''}
+      ${ok.length ? `<section class="card res-list" aria-labelledby="res-ok"><h2 class="h2" id="res-ok">${quiz ? '正解した問題' : '覚えた'}<span class="cnt ok num">${ok.length}</span></h2><ul class="r-rows">${resRowsHTML(ok)}</ul></section>` : ''}
+    </main></div>`;
 }
 
 // ---- list
+const KIND_OPTS = [['all', 'すべての種類']].concat(KINDS.map((k, i) => [String(i), esc(k)]));
 function pillAttrs(i) { return `class="pill st-${P.st[i]}" aria-label="No.${i + 1} の状態は「${ST_LABEL[P.st[i]]}」。押すと切り替わります"`; }
 function renderList() {
-  const rows = items.map((it) => `<li class="row" data-i="${it.i}"><span class="no">${it.no}</span><span class="p">${markup(it.p)}</span><span class="m"><span class="m-in">${sensesInline(it)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`).join('');
-  app.innerHTML = `<div class="wrap">${topHTML('list')}
-  <main class="list">
+  const rows = items.map((it) => `<li class="row" data-i="${it.i}"><span class="no">${it.no}</span><span class="p" lang="en">${markup(it.p)}</span><span class="m"><span class="m-in">${sensesInline(it)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`).join('');
+  app.innerHTML = `<div class="list-page">
+    <header class="bar-head">
+      <button type="button" class="head-back" data-act="go-home">${IC.back}戻る</button>
+      <h1 class="head-title">一覧</h1><span></span>
+    </header>
     <div class="tools">
       <label class="vh" for="q">一覧を検索</label>
       <input class="search" type="search" id="q" placeholder="英語・日本語で検索" autocomplete="off" spellcheck="false">
       <div class="tools-row">
-        <div class="seg sm" role="radiogroup" aria-label="状態で絞り込む">${radiosHTML('lst', [['all', 'すべて'], ['0', '未学習'], ['1', 'まだ'], ['2', '覚えた']], prefs.lst)}</div>
-        ${KINDS.length > 1 ? `<div class="seg sm" role="radiogroup" aria-label="種類で絞り込む">${radiosHTML('lkind', KIND_OPTS, prefs.lkind)}</div>` : ''}
+        ${selHTML('lst', '状態で絞り込む', [['all', 'すべての状態'], ['0', '未学習'], ['1', 'まだ'], ['2', '覚えた']])}
+        ${KINDS.length > 1 ? selHTML('lkind', '種類で絞り込む', KIND_OPTS) : ''}
       </div>
     </div>
     <div class="sticky">
@@ -1418,7 +1678,7 @@ function renderList() {
     </div>
     <ol class="rows${prefs.lsheet ? ' sheet-on' : ''}" id="rows">${rows}</ol>
     <p class="empty" id="list-empty" hidden>条件に合うものがありません。</p>
-  </main></div>`;
+  </div>`;
   $('q').value = V.q;
   applyListFilter();
 }
@@ -1447,6 +1707,24 @@ function refreshList() {
   applyListFilter();
 }
 
+// ---- 前回の続き: start the session that was started last, once the account's progress is in
+function runAuto() {
+  const a = V.auto;
+  V.auto = null; clearTimeout(V.autoTimer);
+  if (!a || V.view !== 'home') return;
+  for (const k of ['kind', 'target', 'dir', 'order', 'size']) {
+    const v = HOME_OPTS[k].find((x) => String(x) === String(a.p[k]));
+    if (v !== undefined) prefs[k] = v;
+  }
+  const b = a.p.blocks.filter((x) => x < NB);
+  if (b.length) prefs.blocks = b;
+  if (prefs.target === 'todo' && !buildPool(items, P.st, prefs).length) prefs.blocks = [firstOpenBlock()];
+  savePrefs();
+  const pool = buildPool(items, P.st, prefs);
+  if (!pool.length) { renderHome(); return; }
+  startSession(a.mode, buildSession(pool, prefs, Math.random), prefs.dir);
+}
+
 // ---------------------------------------------------------------- events
 app.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
@@ -1469,16 +1747,14 @@ app.addEventListener('click', (e) => {
       startSession(el.dataset.act === 'start-card' ? 'card' : 'quiz', buildSession(buildPool(items, P.st, prefs), prefs, Math.random), prefs.dir);
       break;
     case 'reset': armReset(el); break;
-    case 'signup': doAuth('signup'); break;
-    case 'forgot': doAuth('forgot'); break;
-    case 'logout': logout(); break;
     case 'quit': finish(); break;
     case 'undo': undo(); break;
-    case 'reveal': reveal(); break;
     case 'grade-hold': grade(ST_HOLD); break;
     case 'grade-ok': grade(ST_OK); break;
-    case 'pick': pick(+el.dataset.n); break;
+    case 'pick': answer(+el.dataset.n); break;
+    case 'dunno': answer(-1); break;
     case 'next': next(); break;
+    case 'speak': speak(items[+el.dataset.i].p); break;
     case 'retry-hold': {
       const d = V.done;
       if (!d) break;
@@ -1493,6 +1769,14 @@ app.addEventListener('click', (e) => {
       let pool = buildPool(items, P.st, prefs);
       if (prefs.order === 'seq' && d.log.length) pool = rotateAfter(pool, d.log[d.log.length - 1].id);
       startSession(d.mode, buildSession(pool, prefs, Math.random), d.dir);
+      break;
+    }
+    case 'toggle': {
+      const i = +el.dataset.i;
+      setStatus(i, P.st[i] === ST_OK ? ST_HOLD : ST_OK);
+      el.outerHTML = stBtnHTML(i);
+      const again = app.querySelector(`.st-btn[data-i="${i}"]`);
+      if (again) again.focus();
       break;
     }
     case 'cycle': {
@@ -1510,22 +1794,18 @@ app.addEventListener('change', (e) => {
     if (t.checked) set.add(b); else set.delete(b);
     prefs.blocks = [...set].sort((x, y) => x - y);
     savePrefs(); refreshStart();
-  } else if (t.type === 'radio' && HOME_OPTS[t.name]) {
-    const v = HOME_OPTS[t.name].find((x) => String(x) === t.value);
-    if (v !== undefined) { prefs[t.name] = v; savePrefs(); refreshStart(); }
-  } else if (t.type === 'radio' && LIST_OPTS[t.name]) {
-    if (LIST_OPTS[t.name].includes(t.value)) { prefs[t.name] = t.value; savePrefs(); applyListFilter(); }
+  } else if (t.dataset.pref) {
+    const name = t.dataset.pref, allowed = HOME_OPTS[name] || LIST_OPTS[name];
+    const v = allowed ? allowed.find((x) => String(x) === t.value) : undefined;
+    if (v === undefined) return;
+    prefs[name] = v; savePrefs();
+    if (HOME_OPTS[name]) refreshStart(); else applyListFilter();
   } else if (t.id === 'lsheet') {
     prefs.lsheet = t.checked; savePrefs();
     const rows = $('rows');
     rows.classList.toggle('sheet-on', t.checked);
     rows.querySelectorAll('.peek').forEach((r) => r.classList.remove('peek'));
   }
-});
-app.addEventListener('submit', (e) => {
-  if (e.target.id !== 'login') return;
-  e.preventDefault();
-  doAuth('login');
 });
 let qTimer = 0;
 app.addEventListener('input', (e) => {
@@ -1546,52 +1826,26 @@ document.addEventListener('keydown', (e) => {
     else if (k === 'ArrowRight' || k === '2') act(() => grade(ST_OK));
     else if (k === ' ' && !onButton) e.preventDefault();
   } else if (s.qz) {
-    if (s.qz.picked == null) { if (k >= '1' && k <= '4' && k.length === 1) act(() => pick(+k - 1)); }
+    if (s.qz.picked == null) { if (k >= '1' && k <= '4' && k.length === 1) act(() => answer(+k - 1)); }
     else if ((k === 'Enter' || k === ' ') && !onButton) act(next);
   }
 });
 
-// ---------------------------------------------------------------- boot (a session in progress survives a new version of the page)
-function snapshot() {
-  const s = V.ses;
-  let view = V.view, ses = null, done = V.done;
-  if (s) {
-    const pos = s.pos + (s.mode === 'quiz' && s.qz && s.qz.picked != null ? 1 : 0);
-    if (pos >= s.ids.length) { view = 'result'; done = { mode: s.mode, dir: s.dir, total: s.ids.length, log: s.log }; }
-    else ses = { mode: s.mode, dir: s.dir, ids: s.ids, pos, log: s.log };
-  }
-  return { view, ses, done, q: V.q };
-}
-function restore(d) {
-  if (!d || typeof d !== 'object') return false;
-  const okId = (x) => Number.isInteger(x) && x >= 0 && x < N;
-  const okLog = (a) => Array.isArray(a) && a.every((e) => e && okId(e.id) && [0, 1, 2].includes(e.prev) && [1, 2].includes(e.now));
-  const okMode = (m) => m === 'card' || m === 'quiz';
-  const copyLog = (a) => a.map((e) => ({ id: e.id, prev: e.prev, now: e.now }));
-  if (typeof d.q === 'string') V.q = d.q;
-  const s = d.ses;
-  if (d.view === 'study' && s && okMode(s.mode) && Array.isArray(s.ids) && s.ids.length && s.ids.every(okId) && okLog(s.log) && Number.isInteger(s.pos) && s.pos >= 0 && s.pos < s.ids.length && s.log.length === s.pos) {
-    V.ses = { mode: s.mode, dir: s.dir === 'je' ? 'je' : 'ej', ids: s.ids.slice(), pos: s.pos, log: copyLog(s.log), revealed: false, qz: null, timer: 0 };
-    show('study');
-    return true;
-  }
-  const dn = d.done;
-  if (d.view === 'result' && dn && okMode(dn.mode) && okLog(dn.log) && dn.log.length && Number.isInteger(dn.total) && dn.total >= dn.log.length) {
-    V.done = { mode: dn.mode, dir: dn.dir === 'je' ? 'je' : 'ej', total: dn.total, log: copyLog(dn.log) };
-    show('result');
-    return true;
-  }
-  if (d.view === 'list') { show('list'); return true; }
-  return false;
-}
-function boot(data) {
-  localOK = lsSet('decks.probe', 1);
+// ---------------------------------------------------------------- boot
+function boot() {
+  lsWrite('decks.probe', 1);
   loadLocal();
   loadPrefs();
-  if (!restore(data)) show('home');
+  let auto = null;
+  try { auto = normLast(JSON.parse(sessionStorage.getItem('autostart') || 'null')); sessionStorage.removeItem('autostart'); } catch (e) { auto = null; }
+  show('home');
+  if (auto && auto.id === DECK.id) {
+    V.auto = auto;
+    V.autoTimer = setTimeout(runAuto, 5000); // the account's progress normally arrives well before this
+  }
   initSync();
 }
-boot({});
+boot();
 }
 
 gateStart();
