@@ -175,6 +175,7 @@ h1, h2, h3, p { margin: 0; }
 .add { display: grid; gap: 8px; }
 .btn-dashed { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 2px dashed var(--dash); border-radius: 14px; color: var(--accent-ink); font-size: .9375rem; font-weight: 800; cursor: pointer; }
 .vh:focus-visible + label { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.vh:disabled + label { opacity: .5; cursor: default; }
 .streak-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .streak-n { color: var(--accent-ink); font-size: 1.125rem; font-weight: 800; }
 .streak-n b { font-size: 2.75rem; line-height: 1; }
@@ -246,6 +247,7 @@ h1, h2, h3, p { margin: 0; }
 .pills::-webkit-scrollbar { display: none; }
 .sync-note { font-size: .8125rem; font-weight: 700; color: var(--hold-ink); }
 .sync-note:empty { display: none; }
+.audio-note:empty { display: none; }
 .cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); }
 .cta-in { display: grid; gap: 10px; max-width: 520px; margin-inline: auto; }
 .cta-in .btn.sheet-line { min-height: 48px; }
@@ -371,6 +373,46 @@ h1, h2, h3, p { margin: 0; }
 .rows.sheet-on .row:not(.peek) .m-in { visibility: hidden; }
 .empty { padding: 28px 20px; color: var(--ink-2); }
 
+/* ---------- grammar decks: lectures, questions with their own choices, reasons and 和訳 ---------- */
+.blocks.secs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.blk.sec .blk-body { justify-content: flex-start; gap: 4px; min-height: 64px; }
+.blk-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .6875rem; font-weight: 700; color: var(--ink-2); }
+.kind-tag { padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--ink-3); font-weight: 800; }
+.kind-tag.k1 { background: var(--accent-soft); color: var(--accent-ink); }
+.star { color: var(--hold-ink); font-weight: 800; }
+.g-pt { align-self: flex-start; font-size: .75rem; font-weight: 800; color: var(--accent-ink); }
+.g-q { white-space: pre-line; overflow-wrap: anywhere; font-size: 1.0625rem; font-weight: 700; line-height: 1.75; text-align: left; }
+.blank { white-space: nowrap; color: var(--accent-ink); font-weight: 800; }
+.g-ch { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.g-ch li { display: flex; align-items: flex-start; gap: 10px; font-size: .9375rem; line-height: 1.5; overflow-wrap: anywhere; }
+.g-ch .c-key, .g-ans .c-key { width: 24px; height: 24px; font-size: .75rem; }
+.g-ans { display: flex; align-items: flex-start; gap: 8px; white-space: pre-line; overflow-wrap: anywhere; font-size: 1.0625rem; font-weight: 800; line-height: 1.6; }
+.g-ans .c-key { color: var(--answer); border-color: currentColor; }
+.g-n, .g-e, .g-w { margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink); font-size: .875rem; font-weight: 500; line-height: 1.7; }
+.g-e { color: var(--ink-2); font-size: .8125rem; }
+.g-n b, .g-e b, .g-w b { display: block; margin-bottom: 1px; color: var(--ink-2); font-size: .6875rem; font-weight: 800; letter-spacing: .04em; }
+.s-card.g { flex: none; min-height: 0; max-height: none; }
+.s-card.g .q-body { align-items: stretch; justify-content: flex-start; gap: 12px; text-align: left; }
+.s-card.g .answer { padding: 16px 20px 18px; }
+.s-card.g .a-zone { min-height: 150px; }
+.q-area.g { flex: 0 0 auto; align-items: stretch; min-height: 0; text-align: left; }
+.q-area.g .meta { justify-content: flex-start; }
+.q-area.g .meta .pill { margin-left: auto; }
+.g-body { display: grid; gap: 6px; }
+.s-main.g .choices { grid-template-columns: 1fr; }
+.s-main.g .choice { min-height: 52px; font-size: .9375rem; font-weight: 700; }
+.s-main.g .verdict { text-align: center; }
+.g-exp { display: grid; padding: 14px 16px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+.g-exp .g-ans { color: var(--ok-ink); }
+.g-exp .k { flex: none; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: var(--ok-soft); font-size: .6875rem; }
+.g-exp .g-n:first-of-type, .g-exp .g-ans + p { margin-top: 8px; }
+.r-k { font-size: .6875rem; font-weight: 800; color: var(--ink-2); }
+.r-row.g .r-p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: pre-line; font-family: var(--font); font-size: .875rem; font-weight: 700; line-height: 1.55; }
+.r-row.g .r-m { color: var(--answer); font-weight: 700; }
+.row.g .no small { font-size: .625rem; }
+.row.g .p { white-space: pre-line; font-family: var(--font); font-size: .9375rem; font-weight: 700; line-height: 1.6; }
+.row.g .m { white-space: pre-line; }
+
 /* ---------- wide screens: a side menu, and the room used ---------- */
 @media (min-width: 760px) {
   .choices { grid-template-columns: 1fr 1fr; }
@@ -407,6 +449,9 @@ h1, h2, h3, p { margin: 0; }
   .deck-side { position: sticky; top: 72px; gap: 16px; padding: 20px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
   .sum-n { font-size: 3rem; }
   .blocks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .blocks.secs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .s-main.g.m-quiz > .q-area { margin-top: 0; }
+  .s-main.g.m-quiz > .choices { margin-bottom: 0; }
   .pills { flex-direction: column; gap: 10px; margin: 0; padding: 0; overflow: visible; }
   .deck-side .pill-sel { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: center; gap: 10px; }
   .deck-side .sel-lab { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: .8125rem; font-weight: 700; color: var(--ink-2); }
@@ -414,8 +459,8 @@ h1, h2, h3, p { margin: 0; }
   .with-lbl { width: auto; gap: 6px; padding: 0 14px; }
   .with-lbl:hover { background: var(--chip); }
   .with-lbl .lbl { display: inline; font-size: .9375rem; font-weight: 700; }
-  .s-main.quiz > .q-area { flex: 0 0 auto; margin-top: auto; padding: 24px 0 12px; }
-  .s-main.quiz > .choices { margin-bottom: auto; }
+  .s-main.m-quiz > .q-area { flex: 0 0 auto; margin-top: auto; padding: 24px 0 12px; }
+  .s-main.m-quiz > .choices { margin-bottom: auto; }
   .cta-bar { position: static; padding: 4px 0 0; border: 0; background: none; }
   .cta-in { max-width: none; }
   .tools, .rows { padding-inline: 0; }
@@ -553,14 +598,41 @@ function maskWord(text, word) {
 }
 
 function prepare(raw, deck) {
-  const type = deck && deck.type === 'word' ? 'word' : 'phrase';
   const counts = [];
+  if (deck && deck.type === 'grammar') { // [kind, question, answer, {s: section, p: point, c, k, n, w, e, r}]
+    return raw.map((r, i) => {
+      const kind = r[0] | 0, x = r[3] || {};
+      counts[kind] = (counts[kind] || 0) + 1;
+      return { i, no: i + 1, kind, kn: counts[kind], p: r[1], m: r[2], x, blk: x.s | 0, senses: [r[2]], atoms: new Set([r[2].replace(/\s+/g, '')]), sig: kind };
+    });
+  }
+  const type = deck && deck.type === 'word' ? 'word' : 'phrase';
   return raw.map((r, i) => {
     const kind = r[0] | 0;
     counts[kind] = (counts[kind] || 0) + 1;
     const senses = splitSenses(r[2], type);
-    return { i, no: i + 1, kind, kn: counts[kind], p: r[1], m: r[2], senses, atoms: senseAtoms(senses), sig: type === 'word' ? wordShape(senses, r[1]) : signature(r[1], r[2]) };
+    return { i, no: i + 1, kind, kn: counts[kind], p: r[1], m: r[2], blk: Math.floor(i / BLOCK), senses, atoms: senseAtoms(senses), sig: type === 'word' ? wordShape(senses, r[1]) : signature(r[1], r[2]) };
   });
+}
+
+/* A grammar card can be a 4択 question when it has its own choices (演習), or when it is a card to memorise (暗記):
+   then the wrong choices are the answers of other such cards, from the same point first, then the same lecture. */
+function canQuiz(it) { return !it.x || it.kind === 0 || Array.isArray(it.x.c); }
+function pickGrammarDistractors(items, i, rand, n = 3) {
+  const it = items[i], key = (o) => o.m.replace(/\s+/g, '');
+  const jp = (o) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(o.m), mine = jp(it); // an English answer among Japanese ones would give itself away
+  const usable = (o) => o.i !== i && o.kind === 0 && key(o) !== key(it) && o.p !== it.p;
+  const tiers = [(o) => o.blk === it.blk && o.x.p === it.x.p && jp(o) === mine, (o) => o.blk === it.blk && jp(o) === mine, (o) => o.blk === it.blk && o.x.p === it.x.p, (o) => o.blk === it.blk, (o) => jp(o) === mine, () => true];
+  const chosen = [], used = new Set([key(it)]);
+  for (const tier of tiers) {
+    for (const o of shuffle(items.filter((o) => usable(o) && tier(o)), rand)) {
+      if (chosen.length >= n) break;
+      if (used.has(key(o))) continue;
+      chosen.push(o.i); used.add(key(o));
+    }
+    if (chosen.length >= n) break;
+  }
+  return chosen;
 }
 
 function shuffle(a, rand) {
@@ -594,7 +666,7 @@ function buildPool(items, st, o) {
   const blocks = new Set(o.blocks);
   const out = [];
   for (const it of items) {
-    if (!blocks.has(Math.floor(it.i / BLOCK))) continue;
+    if (!blocks.has(it.blk)) continue;
     if (o.kind !== 'all' && String(it.kind) !== String(o.kind)) continue;
     if (o.target === 'todo' && st[it.i] === ST_OK) continue;
     if (o.target === 'hold' && st[it.i] !== ST_HOLD) continue;
@@ -642,6 +714,18 @@ function countStatus(st, from, to) {
 }
 
 function blockRange(b, n) { return [b * BLOCK, Math.min((b + 1) * BLOCK, n)]; }
+
+/* Lectures picked, as 第1〜3講、第5講 */
+function sectionLabel(blocks) {
+  const b = blocks.slice().sort((x, y) => x - y);
+  const parts = [];
+  for (let i = 0; i < b.length; i++) {
+    const from = b[i];
+    while (i + 1 < b.length && b[i + 1] === b[i] + 1) i++;
+    parts.push(from === b[i] ? '第' + (from + 1) + '講' : '第' + (from + 1) + '〜' + (b[i] + 1) + '講');
+  }
+  return parts.join('、');
+}
 
 function rangeLabel(blocks, n) {
   const b = blocks.slice().sort((x, y) => x - y);
@@ -747,6 +831,57 @@ function speak(text) {
     u.lang = 'en-US'; u.rate = 0.95;
     window.speechSynthesis.speak(u);
   } catch (e) { /* no voice on this device */ }
+}
+
+// ---------------------------------------------------------------- recorded audio for a deck (optional)
+// The clips are kept in the account beside the deck, never in this file: content/{deck}_audio says how they are laid out,
+// and each content/{deck}_aNNN holds one block of them (the clips end to end, with each clip's length).
+const AUDIO_BLOCK_MAX = 1000000; // one block is one document, and a document holds 1 MiB at most
+const AUDIO_CACHE = 'audio-cache'; // blocks already heard are kept on this device
+const audioMetaId = (deck) => deck + '_audio';
+const audioBlockId = (deck, i) => deck + '_a' + String(i).padStart(3, '0');
+function b64Bytes(str) {
+  const bin = atob(str), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+function bytesB64(u8) {
+  let bin = '';
+  for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function audioForget() { // drop the blocks kept on this device; never waits long
+  return new Promise((res) => {
+    try {
+      const rq = indexedDB.deleteDatabase(AUDIO_CACHE);
+      rq.onsuccess = rq.onerror = rq.onblocked = () => res();
+      setTimeout(res, 1500);
+    } catch (e) { res(); }
+  });
+}
+function validAudioMeta(m, deck, n) {
+  return !!m && m.v === 1 && m.deck === deck && m.n === n && Number.isInteger(m.per) && m.per >= 10 && m.per <= 200 &&
+    m.blocks === Math.ceil(n / m.per) && m.mime === 'audio/mpeg' && typeof m.t === 'number';
+}
+/* An imported audio file: {audio: {v: 1, deck, n, per, mime, blocks: [{lens: [bytes of each clip], data: "<base64 of the clips end to end>"}]}} */
+function parseAudioFile(data) {
+  const a = data && data.audio;
+  if (!a || a.v !== 1 || typeof a.deck !== 'string' || !DECK_ID.test(a.deck) || a.deck === 'index') return null;
+  if (!Number.isInteger(a.n) || a.n < 1 || a.n > 10000 || !Number.isInteger(a.per) || a.per < 10 || a.per > 200) return null;
+  if (a.mime !== 'audio/mpeg' || !Array.isArray(a.blocks) || a.blocks.length !== Math.ceil(a.n / a.per)) return null;
+  const blocks = [];
+  for (let i = 0; i < a.blocks.length; i++) {
+    const b = a.blocks[i], want = Math.min(a.per, a.n - i * a.per);
+    if (!b || !Array.isArray(b.lens) || b.lens.length !== want || typeof b.data !== 'string') return null;
+    if (!b.lens.every((x) => Number.isInteger(x) && x > 0 && x <= 200000)) return null;
+    const total = b.lens.reduce((sum, x) => sum + x, 0);
+    if (total > AUDIO_BLOCK_MAX) return null;
+    let bytes = null;
+    try { bytes = b64Bytes(b.data); } catch (e) { return null; }
+    if (bytes.length !== total) return null;
+    blocks.push({ lens: b.lens.slice(), data: bytes });
+  }
+  return { deck: a.deck, n: a.n, per: a.per, mime: a.mime, blocks };
 }
 
 // ---------------------------------------------------------------- study days, daily goal, last session
@@ -925,9 +1060,31 @@ function validRows(rows, nKinds) {
     rows.every((r) => Array.isArray(r) && r.length === 3 && Number.isInteger(r[0]) && r[0] >= 0 && r[0] < nKinds &&
       typeof r[1] === 'string' && r[1] && r[1].length <= 200 && typeof r[2] === 'string' && r[2] && r[2].length <= 400);
 }
+/* A grammar deck: lectures (sections) with their points, and rows [kind, question, answer, x]. */
+const isStr = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max;
+function validSections(sec) {
+  return Array.isArray(sec) && sec.length > 0 && sec.length <= 60 && sec.every((x) => x && isStr(x.t, 60) && x.p && typeof x.p === 'object' && !Array.isArray(x.p) &&
+    Object.keys(x.p).length <= 40 && Object.entries(x.p).every(([k, v]) => /^\d{1,2}$/.test(k) && isStr(v, 60)));
+}
+function validGrammarRows(rows, nKinds, nSec) {
+  return Array.isArray(rows) && rows.length > 0 && rows.length <= 10000 && rows.every((r) => {
+    if (!Array.isArray(r) || r.length !== 4 || !Number.isInteger(r[0]) || r[0] < 0 || r[0] >= nKinds || !isStr(r[1], 1200) || !isStr(r[2], 600)) return false;
+    const x = r[3];
+    if (!x || typeof x !== 'object' || Array.isArray(x) || !Number.isInteger(x.s) || x.s < 0 || x.s >= nSec || !Number.isInteger(x.p) || x.p < 0 || x.p > 99) return false;
+    if (x.c !== undefined && !(Array.isArray(x.c) && x.c.length >= 2 && x.c.length <= 6 && x.c.every((c) => isStr(c, 300)) && Number.isInteger(x.k) && x.k >= 0 && x.k < x.c.length)) return false;
+    return ['n', 'e'].every((k) => x[k] === undefined || isStr(x[k], 1200)) && (x.w === undefined || isStr(x.w, 600)) && (x.r === undefined || x.r === 1);
+  });
+}
 /* What a deck document says about itself; older documents carry only the rows. */
 function normDeck(id, d, rows) {
   if (!Array.isArray(rows) || !rows.length) return null;
+  if (d.type === 'grammar') {
+    let sections = null;
+    try { sections = typeof d.sec === 'string' ? JSON.parse(d.sec) : null; } catch (e) { sections = null; }
+    const kinds = Array.isArray(d.kinds) && d.kinds.length && d.kinds.length <= 8 && d.kinds.every((k) => isStr(k, 12)) ? d.kinds : null;
+    if (!kinds || !validSections(sections) || !validGrammarRows(rows, kinds.length, sections.length)) return null;
+    return { id, title: typeof d.title === 'string' && d.title ? d.title.slice(0, 60) : id, type: 'grammar', kinds, kindNumbers: false, sections };
+  }
   const maxKind = rows.reduce((mx, r) => (Array.isArray(r) && Number.isInteger(r[0]) ? Math.max(mx, r[0]) : mx), 0);
   let kinds = Array.isArray(d.kinds) && d.kinds.length > maxKind && d.kinds.every((k) => typeof k === 'string' && k) ? d.kinds.slice(0, 8) : null;
   if (!kinds) kinds = Array.from({ length: maxKind + 1 }, (_, i) => 'グループ' + (i + 1));
@@ -938,7 +1095,8 @@ function validIndex(ix) {
   if (!ix || !Array.isArray(ix.decks)) return [];
   return ix.decks.filter((d) => d && typeof d.id === 'string' && DECK_ID.test(d.id) && d.id !== 'index' && typeof d.title === 'string' && Number.isInteger(d.n) && d.n > 0 && d.n <= 10000);
 }
-/* An imported file: {decks: [...]} or one deck. Each deck: id, title, type ("word" | "phrase"), kinds, kindNumbers, rows. */
+/* An imported file: {decks: [...]} or one deck. Each deck: id, title, type ("word" | "phrase" | "grammar"), kinds, kindNumbers, rows;
+   a grammar deck also has sections (its lectures and their points). */
 function parseDeckFile(data) {
   const list = data && Array.isArray(data.decks) ? data.decks : data && Array.isArray(data.rows) ? [data] : null;
   if (!list || !list.length || list.length > 20) return null;
@@ -947,28 +1105,36 @@ function parseDeckFile(data) {
     if (!d || typeof d.id !== 'string' || !DECK_ID.test(d.id) || d.id === 'index') return null;
     if (typeof d.title !== 'string' || !d.title || d.title.length > 60) return null;
     const kinds = Array.isArray(d.kinds) && d.kinds.length && d.kinds.length <= 8 && d.kinds.every((k) => typeof k === 'string' && k && k.length <= 12) ? d.kinds : null;
-    if (!kinds || !validRows(d.rows, kinds.length)) return null;
-    if (JSON.stringify(d.rows).length > 900000) return null;
-    out.push({ id: d.id, title: d.title, type: d.type === 'word' ? 'word' : 'phrase', kinds, kindNumbers: !!d.kindNumbers, rows: d.rows });
+    if (!kinds) return null;
+    if (d.type === 'grammar') {
+      if (!validSections(d.sections) || !validGrammarRows(d.rows, kinds.length, d.sections.length)) return null;
+    } else if (!validRows(d.rows, kinds.length)) return null;
+    // one document holds 1 MiB: the rows (and lectures) must leave room, counted in UTF-8 bytes
+    if (new TextEncoder().encode(JSON.stringify(d.rows) + (d.sections ? JSON.stringify(d.sections) : '')).length > 900000) return null;
+    const type = d.type === 'word' || d.type === 'grammar' ? d.type : 'phrase';
+    out.push({ id: d.id, title: d.title, type, kinds, kindNumbers: type !== 'grammar' && !!d.kindNumbers, rows: d.rows, sections: type === 'grammar' ? d.sections : null });
   }
   return out;
 }
 function bindImport(fs) {
-  const input = $('import-file'), msg = $('import-msg');
+  const input = $('import-file');
   if (!input) return;
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
     if (!f) return;
     let data = null;
     try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
-    const decks = data ? parseDeckFile(data) : null;
     input.value = '';
-    if (!decks) { msg.textContent = 'このファイルは教材ファイルとして読めませんでした。'; return; }
-    msg.textContent = `${decks.length}つの教材を登録しています…`;
+    if (data && data.audio) { importAudio(fs, data); return; }
+    const decks = data ? parseDeckFile(data) : null;
+    if (!decks) { importSay('このファイルは教材ファイルとして読めませんでした。'); return; }
+    importSay(`${decks.length}つの教材を登録しています…`);
     try {
       const now = Date.now();
       for (const d of decks) {
-        await fs.collection('content').doc(d.id).set({ v: 2, title: d.title, type: d.type, kinds: d.kinds, kindNumbers: d.kindNumbers, n: d.rows.length, rows: JSON.stringify(d.rows), t: now });
+        const doc = { v: 2, title: d.title, type: d.type, kinds: d.kinds, kindNumbers: d.kindNumbers, n: d.rows.length, rows: JSON.stringify(d.rows), t: now };
+        if (d.sections) doc.sec = JSON.stringify(d.sections);
+        await fs.collection('content').doc(d.id).set(doc);
       }
       const ix = fs.collection('content').doc('index');
       const cur = await ix.get();
@@ -981,21 +1147,53 @@ function bindImport(fs) {
       await ix.set({ v: 1, decks: list });
       location.reload();
     } catch (e) {
-      msg.textContent = fsCode(e) === 'permission-denied' ? 'このアカウントには登録する権限がありません。' : '登録できませんでした（' + (fsCode(e) || '不明') + '）。';
+      importSay(fsCode(e) === 'permission-denied' ? 'このアカウントには登録する権限がありません。' : '登録できませんでした（' + (fsCode(e) || '不明') + '）。');
     }
   });
 }
+/* What the import is doing; kept so that it is still shown after a visit to another tab. */
+function importSay(text) {
+  TOP.importMsg = text;
+  const el = $('import-msg');
+  if (el) el.textContent = text;
+}
+function importBusy(on) {
+  TOP.importing = on;
+  const el = $('import-file');
+  if (el) el.disabled = on;
+}
+async function importAudio(fs, data) {
+  const a = parseAudioFile(data);
+  if (!a) { importSay('このファイルは音声ファイルとして読めませんでした。'); return; }
+  const deck = TOP.decks.find((d) => d.id === a.deck);
+  if (!deck || deck.n !== a.n) { importSay('この音声に合う教材が登録されていません。先に教材ファイルを登録してください。'); return; }
+  const col = fs.collection('content'), t = Date.now(), nb = a.blocks.length;
+  importBusy(true);
+  try {
+    for (let i = 0; i < nb; i++) {
+      importSay(`音声を登録しています… ${i + 1} / ${nb}（終わるまで、このページを開いたままにしてください）`);
+      await col.doc(audioBlockId(a.deck, i)).set({ v: 1, deck: a.deck, i, t, lens: a.blocks[i].lens, data: window.firebase.firestore.Blob.fromUint8Array(a.blocks[i].data) });
+    }
+    // the layout goes in last: until then the blocks do not count, so a half-finished import is never played
+    await col.doc(audioMetaId(a.deck)).set({ v: 1, deck: a.deck, n: a.n, per: a.per, blocks: nb, mime: a.mime, t });
+    importSay(`「${deck.title}」の音声を登録しました。発音ボタンで再生されます。`);
+  } catch (e) {
+    importSay(fsCode(e) === 'permission-denied' ? 'このアカウントには登録する権限がありません。' : '音声を登録できませんでした（' + (fsCode(e) || '不明') + '）。もう一度ファイルを選ぶと、最初からやり直します。');
+  }
+  importBusy(false);
+}
 
 // ---------------------------------------------------------------- the shelf, the record, the settings (three tabs, no reload between them)
-const TOP = { auth: null, fs: null, u: null, decks: [], prog: [], covers: [], tab: 'shelf', bound: false };
+const TOP = { auth: null, fs: null, u: null, decks: [], prog: [], covers: [], tab: 'shelf', bound: false, importMsg: '', importing: false };
 const WD = '日月火水木金土';
 const keyDate = (k) => new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8), 12);
-const COVERS = { word: ['#D2470A', '#2F6FDB', '#3D7A3A', '#33363D'], phrase: ['#0B7D75', '#B23A7E', '#2F6FDB', '#33363D'] };
+const COVERS = { word: ['#D2470A', '#2F6FDB', '#3D7A3A', '#33363D'], phrase: ['#0B7D75', '#B23A7E', '#2F6FDB', '#33363D'], grammar: ['#5B4BC4', '#3D7A3A', '#B23A7E', '#33363D'] };
+const COVER_CH = { word: ['単', '語'], phrase: ['熟', '件'], grammar: ['文', '問'] };
 function coversFor(decks) {
-  const seen = { word: 0, phrase: 0 };
+  const seen = { word: 0, phrase: 0, grammar: 0 };
   return decks.map((d) => {
-    const t = d.type === 'word' ? 'word' : 'phrase';
-    return { color: COVERS[t][seen[t]++ % COVERS[t].length], ch: t === 'word' ? '単' : '熟', unit: t === 'word' ? '語' : '件' };
+    const t = COVERS[d.type] ? d.type : 'phrase';
+    return { color: COVERS[t][seen[t]++ % COVERS[t].length], ch: COVER_CH[t][0], unit: COVER_CH[t][1] };
   });
 }
 const coverHTML = (cv, cls, inner) => `<span class="cover${cls ? ' ' + cls : ''}" data-bg="${cv.color}" aria-hidden="true">${inner}</span>`;
@@ -1060,6 +1258,7 @@ function bindTop() {
 async function topLogout(btn) {
   btn.disabled = true;
   await statsFlush();
+  await audioForget();
   try { await TOP.auth.signOut(); } catch (e) { /* the reload shows what happened */ }
   history.replaceState(null, '', location.pathname + location.search);
   location.reload();
@@ -1115,15 +1314,17 @@ function shelfHTML() {
     <div class="sec-row"><h2 class="h2">わたしの教材</h2><span class="sub">${TOP.decks.length}冊</span></div>
     ${TOP.decks.length ? `<ul class="books">${books}</ul>` : '<p class="empty-box" id="no-decks">教材がまだ登録されていません。下の「教材を追加・更新」から教材ファイルを選んでください。</p>'}
     <div class="add">
-      <input type="file" id="import-file" accept=".json,application/json" class="vh">
+      <input type="file" id="import-file" accept=".json,application/json" class="vh"${TOP.importing ? ' disabled' : ''}>
       <label class="btn-dashed" for="import-file">${IC.plus}教材を追加・更新</label>
-      <p class="note">教材ファイル（.json）を選びます。同じ教材をもう一度選ぶと、中身が置き換わります。</p>
-      <p class="msg" id="import-msg" role="status"></p>
+      <p class="note">教材ファイルか音声ファイル（.json）を選びます。同じものをもう一度選ぶと、中身が置き換わります。</p>
+      <p class="msg" id="import-msg" role="status">${esc(TOP.importMsg)}</p>
     </div>`;
 }
 function resumeHTML(d, cv, L) {
-  const blocks = L.p.blocks.filter((b) => b * BLOCK < d.n);
-  const how = [blocks.length ? 'No.' + rangeLabel(blocks, d.n) : '', L.mode === 'card' ? '赤シート' : '4択クイズ', L.p.dir === 'je' ? '日本語→英語' : '英語→日本語'].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ');
+  const gram = d.type === 'grammar';
+  const blocks = gram ? L.p.blocks : L.p.blocks.filter((b) => b * BLOCK < d.n);
+  const range = !blocks.length ? '' : gram ? sectionLabel(blocks) : 'No.' + rangeLabel(blocks, d.n);
+  const how = [range, L.mode === 'card' ? '赤シート' : '4択クイズ', gram ? '' : L.p.dir === 'je' ? '日本語→英語' : '英語→日本語'].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ');
   return `<section class="card resume" aria-labelledby="resume-h">
       <div class="resume-row">
         ${coverHTML(cv, 'mini', `<span class="cover-ch">${cv.ch}</span>`)}
@@ -1220,13 +1421,20 @@ function startApp(raw, deck) {
 
 const DECK = deck;
 const KINDS = DECK.kinds;
+const GRAM = DECK.type === 'grammar'; // a grammar deck: lectures instead of blocks of 100, and questions with their own choices
+const SECS = GRAM ? DECK.sections : null;
 const items = prepare(raw, DECK);
 const N = items.length;
-const NB = Math.ceil(N / BLOCK);
+const NB = GRAM ? SECS.length : Math.ceil(N / BLOCK);
+const RANGES = Array.from({ length: NB }, (_, b) => (GRAM ? [N, 0] : blockRange(b, N)));
+if (GRAM) for (const it of items) { const r = RANGES[it.blk]; r[0] = Math.min(r[0], it.i); r[1] = Math.max(r[1], it.i + 1); }
+for (const r of RANGES) if (r[0] > r[1]) r[0] = r[1] = 0;
 const KIND_COUNTS = KINDS.map((_, k) => items.filter((it) => it.kind === k).length);
-const UNIT = DECK.type === 'word' ? '語' : '件';
+const UNIT = GRAM ? '問' : DECK.type === 'word' ? '語' : '件';
 document.title = DECK.title + '｜英語 暗記帳';
-for (const it of items) it.search = (it.p + '\n' + it.m).toLowerCase();
+for (const it of items) it.search = (GRAM ? [it.p, it.m, it.x.n || '', it.x.w || '', (it.x.c || []).join(' ')].join('\n') : it.p + '\n' + it.m).toLowerCase();
+const secTitle = (b) => (SECS[b].t.replace(/^第\s*\d+\s*講\s*/, '') || SECS[b].t);
+const pointTitle = (it) => (SECS[it.blk].p[String(it.x.p)] || '');
 const app = root;
 const fmt = fmtN;
 const ST_LABEL = ['未学習', 'まだ', '覚えた'];
@@ -1380,6 +1588,125 @@ document.addEventListener('visibilitychange', () => {
   statsPush();
 });
 
+// ---- recorded audio: the 発音 button plays the recording when the account has one for this deck; if not, the device's own voice reads the word
+const AU = { state: 'checking', meta: null, uid: '', mem: new Map(), loading: new Map(), el: null, quiet: '', token: 0, db: null };
+const speakable = () => canSpeak || AU.state !== 'none';
+function audioDb() { // resolves to this device's store of blocks, or to null where there is none
+  if (!AU.db) {
+    AU.db = new Promise((res) => {
+      try {
+        const rq = indexedDB.open(AUDIO_CACHE, 1);
+        rq.onupgradeneeded = () => { rq.result.createObjectStore('blocks'); };
+        rq.onsuccess = () => res(rq.result);
+        rq.onerror = () => res(null);
+        rq.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+  return AU.db;
+}
+async function cacheGet(key) {
+  const db = await audioDb();
+  if (!db) return null;
+  return new Promise((res) => {
+    try {
+      const rq = db.transaction('blocks', 'readonly').objectStore('blocks').get(key);
+      rq.onsuccess = () => res(rq.result || null);
+      rq.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+async function cachePut(key, val) {
+  const db = await audioDb();
+  if (!db) return;
+  try { db.transaction('blocks', 'readwrite').objectStore('blocks').put(val, key); } catch (e) { /* fetched again next time */ }
+}
+function blockOf(lens, bytes) { // null unless the clip lengths add up to the bytes
+  const offs = new Array(lens.length);
+  let at = 0;
+  for (let j = 0; j < lens.length; j++) {
+    if (!Number.isInteger(lens[j]) || lens[j] <= 0) return null;
+    offs[j] = at; at += lens[j];
+  }
+  return at === bytes.length ? { lens, offs, data: bytes } : null;
+}
+function audioBlock(k) { // from memory, else from this device, else from the account
+  if (AU.mem.has(k)) return Promise.resolve(AU.mem.get(k));
+  if (AU.loading.has(k)) return AU.loading.get(k);
+  const m = AU.meta, want = Math.min(m.per, N - k * m.per), key = AU.uid + '/' + DECK.id + '/' + k;
+  const p = (async () => {
+    let b = null;
+    const c = await cacheGet(key);
+    if (c && c.t === m.t && Array.isArray(c.lens) && c.lens.length === want && c.data instanceof ArrayBuffer) b = blockOf(c.lens, new Uint8Array(c.data));
+    if (!b) {
+      const snap = await window.firebase.app().firestore().collection('content').doc(audioBlockId(DECK.id, k)).get();
+      const d = snap.exists ? snap.data() : null;
+      if (!d || d.v !== 1 || d.t !== m.t || !Array.isArray(d.lens) || d.lens.length !== want || !d.data || typeof d.data.toUint8Array !== 'function') throw new Error('no audio block');
+      b = blockOf(d.lens, d.data.toUint8Array());
+      if (!b) throw new Error('bad audio block');
+      cachePut(key, { t: m.t, lens: b.lens, data: b.data.buffer.slice(b.data.byteOffset, b.data.byteOffset + b.data.byteLength) });
+    }
+    AU.mem.set(k, b);
+    return b;
+  })();
+  AU.loading.set(k, p);
+  const done = () => { AU.loading.delete(k); };
+  p.then(done, done);
+  return p;
+}
+function audioWarm(i) { // fetch ahead, so that the clip is here when the button is pressed
+  if (AU.meta && i >= 0 && i < N) audioBlock(Math.floor(i / AU.meta.per)).catch(() => { /* tried again when the button is pressed */ });
+}
+function quietUrl() { // a twentieth of a second of silence
+  if (!AU.quiet) {
+    const n = 400, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    const put = (o, str) => { for (let i = 0; i < str.length; i++) b[o + i] = str.charCodeAt(i); };
+    put(0, 'RIFF'); v.setUint32(4, 36 + n, true); put(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); put(36, 'data'); v.setUint32(40, n, true);
+    b.fill(128, 44);
+    AU.quiet = 'data:audio/wav;base64,' + bytesB64(b);
+  }
+  return AU.quiet;
+}
+async function playClip(i, token) {
+  const m = AU.meta, k = Math.floor(i / m.per);
+  if (!AU.el) { AU.el = new Audio(); AU.el.preload = 'auto'; }
+  const el = AU.el;
+  let b = AU.mem.get(k);
+  if (!b) {
+    // the block is not here yet. Phones only let a player start from inside a tap, so start it now, silently; it may then play once the block has come
+    el.src = quietUrl();
+    el.play().catch(() => { /* replaced by the clip below */ });
+    b = await audioBlock(k);
+    if (token !== AU.token) return; // a later press has taken over
+  }
+  const j = i - k * m.per;
+  el.src = 'data:' + m.mime + ';base64,' + bytesB64(b.data.subarray(b.offs[j], b.offs[j] + b.lens[j]));
+  await el.play();
+}
+function speakItem(it) {
+  if (!AU.meta) { speak(it.p); return; }
+  const token = ++AU.token;
+  if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) { /* nothing was being read */ } }
+  playClip(it.i, token).catch(() => { if (token === AU.token) speak(it.p); }); // no recording to be had right now: read it instead
+}
+function renderAudioNote() {
+  const el = $('audio-note');
+  if (el) el.textContent = AU.meta ? '発音ボタンは、登録した音声で再生します。' : '';
+}
+async function audioInit() {
+  if (GRAM) { AU.state = 'none'; return; }
+  try {
+    const u = window.firebase.app().auth().currentUser;
+    const snap = await window.firebase.app().firestore().collection('content').doc(audioMetaId(DECK.id)).get();
+    const m = snap.exists ? snap.data() : null;
+    if (u && validAudioMeta(m, DECK.id, N)) { AU.uid = u.uid; AU.meta = { per: m.per, t: m.t, mime: m.mime }; }
+  } catch (e) { /* no recording: the device's voice is used */ }
+  AU.state = AU.meta ? 'ready' : 'none';
+  renderAudioNote();
+  if (AU.meta && V.ses) audioWarm(V.ses.ids[V.ses.pos]);
+}
+
 // ---- settings for this deck (this browser only)
 const prefs = { blocks: [0], kind: 'all', target: 'todo', dir: 'ej', order: 'seq', size: 20, lst: 'all', lkind: 'all', lsheet: false };
 const KIND_VALUES = ['all'].concat(KINDS.map((_, i) => String(i)));
@@ -1392,7 +1719,7 @@ const ORDER_T = { seq: '番号順', shuffle: 'シャッフル' };
 
 function firstOpenBlock() {
   for (let b = 0; b < NB; b++) {
-    const [f, t] = blockRange(b, N);
+    const [f, t] = RANGES[b];
     if (countStatus(P.st, f, t)[ST_OK] < t - f) return b;
   }
   return 0;
@@ -1429,13 +1756,14 @@ function selHTML(name, label, opts) {
 function renderHome() {
   let tiles = '';
   for (let b = 0; b < NB; b++) {
-    const [f] = blockRange(b, N);
-    tiles += `<label class="blk"><input type="checkbox" id="blk-${b}" data-blk="${b}"${prefs.blocks.includes(b) ? ' checked' : ''}><span class="blk-body"><span class="blk-t">${f + 1}〜${IC.check}</span><span class="bar xs" id="blk-bar-${b}" aria-hidden="true"></span><span class="vh" id="blk-sr-${b}"></span></span></label>`;
+    const [f] = RANGES[b];
+    const label = GRAM ? `<span class="blk-t">第${b + 1}講${IC.check}</span><span class="blk-s">${esc(secTitle(b))}</span>` : `<span class="blk-t">${f + 1}〜${IC.check}</span>`;
+    tiles += `<label class="blk${GRAM ? ' sec' : ''}"><input type="checkbox" id="blk-${b}" data-blk="${b}"${prefs.blocks.includes(b) ? ' checked' : ''}><span class="blk-body">${label}<span class="bar xs" id="blk-bar-${b}" aria-hidden="true"></span><span class="vh" id="blk-sr-${b}"></span></span></label>`;
   }
   const setup = [
     KINDS.length > 1 ? selHTML('kind', '種類', [['all', esc(KIND_T.all)]].concat(KINDS.map((k, i) => [String(i), esc(k) + 'だけ']))) : '',
     selHTML('target', '対象', [['todo', TARGET_T.todo], ['hold', TARGET_T.hold], ['all', TARGET_T.all]]),
-    selHTML('dir', '出題の向き', [['ej', DIR_T.ej], ['je', DIR_T.je]]),
+    GRAM ? '' : selHTML('dir', '出題の向き', [['ej', DIR_T.ej], ['je', DIR_T.je]]),
     selHTML('order', '順番', [['seq', ORDER_T.seq], ['shuffle', ORDER_T.shuffle]]),
     selHTML('size', '問題数', [[20, '20問'], [50, '50問'], ['all', '全部']]),
   ].join('');
@@ -1450,8 +1778,8 @@ function renderHome() {
         <section class="card prog" id="sum" aria-label="進み具合"></section>
         <section class="card" aria-labelledby="lab-range">
           <div class="sec-row"><h2 class="h2" id="lab-range">出題範囲</h2><button type="button" class="link" data-act="blocks-all" id="blocks-all"></button></div>
-          <p class="sub">${BLOCK}${UNIT}ずつ・タップで選ぶ</p>
-          <div class="blocks">${tiles}</div>
+          <p class="sub">${GRAM ? '1講ずつ' : BLOCK + UNIT + 'ずつ'}・タップで選ぶ</p>
+          <div class="blocks${GRAM ? ' secs' : ''}">${tiles}</div>
           <p class="range-sum" id="range-sum" aria-live="polite"></p>
         </section>
       </main>
@@ -1464,6 +1792,7 @@ function renderHome() {
           <button type="button" class="btn primary" data-act="start-quiz" id="start-quiz">4択クイズで学習<span class="btn-n" id="n-quiz"></span></button>
           <button type="button" class="btn sheet-line" data-act="start-card" id="start-card">赤シートで覚える<span class="btn-n" id="n-card"></span></button>
         </div></div>
+        <p class="sub audio-note" id="audio-note"></p>
         <p class="sync-note" id="sync-note" role="status"></p>
         <button type="button" class="link" data-act="reset" id="reset">この教材の進捗をリセット</button>
       </aside>
@@ -1479,26 +1808,33 @@ function refreshHome() {
     <ul class="legend"><li><i class="dot ok"></i>覚えた <b>${fmt(c[ST_OK])}</b></li><li><i class="dot hold"></i>まだ <b>${fmt(c[ST_HOLD])}</b></li><li><i class="dot new"></i>未学習 <b>${fmt(c[ST_NEW])}</b></li></ul>
     ${KINDS.length > 1 ? `<p class="sub" id="kinds">${KINDS.map((k, i) => `${esc(k)} ${fmt(KIND_COUNTS[i])}`).join('・')}</p>` : ''}`;
   for (let b = 0; b < NB; b++) {
-    const [f, t] = blockRange(b, N), bc = countStatus(P.st, f, t);
+    const [f, t] = RANGES[b], bc = countStatus(P.st, f, t);
     $('blk-bar-' + b).innerHTML = `<i class="ok" data-flex="${bc[ST_OK]}"></i><i class="hold" data-flex="${bc[ST_HOLD]}"></i><i data-flex="${bc[ST_NEW]}"></i>`;
-    $('blk-sr-' + b).textContent = `（No.${f + 1}–${t}、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）`;
+    $('blk-sr-' + b).textContent = GRAM ? `（${t - f}問、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）` : `（No.${f + 1}–${t}、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）`;
   }
   paint(app);
   refreshStart();
   renderSync();
+  renderAudioNote();
 }
 function sessionSize(pool) { return prefs.size === 'all' ? pool.length : Math.min(prefs.size, pool.length); }
+/* The cards a session is drawn from; in a grammar deck a 4択 session leaves out the questions that have no choices. */
+function poolFor(mode) {
+  const pool = buildPool(items, P.st, prefs);
+  return mode === 'quiz' && GRAM ? pool.filter((id) => canQuiz(items[id])) : pool;
+}
 function refreshStart() {
   const el = $('range-sum');
   if (!el) return;
-  const pool = buildPool(items, P.st, prefs), n = sessionSize(pool);
+  const pool = poolFor('card'), n = sessionSize(pool), nq = sessionSize(poolFor('quiz'));
   const what = [KINDS.length > 1 && prefs.kind !== 'all' ? KIND_T[prefs.kind] : '', TARGET_T[prefs.target]].filter(Boolean).join('・');
-  if (!prefs.blocks.length) el.innerHTML = '<span class="warn">ブロックをタップして範囲を選んでください</span>';
+  if (!prefs.blocks.length) el.innerHTML = `<span class="warn">${GRAM ? '講' : 'ブロック'}をタップして範囲を選んでください</span>`;
   else if (!pool.length) el.innerHTML = `<span class="warn">この条件に合う問題はありません。</span>${prefs.target === 'all' ? '' : '対象を「すべて」にすると復習できます。'}`;
-  else el.innerHTML = `No.${esc(rangeLabel(prefs.blocks, N))} の <b>${esc(what)} ${fmt(pool.length)}${UNIT}</b> から出題`;
-  $('n-quiz').textContent = n ? `（${fmt(n)}問）` : '';
+  else el.innerHTML = `${esc(GRAM ? sectionLabel(prefs.blocks) : 'No.' + rangeLabel(prefs.blocks, N))} の <b>${esc(what)} ${fmt(pool.length)}${UNIT}</b> から出題${GRAM && nq < n ? `<br><span class="sub">4択クイズは、選択肢のない問題を除いて出題します</span>` : ''}`;
+  $('n-quiz').textContent = nq ? `（${fmt(nq)}問）` : '';
   $('n-card').textContent = n ? `（${fmt(n)}枚）` : '';
-  $('start-card').disabled = $('start-quiz').disabled = !n;
+  $('start-card').disabled = !n;
+  $('start-quiz').disabled = !nq;
   $('blocks-all').textContent = prefs.blocks.length === NB ? 'すべて外す' : 'すべて選ぶ';
 }
 function armReset(el) {
@@ -1526,21 +1862,40 @@ function startSession(mode, ids, dir) {
 function metaHTML(it, center) {
   const st = P.st[it.i];
   const kind = KINDS.length > 1 ? `<span>${esc(KINDS[it.kind] || '')}${DECK.kindNumbers ? ' ' + it.kn : ''}</span>` : '';
+  if (GRAM) {
+    const star = it.x.r ? '<span class="star" title="復習テストに出た問題">★復習テスト</span>' : '';
+    return `<div class="meta${center ? ' center' : ''}"><span class="no">第${it.blk + 1}講</span><span class="kind-tag k${it.kind}">${esc(KINDS[it.kind] || '')}</span>${star}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
+  }
   return `<div class="meta${center ? ' center' : ''}"><span class="no num">No. ${it.no}</span>${kind}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
 }
+/* grammar: text keeps its line breaks; the blank （　　） stands out */
+const gText = (t) => esc(t).replace(/（[\u3000 ]*）/g, '<span class="blank">（　　）</span>');
+function gQuestionHTML(it) {
+  const pt = pointTitle(it);
+  return `${pt ? `<p class="g-pt">${esc(pt)}</p>` : ''}<p class="g-q">${gText(it.p)}</p>`;
+}
+const gChoicesHTML = (it) => (it.x.c ? `<ol class="g-ch">${it.x.c.map((c, n) => `<li><span class="c-key num">${n + 1}</span><span>${esc(c)}</span></li>`).join('')}</ol>` : '');
+function gExplainHTML(it) {
+  const x = it.x;
+  return (x.n ? `<p class="g-n"><b>解説</b>${esc(x.n)}</p>` : '') +
+    (x.e ? `<p class="g-e"><b>テキストの解説</b>${esc(x.e)}</p>` : '') +
+    (x.w ? `<p class="g-w"><b>和訳</b>${esc(x.w)}</p>` : '');
+}
+const gAnswerHTML = (it) => `<p class="g-ans">${x0(it)}${esc(it.m)}</p>${gExplainHTML(it)}`;
+const x0 = (it) => (it.x.c ? `<span class="c-key num">${it.x.k + 1}</span>` : '');
 const MASK = DECK.type === 'word';
 const senseText = (it, x, mask) => markup(mask && MASK ? maskWord(x, it.p) : x);
 const phraseHTML = (it) => `<p class="phrase" lang="en">${markup(it.p)}</p>`;
 const sensesHTML = (it, mask) => `<div class="senses">${it.senses.map((x) => `<p>${senseText(it, x, mask)}</p>`).join('')}</div>`;
 const sensesInline = (it, mask) => it.senses.map((x) => senseText(it, x, mask)).join('<i class="sep">／</i>');
-const speakHTML = (it, label) => (canSpeak ? `<button type="button" class="speak" data-act="speak" data-i="${it.i}" aria-label="${label ? esc(label) : '発音を聞く'}">${IC.speaker}</button>` : '');
+const speakHTML = (it, label) => (!GRAM && speakable() ? `<button type="button" class="speak" data-act="speak" data-i="${it.i}" aria-label="${label ? esc(label) : '発音を聞く'}">${IC.speaker}</button>` : '');
 
 function cardHTML(it, s) {
-  const ej = s.dir === 'ej';
-  return `<article class="card s-card">
-    <div class="q">${metaHTML(it)}<div class="q-body">${ej ? phraseHTML(it) + speakHTML(it) : sensesHTML(it, true)}</div></div>
+  const ej = GRAM || s.dir === 'ej';
+  return `<article class="card s-card${GRAM ? ' g' : ''}">
+    <div class="q">${metaHTML(it)}<div class="q-body">${GRAM ? gQuestionHTML(it) + gChoicesHTML(it) : ej ? phraseHTML(it) + speakHTML(it) : sensesHTML(it, true)}</div></div>
     <div class="a-zone${s.revealed ? ' open' : ''}">
-      <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${ej ? sensesHTML(it, false) : phraseHTML(it)}</div>
+      <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${GRAM ? gAnswerHTML(it) : ej ? sensesHTML(it, false) : phraseHTML(it)}</div>
       <button type="button" class="sheet" aria-label="答えを見る"${s.revealed ? ' tabindex="-1" aria-hidden="true"' : ''}>
         <span class="sheet-grip" aria-hidden="true"></span>
         <span class="sheet-hint">タップして答えを見る<small>下へずらすと少しずつ見えます</small></span>
@@ -1548,12 +1903,43 @@ function cardHTML(it, s) {
     </div>
   </article>`;
 }
+/* opts: for a word or phrase, the ids of the entries offered; for grammar, {t: text, ok} (the question's own choices, in their order) */
 function ensureQuiz(s) {
   if (s.qz) return;
-  const id = s.ids[s.pos];
+  const id = s.ids[s.pos], it = items[id];
+  if (GRAM) {
+    const opts = it.x.c ? it.x.c.map((t, n) => ({ t, ok: n === it.x.k }))
+      : shuffle([id].concat(pickGrammarDistractors(items, id, Math.random)), Math.random).map((o) => ({ t: items[o].m, ok: o === id }));
+    s.qz = { opts, picked: null };
+    return;
+  }
   s.qz = { opts: shuffle([id].concat(pickDistractors(items, id, Math.random)), Math.random), picked: null };
 }
+const rightIndex = (qz, id) => (GRAM ? qz.opts.findIndex((o) => o.ok) : qz.opts.indexOf(id));
+function gQuizHTML(it, s) {
+  const qz = s.qz, picked = qz.picked, rightN = rightIndex(qz, it.i), answered = picked != null, right = answered && picked === rightN;
+  const opts = qz.opts.map((o, n) => {
+    let cls = '', key = `<span class="c-key num">${n + 1}</span>`;
+    if (answered) {
+      if (n === rightN) { cls = ' is-right'; key = `<span class="c-key ok" role="img" aria-label="正解">${IC.check}</span>`; }
+      else if (n === picked) { cls = ' is-wrong'; key = `<span class="c-key ng" role="img" aria-label="不正解">${IC.x}</span>`; }
+      else cls = ' is-dim';
+    }
+    return `<li><button type="button" class="choice${cls}" data-act="pick" data-n="${n}"${answered ? ' disabled' : ''}>${key}<span class="c-text">${esc(o.t)}</span></button></li>`;
+  }).join('');
+  const verdict = !answered ? '' : right ? '正解！' : picked < 0 ? '答えをチェック！' : 'おしい！';
+  const combo = s.combo >= 2 && (!answered || right);
+  return `<div class="q-area g">
+      <span class="combo${combo ? '' : ' off'}" id="combo"${combo ? '' : ' aria-hidden="true"'}>${s.combo}問連続正解中！</span>
+      ${metaHTML(it, true)}
+      <div class="g-body">${gQuestionHTML(it)}</div>
+    </div>
+    <p class="verdict${answered ? (right ? ' ok' : ' ng') : ''}" id="verdict" role="status">${verdict}</p>
+    <ol class="choices">${opts}</ol>
+    ${answered ? `<section class="g-exp" id="g-exp" aria-label="解説"><p class="g-ans"><span class="k">正解</span>${esc(qz.opts[rightN].t)}</p>${gExplainHTML(it)}</section>` : ''}`;
+}
 function quizHTML(it, s) {
+  if (GRAM) return gQuizHTML(it, s);
   const ej = s.dir === 'ej', qz = s.qz, picked = qz.picked, rightN = qz.opts.indexOf(it.i), answered = picked != null;
   const right = answered && picked === rightN;
   const opts = qz.opts.map((id, n) => {
@@ -1598,11 +1984,13 @@ function renderStudy() {
       <span class="s-count num" id="s-count"><span class="vh">${n}問中 </span>${s.pos + 1}/${n}</span>
       <button type="button" class="icon-btn" data-act="undo" id="undo" aria-label="1問戻る"${s.log.length ? '' : ' disabled'}>${IC.undo}</button>
     </header>
-    <main class="s-main ${s.mode}">${s.mode === 'card' ? cardHTML(it, s) : quizHTML(it, s)}</main>
+    <main class="s-main m-${s.mode}${GRAM ? ' g' : ''}" id="s-main">${s.mode === 'card' ? cardHTML(it, s) : quizHTML(it, s)}</main>
     <footer class="s-actions" id="acts">${actionsHTML(s)}</footer>
   </div>`;
   paint(app);
   if (s.mode === 'card' && !s.revealed) bindSheet();
+  audioWarm(it.i);
+  if (s.pos + 1 < n) audioWarm(s.ids[s.pos + 1]);
 }
 
 /* The sheet opens on a tap, or follows the finger: sliding it down uncovers the answer line by line. */
@@ -1663,13 +2051,14 @@ function grade(v) {
 function answer(n) { // n: the choice picked, or -1 for わからない
   const s = V.ses;
   if (!s || s.mode !== 'quiz' || !s.qz || s.qz.picked != null || !(n === -1 || (n >= 0 && n < s.qz.opts.length))) return;
-  const id = s.ids[s.pos], right = n >= 0 && s.qz.opts[n] === id;
+  const id = s.ids[s.pos], right = n >= 0 && n === rightIndex(s.qz, id);
   s.qz.picked = n;
   s.log.push({ id, prev: P.st[id], now: right ? ST_OK : ST_HOLD });
   s.combo = comboOf(s.log);
   setStatus(id, right ? ST_OK : ST_HOLD);
   statsAdd(1);
   renderStudy();
+  if (GRAM) { const ex = $('g-exp'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest' }); return; } // the explanation is read before moving on
   if (right) s.timer = setTimeout(next, 800);
 }
 function next() {
@@ -1715,6 +2104,7 @@ function stBtnHTML(id) {
 function resRowsHTML(ids) {
   return ids.map((id) => {
     const it = items[id];
+    if (GRAM) return `<li class="r-row g"><div class="r-text"><span class="r-k">第${it.blk + 1}講・${esc(KINDS[it.kind] || '')}</span><span class="r-p">${gText(it.p)}</span><span class="r-m">${esc(it.m)}</span></div>${stBtnHTML(id)}</li>`;
     return `<li class="r-row">${speakHTML(it, it.p + ' の発音を聞く')}<div class="r-text"><span class="r-p" lang="en">${markup(it.p)}</span><span class="r-m">${sensesInline(it)}</span></div>${stBtnHTML(id)}</li>`;
   }).join('');
 }
@@ -1723,7 +2113,7 @@ function renderResult() {
   if (!d) { go('home'); return; }
   const quiz = d.mode === 'quiz';
   const { answered, hold, ok } = heldIds(d);
-  const nextN = sessionSize(buildPool(items, P.st, prefs));
+  const nextN = sessionSize(poolFor(d.mode));
   const head = quiz ? (ok.length === answered ? '全問正解！' : ok.length >= answered * 0.8 ? 'よくできました！' : 'おつかれさま！') : `${answered}枚おわり！`;
   const sec = Math.round((d.ms || 0) / 1000), mins = Math.floor(sec / 60);
   const unitQ = quiz ? '問' : '枚';
@@ -1754,7 +2144,9 @@ function renderResult() {
 const KIND_OPTS = [['all', 'すべての種類']].concat(KINDS.map((k, i) => [String(i), esc(k)]));
 function pillAttrs(i) { return `class="pill st-${P.st[i]}" aria-label="No.${i + 1} の状態は「${ST_LABEL[P.st[i]]}」。押すと切り替わります"`; }
 function renderList() {
-  const rows = items.map((it) => `<li class="row" data-i="${it.i}"><span class="no">${it.no}</span><span class="p" lang="en">${markup(it.p)}</span><span class="m"><span class="m-in">${sensesInline(it)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`).join('');
+  const rows = items.map((it) => (GRAM
+    ? `<li class="row g" data-i="${it.i}"><span class="no">${it.blk + 1}<small>講</small></span><span class="p">${gText(it.p)}</span><span class="m"><span class="m-in">${esc(it.m)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`
+    : `<li class="row" data-i="${it.i}"><span class="no">${it.no}</span><span class="p" lang="en">${markup(it.p)}</span><span class="m"><span class="m-in">${sensesInline(it)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`)).join('');
   app.innerHTML = `<div class="list-page">${navHTML('shelf', true)}<div class="list-in">
     <header class="bar-head">
       <button type="button" class="head-back" data-act="go-home">${IC.back}戻る</button>
@@ -1762,14 +2154,14 @@ function renderList() {
     </header>
     <div class="tools">
       <label class="vh" for="q">一覧を検索</label>
-      <input class="search" type="search" id="q" placeholder="英語・日本語で検索" autocomplete="off" spellcheck="false">
+      <input class="search" type="search" id="q" placeholder="${GRAM ? '問題・答え・解説で検索' : '英語・日本語で検索'}" autocomplete="off" spellcheck="false">
       <div class="tools-row">
         ${selHTML('lst', '状態で絞り込む', [['all', 'すべての状態'], ['0', '未学習'], ['1', 'まだ'], ['2', '覚えた']])}
         ${KINDS.length > 1 ? selHTML('lkind', '種類で絞り込む', KIND_OPTS) : ''}
       </div>
     </div>
     <div class="sticky">
-      <label class="switch" for="lsheet"><input type="checkbox" id="lsheet"${prefs.lsheet ? ' checked' : ''}><span>赤シートで意味を隠す</span></label>
+      <label class="switch" for="lsheet"><input type="checkbox" id="lsheet"${prefs.lsheet ? ' checked' : ''}><span>赤シートで${GRAM ? '答え' : '意味'}を隠す</span></label>
       <p class="list-count" id="list-count" aria-live="polite"></p>
     </div>
     <ol class="rows${prefs.lsheet ? ' sheet-on' : ''}" id="rows">${rows}</ol>
@@ -1816,7 +2208,7 @@ function runAuto() {
   if (b.length) prefs.blocks = b;
   if (prefs.target === 'todo' && !buildPool(items, P.st, prefs).length) prefs.blocks = [firstOpenBlock()];
   savePrefs();
-  const pool = buildPool(items, P.st, prefs);
+  const pool = poolFor(a.mode);
   if (!pool.length) { renderHome(); return; }
   startSession(a.mode, buildSession(pool, prefs, Math.random), prefs.dir);
 }
@@ -1844,7 +2236,7 @@ app.addEventListener('click', (e) => {
       savePrefs(); refreshStart();
       break;
     case 'start-card': case 'start-quiz':
-      startSession(el.dataset.act === 'start-card' ? 'card' : 'quiz', buildSession(buildPool(items, P.st, prefs), prefs, Math.random), prefs.dir);
+      { const mode = el.dataset.act === 'start-card' ? 'card' : 'quiz'; startSession(mode, buildSession(poolFor(mode), prefs, Math.random), prefs.dir); }
       break;
     case 'reset': armReset(el); break;
     case 'quit': finish(); break;
@@ -1854,7 +2246,7 @@ app.addEventListener('click', (e) => {
     case 'pick': answer(+el.dataset.n); break;
     case 'dunno': answer(-1); break;
     case 'next': next(); break;
-    case 'speak': speak(items[+el.dataset.i].p); break;
+    case 'speak': speakItem(items[+el.dataset.i]); break;
     case 'retry-hold': {
       const d = V.done;
       if (!d) break;
@@ -1866,7 +2258,7 @@ app.addEventListener('click', (e) => {
     case 'again': {
       const d = V.done;
       if (!d) break;
-      let pool = buildPool(items, P.st, prefs);
+      let pool = poolFor(d.mode);
       if (prefs.order === 'seq' && d.log.length) pool = rotateAfter(pool, d.log[d.log.length - 1].id);
       startSession(d.mode, buildSession(pool, prefs, Math.random), d.dir);
       break;
@@ -1926,7 +2318,7 @@ document.addEventListener('keydown', (e) => {
     else if (k === 'ArrowRight' || k === '2') act(() => grade(ST_OK));
     else if (k === ' ' && !onButton) e.preventDefault();
   } else if (s.qz) {
-    if (s.qz.picked == null) { if (k >= '1' && k <= '4' && k.length === 1) act(() => answer(+k - 1)); }
+    if (s.qz.picked == null) { if (k >= '1' && k <= String(s.qz.opts.length) && k.length === 1) act(() => answer(+k - 1)); }
     else if ((k === 'Enter' || k === ' ') && !onButton) act(next);
   }
 });
@@ -1944,6 +2336,7 @@ function boot() {
     V.autoTimer = setTimeout(runAuto, 5000); // the account's progress normally arrives well before this
   }
   initSync();
+  audioInit();
 }
 boot();
 }
