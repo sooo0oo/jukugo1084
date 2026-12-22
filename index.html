@@ -412,6 +412,11 @@ h1, h2, h3, p { margin: 0; }
 .row.g .no small { font-size: .625rem; }
 .row.g .p { white-space: pre-line; font-family: var(--font); font-size: .9375rem; font-weight: 700; line-height: 1.6; }
 .row.g .m { white-space: pre-line; }
+.row.g .p .r-k { display: block; margin-bottom: 1px; line-height: 1.4; }
+.q-area.g .combo { align-self: flex-start; }
+.blocks.secs.few .blk-t { white-space: nowrap; }
+@media (max-width: 379px) { .blocks.secs.few .blk-body { padding: 5px 6px; } .blocks.secs.few .blk-t svg { width: 12px; height: 12px; } }
+@media (max-width: 339px) { .blocks.secs.few .blk-t svg { display: none; } }
 
 /* ---------- wide screens: a side menu, and the room used ---------- */
 @media (min-width: 760px) {
@@ -450,6 +455,7 @@ h1, h2, h3, p { margin: 0; }
   .sum-n { font-size: 3rem; }
   .blocks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .blocks.secs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .blocks.secs.few { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .s-main.g.m-quiz > .q-area { margin-top: 0; }
   .s-main.g.m-quiz > .choices { margin-bottom: 0; }
   .pills { flex-direction: column; gap: 10px; margin: 0; padding: 0; overflow: visible; }
@@ -597,9 +603,12 @@ function maskWord(text, word) {
   return text.replace(re, (all, pre) => pre + '＿＿');
 }
 
+/* Two kinds of deck are made of questions in sections: grammar (lectures: 第1講 …) and qa (any other: 上巻 第1章 …). */
+function isQa(type) { return type === 'grammar' || type === 'qa'; }
+
 function prepare(raw, deck) {
   const counts = [];
-  if (deck && deck.type === 'grammar') { // [kind, question, answer, {s: section, p: point, c, k, n, w, e, r}]
+  if (deck && isQa(deck.type)) { // [kind, question, answer, {s: section, p: point, c, k, d, n, w, e, r}]
     return raw.map((r, i) => {
       const kind = r[0] | 0, x = r[3] || {};
       counts[kind] = (counts[kind] || 0) + 1;
@@ -615,9 +624,10 @@ function prepare(raw, deck) {
   });
 }
 
-/* A grammar card can be a 4択 question when it has its own choices (演習), or when it is a card to memorise (暗記):
-   then the wrong choices are the answers of other such cards, from the same point first, then the same lecture. */
-function canQuiz(it) { return !it.x || it.kind === 0 || Array.isArray(it.x.c); }
+/* A card can be a 4択 question when it has its own choices (c, shown with the question), or its own wrong choices (d, shown only
+   in the 4択), or when it is a card to memorise (kind 0): then the wrong choices are the answers of other such cards, from the
+   same point first, then the same lecture. */
+function canQuiz(it) { return !it.x || it.kind === 0 || Array.isArray(it.x.c) || Array.isArray(it.x.d); }
 function pickGrammarDistractors(items, i, rand, n = 3) {
   const it = items[i], key = (o) => o.m.replace(/\s+/g, '');
   const jp = (o) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(o.m), mine = jp(it); // an English answer among Japanese ones would give itself away
@@ -667,7 +677,8 @@ function buildPool(items, st, o) {
   const out = [];
   for (const it of items) {
     if (!blocks.has(it.blk)) continue;
-    if (o.kind !== 'all' && String(it.kind) !== String(o.kind)) continue;
+    if (o.kind === 'star') { if (!it.x || !it.x.r) continue; }
+    else if (o.kind !== 'all' && String(it.kind) !== String(o.kind)) continue;
     if (o.target === 'todo' && st[it.i] === ST_OK) continue;
     if (o.target === 'hold' && st[it.i] !== ST_HOLD) continue;
     out.push(it.i);
@@ -725,6 +736,21 @@ function sectionLabel(blocks) {
     parts.push(from === b[i] ? '第' + (from + 1) + '講' : '第' + (from + 1) + '〜' + (b[i] + 1) + '講');
   }
   return parts.join('、');
+}
+
+/* A section of a qa deck is named in two parts, "上巻 第1章". */
+function secParts(title) { const k = title.indexOf(' '); return k > 0 ? [title.slice(0, k), title.slice(k + 1)] : [title, '']; }
+/* Sections picked in a qa deck, as 上巻＋下巻 第1章、第3章 */
+function qaLabel(blocks, titles) {
+  const on = new Set(blocks), groups = new Map();
+  if (titles.length > 1 && titles.every((_, i) => on.has(i))) return 'すべての範囲';
+  titles.forEach((t, i) => { const [h, sub] = secParts(t); if (!groups.has(h)) groups.set(h, []); groups.get(h).push([i, sub]); });
+  const out = [];
+  for (const [h, list] of groups) {
+    const hit = list.filter(([i]) => on.has(i));
+    if (hit.length) out.push(hit.length === list.length ? h : h + ' ' + hit.map(([, sub]) => sub).join('、'));
+  }
+  return out.join('＋');
 }
 
 function rangeLabel(blocks, n) {
@@ -896,7 +922,7 @@ function normLast(x) {
     id: x.id, mode: x.mode,
     p: {
       blocks: Array.isArray(p.blocks) ? [...new Set(p.blocks.filter((b) => Number.isInteger(b) && b >= 0 && b < 100))].sort((a, b) => a - b) : [],
-      kind: typeof p.kind === 'string' && /^(all|[0-7])$/.test(p.kind) ? p.kind : 'all',
+      kind: typeof p.kind === 'string' && /^(all|star|[0-7])$/.test(p.kind) ? p.kind : 'all',
       target: ['todo', 'hold', 'all'].includes(p.target) ? p.target : 'todo',
       dir: p.dir === 'je' ? 'je' : 'ej',
       order: p.order === 'shuffle' ? 'shuffle' : 'seq',
@@ -1060,7 +1086,7 @@ function validRows(rows, nKinds) {
     rows.every((r) => Array.isArray(r) && r.length === 3 && Number.isInteger(r[0]) && r[0] >= 0 && r[0] < nKinds &&
       typeof r[1] === 'string' && r[1] && r[1].length <= 200 && typeof r[2] === 'string' && r[2] && r[2].length <= 400);
 }
-/* A grammar deck: lectures (sections) with their points, and rows [kind, question, answer, x]. */
+/* A grammar or qa deck: sections (lectures, or topics) with their points, and rows [kind, question, answer, x]. */
 const isStr = (v, max) => typeof v === 'string' && v.length > 0 && v.length <= max;
 function validSections(sec) {
   return Array.isArray(sec) && sec.length > 0 && sec.length <= 60 && sec.every((x) => x && isStr(x.t, 60) && x.p && typeof x.p === 'object' && !Array.isArray(x.p) &&
@@ -1072,18 +1098,31 @@ function validGrammarRows(rows, nKinds, nSec) {
     const x = r[3];
     if (!x || typeof x !== 'object' || Array.isArray(x) || !Number.isInteger(x.s) || x.s < 0 || x.s >= nSec || !Number.isInteger(x.p) || x.p < 0 || x.p > 99) return false;
     if (x.c !== undefined && !(Array.isArray(x.c) && x.c.length >= 2 && x.c.length <= 6 && x.c.every((c) => isStr(c, 300)) && Number.isInteger(x.k) && x.k >= 0 && x.k < x.c.length)) return false;
+    if (x.d !== undefined && !(x.c === undefined && Array.isArray(x.d) && x.d.length >= 1 && x.d.length <= 5 && x.d.every((c) => isStr(c, 300) && c !== r[2]))) return false;
     return ['n', 'e'].every((k) => x[k] === undefined || isStr(x[k], 1200)) && (x.w === undefined || isStr(x.w, 600)) && (x.r === undefined || x.r === 1);
   });
+}
+/* A qa deck may also say: mark (the one character on its cover), star and starNote (what a ★ card is), hint (how its sections are divided). */
+const QA_EXTRA = { mark: 2, star: 8, starNote: 40, hint: 60 };
+function qaExtra(d) { // null when one of them is not a short text
+  const out = {};
+  if (d.type !== 'qa') return out;
+  for (const [k, max] of Object.entries(QA_EXTRA)) {
+    if (d[k] === undefined) continue;
+    if (!isStr(d[k], max)) return null;
+    out[k] = d[k];
+  }
+  return out;
 }
 /* What a deck document says about itself; older documents carry only the rows. */
 function normDeck(id, d, rows) {
   if (!Array.isArray(rows) || !rows.length) return null;
-  if (d.type === 'grammar') {
+  if (isQa(d.type)) {
     let sections = null;
     try { sections = typeof d.sec === 'string' ? JSON.parse(d.sec) : null; } catch (e) { sections = null; }
     const kinds = Array.isArray(d.kinds) && d.kinds.length && d.kinds.length <= 8 && d.kinds.every((k) => isStr(k, 12)) ? d.kinds : null;
     if (!kinds || !validSections(sections) || !validGrammarRows(rows, kinds.length, sections.length)) return null;
-    return { id, title: typeof d.title === 'string' && d.title ? d.title.slice(0, 60) : id, type: 'grammar', kinds, kindNumbers: false, sections };
+    return Object.assign({ id, title: typeof d.title === 'string' && d.title ? d.title.slice(0, 60) : id, type: d.type, kinds, kindNumbers: false, sections }, qaExtra(d));
   }
   const maxKind = rows.reduce((mx, r) => (Array.isArray(r) && Number.isInteger(r[0]) ? Math.max(mx, r[0]) : mx), 0);
   let kinds = Array.isArray(d.kinds) && d.kinds.length > maxKind && d.kinds.every((k) => typeof k === 'string' && k) ? d.kinds.slice(0, 8) : null;
@@ -1095,8 +1134,8 @@ function validIndex(ix) {
   if (!ix || !Array.isArray(ix.decks)) return [];
   return ix.decks.filter((d) => d && typeof d.id === 'string' && DECK_ID.test(d.id) && d.id !== 'index' && typeof d.title === 'string' && Number.isInteger(d.n) && d.n > 0 && d.n <= 10000);
 }
-/* An imported file: {decks: [...]} or one deck. Each deck: id, title, type ("word" | "phrase" | "grammar"), kinds, kindNumbers, rows;
-   a grammar deck also has sections (its lectures and their points). */
+/* An imported file: {decks: [...]} or one deck. Each deck: id, title, type ("word" | "phrase" | "grammar" | "qa"), kinds, kindNumbers, rows;
+   a grammar or qa deck also has sections (with their points), and a qa deck may have mark, star, starNote and hint. */
 function parseDeckFile(data) {
   const list = data && Array.isArray(data.decks) ? data.decks : data && Array.isArray(data.rows) ? [data] : null;
   if (!list || !list.length || list.length > 20) return null;
@@ -1106,13 +1145,14 @@ function parseDeckFile(data) {
     if (typeof d.title !== 'string' || !d.title || d.title.length > 60) return null;
     const kinds = Array.isArray(d.kinds) && d.kinds.length && d.kinds.length <= 8 && d.kinds.every((k) => typeof k === 'string' && k && k.length <= 12) ? d.kinds : null;
     if (!kinds) return null;
-    if (d.type === 'grammar') {
+    if (isQa(d.type)) {
       if (!validSections(d.sections) || !validGrammarRows(d.rows, kinds.length, d.sections.length)) return null;
     } else if (!validRows(d.rows, kinds.length)) return null;
     // one document holds 1 MiB: the rows (and lectures) must leave room, counted in UTF-8 bytes
     if (new TextEncoder().encode(JSON.stringify(d.rows) + (d.sections ? JSON.stringify(d.sections) : '')).length > 900000) return null;
-    const type = d.type === 'word' || d.type === 'grammar' ? d.type : 'phrase';
-    out.push({ id: d.id, title: d.title, type, kinds, kindNumbers: type !== 'grammar' && !!d.kindNumbers, rows: d.rows, sections: type === 'grammar' ? d.sections : null });
+    const type = d.type === 'word' || isQa(d.type) ? d.type : 'phrase', extra = qaExtra(d);
+    if (!extra) return null;
+    out.push({ id: d.id, title: d.title, type, kinds, kindNumbers: !isQa(type) && !!d.kindNumbers, rows: d.rows, sections: isQa(type) ? d.sections : null, extra });
   }
   return out;
 }
@@ -1134,6 +1174,7 @@ function bindImport(fs) {
       for (const d of decks) {
         const doc = { v: 2, title: d.title, type: d.type, kinds: d.kinds, kindNumbers: d.kindNumbers, n: d.rows.length, rows: JSON.stringify(d.rows), t: now };
         if (d.sections) doc.sec = JSON.stringify(d.sections);
+        Object.assign(doc, d.extra);
         await fs.collection('content').doc(d.id).set(doc);
       }
       const ix = fs.collection('content').doc('index');
@@ -1141,6 +1182,8 @@ function bindImport(fs) {
       const list = validIndex(cur.exists ? cur.data() : null);
       for (const d of decks) {
         const entry = { id: d.id, title: d.title, type: d.type, kinds: d.kinds, kindCounts: d.kinds.map((_, k) => d.rows.filter((r) => r[0] === k).length), n: d.rows.length, t: now };
+        if (d.extra.mark) entry.mark = d.extra.mark;
+        if (d.type === 'qa') entry.secs = d.sections.map((x) => x.t); // the shelf names the range of 前回の続き with them
         const at = list.findIndex((x) => x.id === d.id);
         if (at >= 0) list[at] = entry; else list.push(entry);
       }
@@ -1187,13 +1230,14 @@ async function importAudio(fs, data) {
 const TOP = { auth: null, fs: null, u: null, decks: [], prog: [], covers: [], tab: 'shelf', bound: false, importMsg: '', importing: false };
 const WD = '日月火水木金土';
 const keyDate = (k) => new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8), 12);
-const COVERS = { word: ['#D2470A', '#2F6FDB', '#3D7A3A', '#33363D'], phrase: ['#0B7D75', '#B23A7E', '#2F6FDB', '#33363D'], grammar: ['#5B4BC4', '#3D7A3A', '#B23A7E', '#33363D'] };
-const COVER_CH = { word: ['単', '語'], phrase: ['熟', '件'], grammar: ['文', '問'] };
+const COVERS = { word: ['#D2470A', '#2F6FDB', '#3D7A3A', '#33363D'], phrase: ['#0B7D75', '#B23A7E', '#2F6FDB', '#33363D'], grammar: ['#5B4BC4', '#3D7A3A', '#B23A7E', '#33363D'], qa: ['#2467B3', '#B23A7E', '#3D7A3A', '#33363D'] };
+const COVER_CH = { word: ['単', '語'], phrase: ['熟', '件'], grammar: ['文', '問'], qa: ['問', '問'] };
 function coversFor(decks) {
-  const seen = { word: 0, phrase: 0, grammar: 0 };
+  const seen = { word: 0, phrase: 0, grammar: 0, qa: 0 };
   return decks.map((d) => {
     const t = COVERS[d.type] ? d.type : 'phrase';
-    return { color: COVERS[t][seen[t]++ % COVERS[t].length], ch: COVER_CH[t][0], unit: COVER_CH[t][1] };
+    const mark = t === 'qa' && typeof d.mark === 'string' ? esc([...d.mark].slice(0, 1).join('')) : '';
+    return { color: COVERS[t][seen[t]++ % COVERS[t].length], ch: mark || COVER_CH[t][0], unit: COVER_CH[t][1] };
   });
 }
 const coverHTML = (cv, cls, inner) => `<span class="cover${cls ? ' ' + cls : ''}" data-bg="${cv.color}" aria-hidden="true">${inner}</span>`;
@@ -1321,10 +1365,10 @@ function shelfHTML() {
     </div>`;
 }
 function resumeHTML(d, cv, L) {
-  const gram = d.type === 'grammar';
-  const blocks = gram ? L.p.blocks : L.p.blocks.filter((b) => b * BLOCK < d.n);
-  const range = !blocks.length ? '' : gram ? sectionLabel(blocks) : 'No.' + rangeLabel(blocks, d.n);
-  const how = [range, L.mode === 'card' ? '赤シート' : '4択クイズ', gram ? '' : L.p.dir === 'je' ? '日本語→英語' : '英語→日本語'].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(' ・ ');
+  const inSecs = isQa(d.type), secs = Array.isArray(d.secs) && d.secs.every((t) => typeof t === 'string') ? d.secs : [];
+  const blocks = inSecs ? L.p.blocks : L.p.blocks.filter((b) => b * BLOCK < d.n);
+  const range = !blocks.length ? '' : d.type === 'qa' ? qaLabel(blocks, secs) : inSecs ? sectionLabel(blocks) : 'No.' + rangeLabel(blocks, d.n);
+  const how = [range, L.mode === 'card' ? '赤シート' : '4択クイズ', inSecs ? '' : L.p.dir === 'je' ? '日本語→英語' : '英語→日本語'].filter(Boolean).map((t) => (t.length > 24 ? esc(t) : `<span class="nw">${esc(t)}</span>`)).join(' ・ ');
   return `<section class="card resume" aria-labelledby="resume-h">
       <div class="resume-row">
         ${coverHTML(cv, 'mini', `<span class="cover-ch">${cv.ch}</span>`)}
@@ -1421,20 +1465,24 @@ function startApp(raw, deck) {
 
 const DECK = deck;
 const KINDS = DECK.kinds;
-const GRAM = DECK.type === 'grammar'; // a grammar deck: lectures instead of blocks of 100, and questions with their own choices
-const SECS = GRAM ? DECK.sections : null;
+const QA = isQa(DECK.type); // questions in sections instead of blocks of 100, with their own choices
+const LECT = DECK.type === 'grammar'; // the sections are lectures (第1講 …)
+const SECS = QA ? DECK.sections : null;
 const items = prepare(raw, DECK);
 const N = items.length;
-const NB = GRAM ? SECS.length : Math.ceil(N / BLOCK);
-const RANGES = Array.from({ length: NB }, (_, b) => (GRAM ? [N, 0] : blockRange(b, N)));
-if (GRAM) for (const it of items) { const r = RANGES[it.blk]; r[0] = Math.min(r[0], it.i); r[1] = Math.max(r[1], it.i + 1); }
+const NB = QA ? SECS.length : Math.ceil(N / BLOCK);
+const RANGES = Array.from({ length: NB }, (_, b) => (QA ? [N, 0] : blockRange(b, N)));
+if (QA) for (const it of items) { const r = RANGES[it.blk]; r[0] = Math.min(r[0], it.i); r[1] = Math.max(r[1], it.i + 1); }
 for (const r of RANGES) if (r[0] > r[1]) r[0] = r[1] = 0;
 const KIND_COUNTS = KINDS.map((_, k) => items.filter((it) => it.kind === k).length);
-const UNIT = GRAM ? '問' : DECK.type === 'word' ? '語' : '件';
+const STAR_COUNT = items.filter((it) => it.x && it.x.r).length;
+const UNIT = QA ? '問' : DECK.type === 'word' ? '語' : '件';
 document.title = DECK.title + '｜英語 暗記帳';
-for (const it of items) it.search = (GRAM ? [it.p, it.m, it.x.n || '', it.x.w || '', (it.x.c || []).join(' ')].join('\n') : it.p + '\n' + it.m).toLowerCase();
-const secTitle = (b) => (SECS[b].t.replace(/^第\s*\d+\s*講\s*/, '') || SECS[b].t);
+const secTitle = (b) => (LECT ? SECS[b].t.replace(/^第\s*\d+\s*講\s*/, '') || SECS[b].t : secParts(SECS[b].t)[1]);
+const secHead = (b) => (LECT ? `第${b + 1}講` : secParts(SECS[b].t)[0]);
+const secName = (b) => (LECT ? `第${b + 1}講` : SECS[b].t);
 const pointTitle = (it) => (SECS[it.blk].p[String(it.x.p)] || '');
+for (const it of items) it.search = (QA ? [it.p, it.m, it.x.n || '', it.x.w || '', (it.x.c || []).join(' '), LECT ? '' : SECS[it.blk].t + ' ' + pointTitle(it)].join('\n') : it.p + '\n' + it.m).toLowerCase();
 const app = root;
 const fmt = fmtN;
 const ST_LABEL = ['未学習', 'まだ', '覚えた'];
@@ -1695,7 +1743,7 @@ function renderAudioNote() {
   if (el) el.textContent = AU.meta ? '発音ボタンは、登録した音声で再生します。' : '';
 }
 async function audioInit() {
-  if (GRAM) { AU.state = 'none'; return; }
+  if (QA) { AU.state = 'none'; return; }
   try {
     const u = window.firebase.app().auth().currentUser;
     const snap = await window.firebase.app().firestore().collection('content').doc(audioMetaId(DECK.id)).get();
@@ -1709,10 +1757,10 @@ async function audioInit() {
 
 // ---- settings for this deck (this browser only)
 const prefs = { blocks: [0], kind: 'all', target: 'todo', dir: 'ej', order: 'seq', size: 20, lst: 'all', lkind: 'all', lsheet: false };
-const KIND_VALUES = ['all'].concat(KINDS.map((_, i) => String(i)));
+const KIND_VALUES = ['all'].concat(KINDS.map((_, i) => String(i)), DECK.star ? ['star'] : []);
 const HOME_OPTS = { kind: KIND_VALUES, target: ['todo', 'hold', 'all'], dir: ['ej', 'je'], order: ['seq', 'shuffle'], size: [20, 50, 'all'] };
 const LIST_OPTS = { lst: ['all', '0', '1', '2'], lkind: KIND_VALUES };
-const KIND_T = Object.assign({ all: KINDS.join('＋') }, Object.fromEntries(KINDS.map((k, i) => [String(i), k])));
+const KIND_T = Object.assign({ all: KINDS.join('＋'), star: '★' + DECK.star }, Object.fromEntries(KINDS.map((k, i) => [String(i), k])));
 const TARGET_T = { todo: '未学習＋まだ', hold: 'まだ だけ', all: 'すべて' };
 const DIR_T = { ej: '英語 → 日本語', je: '日本語 → 英語' };
 const ORDER_T = { seq: '番号順', shuffle: 'シャッフル' };
@@ -1757,13 +1805,13 @@ function renderHome() {
   let tiles = '';
   for (let b = 0; b < NB; b++) {
     const [f] = RANGES[b];
-    const label = GRAM ? `<span class="blk-t">第${b + 1}講${IC.check}</span><span class="blk-s">${esc(secTitle(b))}</span>` : `<span class="blk-t">${f + 1}〜${IC.check}</span>`;
-    tiles += `<label class="blk${GRAM ? ' sec' : ''}"><input type="checkbox" id="blk-${b}" data-blk="${b}"${prefs.blocks.includes(b) ? ' checked' : ''}><span class="blk-body">${label}<span class="bar xs" id="blk-bar-${b}" aria-hidden="true"></span><span class="vh" id="blk-sr-${b}"></span></span></label>`;
+    const label = QA ? `<span class="blk-t">${esc(secHead(b))}${IC.check}</span><span class="blk-s">${esc(secTitle(b))}</span>` : `<span class="blk-t">${f + 1}〜${IC.check}</span>`;
+    tiles += `<label class="blk${QA ? ' sec' : ''}"><input type="checkbox" id="blk-${b}" data-blk="${b}"${prefs.blocks.includes(b) ? ' checked' : ''}><span class="blk-body">${label}<span class="bar xs" id="blk-bar-${b}" aria-hidden="true"></span><span class="vh" id="blk-sr-${b}"></span></span></label>`;
   }
   const setup = [
-    KINDS.length > 1 ? selHTML('kind', '種類', [['all', esc(KIND_T.all)]].concat(KINDS.map((k, i) => [String(i), esc(k) + 'だけ']))) : '',
+    KINDS.length > 1 ? selHTML('kind', '種類', [['all', esc(KIND_T.all)]].concat(KINDS.map((k, i) => [String(i), esc(k) + 'だけ']), DECK.star ? [['star', esc(KIND_T.star) + 'だけ']] : [])) : '',
     selHTML('target', '対象', [['todo', TARGET_T.todo], ['hold', TARGET_T.hold], ['all', TARGET_T.all]]),
-    GRAM ? '' : selHTML('dir', '出題の向き', [['ej', DIR_T.ej], ['je', DIR_T.je]]),
+    QA ? '' : selHTML('dir', '出題の向き', [['ej', DIR_T.ej], ['je', DIR_T.je]]),
     selHTML('order', '順番', [['seq', ORDER_T.seq], ['shuffle', ORDER_T.shuffle]]),
     selHTML('size', '問題数', [[20, '20問'], [50, '50問'], ['all', '全部']]),
   ].join('');
@@ -1778,8 +1826,8 @@ function renderHome() {
         <section class="card prog" id="sum" aria-label="進み具合"></section>
         <section class="card" aria-labelledby="lab-range">
           <div class="sec-row"><h2 class="h2" id="lab-range">出題範囲</h2><button type="button" class="link" data-act="blocks-all" id="blocks-all"></button></div>
-          <p class="sub">${GRAM ? '1講ずつ' : BLOCK + UNIT + 'ずつ'}・タップで選ぶ</p>
-          <div class="blocks${GRAM ? ' secs' : ''}">${tiles}</div>
+          <p class="sub">${LECT ? '1講ずつ' : QA ? esc(DECK.hint || '範囲ごと') : BLOCK + UNIT + 'ずつ'}・タップで選ぶ</p>
+          <div class="blocks${QA ? ' secs' : ''}${QA && NB <= 12 ? ' few' : ''}">${tiles}</div>
           <p class="range-sum" id="range-sum" aria-live="polite"></p>
         </section>
       </main>
@@ -1806,11 +1854,11 @@ function refreshHome() {
   $('sum').innerHTML = `<div class="sum-row"><span class="sum-n num">${fmt(c[ST_OK])}</span><span class="sum-of">/ ${fmt(N)}${UNIT} を覚えた</span><span class="pct-pill">${Math.floor(c[ST_OK] / N * 100)}%</span></div>
     ${barHTML(c, 'lg')}
     <ul class="legend"><li><i class="dot ok"></i>覚えた <b>${fmt(c[ST_OK])}</b></li><li><i class="dot hold"></i>まだ <b>${fmt(c[ST_HOLD])}</b></li><li><i class="dot new"></i>未学習 <b>${fmt(c[ST_NEW])}</b></li></ul>
-    ${KINDS.length > 1 ? `<p class="sub" id="kinds">${KINDS.map((k, i) => `${esc(k)} ${fmt(KIND_COUNTS[i])}`).join('・')}</p>` : ''}`;
+    ${KINDS.length > 1 ? `<p class="sub" id="kinds">${KINDS.map((k, i) => `${esc(k)} ${fmt(KIND_COUNTS[i])}`).join('・')}</p>` : ''}${DECK.star ? `<p class="sub" id="star-note">${esc(KIND_T.star)} ${fmt(STAR_COUNT)}${DECK.starNote ? `（${esc(DECK.starNote)}）` : ''}</p>` : ''}`;
   for (let b = 0; b < NB; b++) {
     const [f, t] = RANGES[b], bc = countStatus(P.st, f, t);
     $('blk-bar-' + b).innerHTML = `<i class="ok" data-flex="${bc[ST_OK]}"></i><i class="hold" data-flex="${bc[ST_HOLD]}"></i><i data-flex="${bc[ST_NEW]}"></i>`;
-    $('blk-sr-' + b).textContent = GRAM ? `（${t - f}問、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）` : `（No.${f + 1}–${t}、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）`;
+    $('blk-sr-' + b).textContent = QA ? `（${t - f}問、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）` : `（No.${f + 1}–${t}、覚えた${bc[ST_OK]}、まだ${bc[ST_HOLD]}）`;
   }
   paint(app);
   refreshStart();
@@ -1821,16 +1869,16 @@ function sessionSize(pool) { return prefs.size === 'all' ? pool.length : Math.mi
 /* The cards a session is drawn from; in a grammar deck a 4択 session leaves out the questions that have no choices. */
 function poolFor(mode) {
   const pool = buildPool(items, P.st, prefs);
-  return mode === 'quiz' && GRAM ? pool.filter((id) => canQuiz(items[id])) : pool;
+  return mode === 'quiz' && QA ? pool.filter((id) => canQuiz(items[id])) : pool;
 }
 function refreshStart() {
   const el = $('range-sum');
   if (!el) return;
   const pool = poolFor('card'), n = sessionSize(pool), nq = sessionSize(poolFor('quiz'));
   const what = [KINDS.length > 1 && prefs.kind !== 'all' ? KIND_T[prefs.kind] : '', TARGET_T[prefs.target]].filter(Boolean).join('・');
-  if (!prefs.blocks.length) el.innerHTML = `<span class="warn">${GRAM ? '講' : 'ブロック'}をタップして範囲を選んでください</span>`;
+  if (!prefs.blocks.length) el.innerHTML = `<span class="warn">${LECT ? '講' : QA ? '範囲' : 'ブロック'}をタップして範囲を選んでください</span>`;
   else if (!pool.length) el.innerHTML = `<span class="warn">この条件に合う問題はありません。</span>${prefs.target === 'all' ? '' : '対象を「すべて」にすると復習できます。'}`;
-  else el.innerHTML = `${esc(GRAM ? sectionLabel(prefs.blocks) : 'No.' + rangeLabel(prefs.blocks, N))} の <b>${esc(what)} ${fmt(pool.length)}${UNIT}</b> から出題${GRAM && nq < n ? `<br><span class="sub">4択クイズは、選択肢のない問題を除いて出題します</span>` : ''}`;
+  else el.innerHTML = `${esc(LECT ? sectionLabel(prefs.blocks) : QA ? qaLabel(prefs.blocks, SECS.map((x) => x.t)) : 'No.' + rangeLabel(prefs.blocks, N))} の <b>${esc(what)} ${fmt(pool.length)}${UNIT}</b> から出題${QA && nq < n ? `<br><span class="sub">4択クイズは、選択肢のない問題を除いて出題します</span>` : ''}`;
   $('n-quiz').textContent = nq ? `（${fmt(nq)}問）` : '';
   $('n-card').textContent = n ? `（${fmt(n)}枚）` : '';
   $('start-card').disabled = !n;
@@ -1862,16 +1910,16 @@ function startSession(mode, ids, dir) {
 function metaHTML(it, center) {
   const st = P.st[it.i];
   const kind = KINDS.length > 1 ? `<span>${esc(KINDS[it.kind] || '')}${DECK.kindNumbers ? ' ' + it.kn : ''}</span>` : '';
-  if (GRAM) {
-    const star = it.x.r ? '<span class="star" title="復習テストに出た問題">★復習テスト</span>' : '';
-    return `<div class="meta${center ? ' center' : ''}"><span class="no">第${it.blk + 1}講</span><span class="kind-tag k${it.kind}">${esc(KINDS[it.kind] || '')}</span>${star}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
+  if (QA) {
+    const star = !it.x.r ? '' : LECT ? '<span class="star" title="復習テストに出た問題">★復習テスト</span>' : `<span class="star">${esc(DECK.star ? KIND_T.star : '★')}</span>`;
+    return `<div class="meta${center ? ' center' : ''}"><span class="no">${esc(secName(it.blk))}</span><span class="kind-tag k${it.kind}">${esc(KINDS[it.kind] || '')}</span>${star}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
   }
   return `<div class="meta${center ? ' center' : ''}"><span class="no num">No. ${it.no}</span>${kind}<span class="pill st-${st}">${ST_LABEL[st]}</span></div>`;
 }
 /* grammar: text keeps its line breaks; the blank （　　） stands out */
 const gText = (t) => esc(t).replace(/（[\u3000 ]*）/g, '<span class="blank">（　　）</span>');
 function gQuestionHTML(it) {
-  const pt = pointTitle(it);
+  const pt = LECT ? pointTitle(it) : ''; // in a qa deck the topic often is the answer: it is shown with the explanation
   return `${pt ? `<p class="g-pt">${esc(pt)}</p>` : ''}<p class="g-q">${gText(it.p)}</p>`;
 }
 const gChoicesHTML = (it) => (it.x.c ? `<ol class="g-ch">${it.x.c.map((c, n) => `<li><span class="c-key num">${n + 1}</span><span>${esc(c)}</span></li>`).join('')}</ol>` : '');
@@ -1879,7 +1927,8 @@ function gExplainHTML(it) {
   const x = it.x;
   return (x.n ? `<p class="g-n"><b>解説</b>${esc(x.n)}</p>` : '') +
     (x.e ? `<p class="g-e"><b>テキストの解説</b>${esc(x.e)}</p>` : '') +
-    (x.w ? `<p class="g-w"><b>和訳</b>${esc(x.w)}</p>` : '');
+    (x.w ? `<p class="g-w"><b>和訳</b>${esc(x.w)}</p>` : '') +
+    (!LECT && pointTitle(it) ? `<p class="g-e"><b>トピック</b>${esc(pointTitle(it))}</p>` : '');
 }
 const gAnswerHTML = (it) => `<p class="g-ans">${x0(it)}${esc(it.m)}</p>${gExplainHTML(it)}`;
 const x0 = (it) => (it.x.c ? `<span class="c-key num">${it.x.k + 1}</span>` : '');
@@ -1888,14 +1937,14 @@ const senseText = (it, x, mask) => markup(mask && MASK ? maskWord(x, it.p) : x);
 const phraseHTML = (it) => `<p class="phrase" lang="en">${markup(it.p)}</p>`;
 const sensesHTML = (it, mask) => `<div class="senses">${it.senses.map((x) => `<p>${senseText(it, x, mask)}</p>`).join('')}</div>`;
 const sensesInline = (it, mask) => it.senses.map((x) => senseText(it, x, mask)).join('<i class="sep">／</i>');
-const speakHTML = (it, label) => (!GRAM && speakable() ? `<button type="button" class="speak" data-act="speak" data-i="${it.i}" aria-label="${label ? esc(label) : '発音を聞く'}">${IC.speaker}</button>` : '');
+const speakHTML = (it, label) => (!QA && speakable() ? `<button type="button" class="speak" data-act="speak" data-i="${it.i}" aria-label="${label ? esc(label) : '発音を聞く'}">${IC.speaker}</button>` : '');
 
 function cardHTML(it, s) {
-  const ej = GRAM || s.dir === 'ej';
-  return `<article class="card s-card${GRAM ? ' g' : ''}">
-    <div class="q">${metaHTML(it)}<div class="q-body">${GRAM ? gQuestionHTML(it) + gChoicesHTML(it) : ej ? phraseHTML(it) + speakHTML(it) : sensesHTML(it, true)}</div></div>
+  const ej = QA || s.dir === 'ej';
+  return `<article class="card s-card${QA ? ' g' : ''}">
+    <div class="q">${metaHTML(it)}<div class="q-body">${QA ? gQuestionHTML(it) + gChoicesHTML(it) : ej ? phraseHTML(it) + speakHTML(it) : sensesHTML(it, true)}</div></div>
     <div class="a-zone${s.revealed ? ' open' : ''}">
-      <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${GRAM ? gAnswerHTML(it) : ej ? sensesHTML(it, false) : phraseHTML(it)}</div>
+      <div class="answer"${s.revealed ? '' : ' aria-hidden="true"'}>${QA ? gAnswerHTML(it) : ej ? sensesHTML(it, false) : phraseHTML(it)}</div>
       <button type="button" class="sheet" aria-label="答えを見る"${s.revealed ? ' tabindex="-1" aria-hidden="true"' : ''}>
         <span class="sheet-grip" aria-hidden="true"></span>
         <span class="sheet-hint">タップして答えを見る<small>下へずらすと少しずつ見えます</small></span>
@@ -1903,19 +1952,21 @@ function cardHTML(it, s) {
     </div>
   </article>`;
 }
-/* opts: for a word or phrase, the ids of the entries offered; for grammar, {t: text, ok} (the question's own choices, in their order) */
+/* opts: for a word or phrase, the ids of the entries offered; for questions in sections, {t: text, ok}: the question's own choices
+   (in their order in a grammar deck, dealt anew each time in a qa deck), or the answer among its own wrong choices */
 function ensureQuiz(s) {
   if (s.qz) return;
   const id = s.ids[s.pos], it = items[id];
-  if (GRAM) {
-    const opts = it.x.c ? it.x.c.map((t, n) => ({ t, ok: n === it.x.k }))
+  if (QA) {
+    const own = it.x.c ? it.x.c.map((t, n) => ({ t, ok: n === it.x.k })) : it.x.d ? [{ t: it.m, ok: true }].concat(it.x.d.map((t) => ({ t, ok: false }))) : null;
+    const opts = own ? (LECT && it.x.c ? own : shuffle(own, Math.random))
       : shuffle([id].concat(pickGrammarDistractors(items, id, Math.random)), Math.random).map((o) => ({ t: items[o].m, ok: o === id }));
     s.qz = { opts, picked: null };
     return;
   }
   s.qz = { opts: shuffle([id].concat(pickDistractors(items, id, Math.random)), Math.random), picked: null };
 }
-const rightIndex = (qz, id) => (GRAM ? qz.opts.findIndex((o) => o.ok) : qz.opts.indexOf(id));
+const rightIndex = (qz, id) => (QA ? qz.opts.findIndex((o) => o.ok) : qz.opts.indexOf(id));
 function gQuizHTML(it, s) {
   const qz = s.qz, picked = qz.picked, rightN = rightIndex(qz, it.i), answered = picked != null, right = answered && picked === rightN;
   const opts = qz.opts.map((o, n) => {
@@ -1939,7 +1990,7 @@ function gQuizHTML(it, s) {
     ${answered ? `<section class="g-exp" id="g-exp" aria-label="解説"><p class="g-ans"><span class="k">正解</span>${esc(qz.opts[rightN].t)}</p>${gExplainHTML(it)}</section>` : ''}`;
 }
 function quizHTML(it, s) {
-  if (GRAM) return gQuizHTML(it, s);
+  if (QA) return gQuizHTML(it, s);
   const ej = s.dir === 'ej', qz = s.qz, picked = qz.picked, rightN = qz.opts.indexOf(it.i), answered = picked != null;
   const right = answered && picked === rightN;
   const opts = qz.opts.map((id, n) => {
@@ -1984,7 +2035,7 @@ function renderStudy() {
       <span class="s-count num" id="s-count"><span class="vh">${n}問中 </span>${s.pos + 1}/${n}</span>
       <button type="button" class="icon-btn" data-act="undo" id="undo" aria-label="1問戻る"${s.log.length ? '' : ' disabled'}>${IC.undo}</button>
     </header>
-    <main class="s-main m-${s.mode}${GRAM ? ' g' : ''}" id="s-main">${s.mode === 'card' ? cardHTML(it, s) : quizHTML(it, s)}</main>
+    <main class="s-main m-${s.mode}${QA ? ' g' : ''}" id="s-main">${s.mode === 'card' ? cardHTML(it, s) : quizHTML(it, s)}</main>
     <footer class="s-actions" id="acts">${actionsHTML(s)}</footer>
   </div>`;
   paint(app);
@@ -2058,7 +2109,7 @@ function answer(n) { // n: the choice picked, or -1 for わからない
   setStatus(id, right ? ST_OK : ST_HOLD);
   statsAdd(1);
   renderStudy();
-  if (GRAM) { const ex = $('g-exp'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest' }); return; } // the explanation is read before moving on
+  if (QA) { const ex = $('g-exp'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest' }); return; } // the explanation is read before moving on
   if (right) s.timer = setTimeout(next, 800);
 }
 function next() {
@@ -2104,7 +2155,7 @@ function stBtnHTML(id) {
 function resRowsHTML(ids) {
   return ids.map((id) => {
     const it = items[id];
-    if (GRAM) return `<li class="r-row g"><div class="r-text"><span class="r-k">第${it.blk + 1}講・${esc(KINDS[it.kind] || '')}</span><span class="r-p">${gText(it.p)}</span><span class="r-m">${esc(it.m)}</span></div>${stBtnHTML(id)}</li>`;
+    if (QA) return `<li class="r-row g"><div class="r-text"><span class="r-k">${esc(secName(it.blk))}・${esc(KINDS[it.kind] || '')}</span><span class="r-p">${gText(it.p)}</span><span class="r-m">${esc(it.m)}</span></div>${stBtnHTML(id)}</li>`;
     return `<li class="r-row">${speakHTML(it, it.p + ' の発音を聞く')}<div class="r-text"><span class="r-p" lang="en">${markup(it.p)}</span><span class="r-m">${sensesInline(it)}</span></div>${stBtnHTML(id)}</li>`;
   }).join('');
 }
@@ -2141,11 +2192,11 @@ function renderResult() {
 }
 
 // ---- list
-const KIND_OPTS = [['all', 'すべての種類']].concat(KINDS.map((k, i) => [String(i), esc(k)]));
+const KIND_OPTS = [['all', 'すべての種類']].concat(KINDS.map((k, i) => [String(i), esc(k)]), DECK.star ? [['star', esc(KIND_T.star)]] : []);
 function pillAttrs(i) { return `class="pill st-${P.st[i]}" aria-label="No.${i + 1} の状態は「${ST_LABEL[P.st[i]]}」。押すと切り替わります"`; }
 function renderList() {
-  const rows = items.map((it) => (GRAM
-    ? `<li class="row g" data-i="${it.i}"><span class="no">${it.blk + 1}<small>講</small></span><span class="p">${gText(it.p)}</span><span class="m"><span class="m-in">${esc(it.m)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`
+  const rows = items.map((it) => (QA
+    ? `<li class="row g" data-i="${it.i}"><span class="no">${LECT ? `${it.blk + 1}<small>講</small>` : it.no}</span><span class="p">${LECT ? '' : `<span class="r-k">${esc(secName(it.blk))}</span>`}${gText(it.p)}</span><span class="m"><span class="m-in">${esc(it.m)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`
     : `<li class="row" data-i="${it.i}"><span class="no">${it.no}</span><span class="p" lang="en">${markup(it.p)}</span><span class="m"><span class="m-in">${sensesInline(it)}</span></span><button type="button" data-act="cycle" ${pillAttrs(it.i)}>${ST_LABEL[P.st[it.i]]}</button></li>`)).join('');
   app.innerHTML = `<div class="list-page">${navHTML('shelf', true)}<div class="list-in">
     <header class="bar-head">
@@ -2154,14 +2205,14 @@ function renderList() {
     </header>
     <div class="tools">
       <label class="vh" for="q">一覧を検索</label>
-      <input class="search" type="search" id="q" placeholder="${GRAM ? '問題・答え・解説で検索' : '英語・日本語で検索'}" autocomplete="off" spellcheck="false">
+      <input class="search" type="search" id="q" placeholder="${QA ? '問題・答え・解説で検索' : '英語・日本語で検索'}" autocomplete="off" spellcheck="false">
       <div class="tools-row">
         ${selHTML('lst', '状態で絞り込む', [['all', 'すべての状態'], ['0', '未学習'], ['1', 'まだ'], ['2', '覚えた']])}
         ${KINDS.length > 1 ? selHTML('lkind', '種類で絞り込む', KIND_OPTS) : ''}
       </div>
     </div>
     <div class="sticky">
-      <label class="switch" for="lsheet"><input type="checkbox" id="lsheet"${prefs.lsheet ? ' checked' : ''}><span>赤シートで${GRAM ? '答え' : '意味'}を隠す</span></label>
+      <label class="switch" for="lsheet"><input type="checkbox" id="lsheet"${prefs.lsheet ? ' checked' : ''}><span>赤シートで${QA ? '答え' : '意味'}を隠す</span></label>
       <p class="list-count" id="list-count" aria-live="polite"></p>
     </div>
     <ol class="rows${prefs.lsheet ? ' sheet-on' : ''}" id="rows">${rows}</ol>
@@ -2176,7 +2227,7 @@ function applyListFilter() {
   const q = V.q.trim().toLowerCase(), kids = rows.children;
   let shown = 0;
   for (let i = 0; i < N; i++) {
-    const ok = (prefs.lst === 'all' || P.st[i] === +prefs.lst) && (prefs.lkind === 'all' || String(items[i].kind) === prefs.lkind) && (!q || items[i].search.includes(q));
+    const ok = (prefs.lst === 'all' || P.st[i] === +prefs.lst) && (prefs.lkind === 'all' || (prefs.lkind === 'star' ? !!(items[i].x && items[i].x.r) : String(items[i].kind) === prefs.lkind)) && (!q || items[i].search.includes(q));
     kids[i].hidden = !ok;
     if (ok) shown++;
   }
